@@ -37,9 +37,9 @@ Ce skill constitue le **Temps 3A (`T3A`)** de la chaîne chronologique et peut a
      1. *Hero `< 3s` + Bandeau Alerte Dynamique* (alimenté par le CMS `/admin`).
      2. *Bandeau de Confiance* & Preuve Physique Anti-Méfiance (*pièce scellée déballée devant le client / garantie écrite*).
      3. *Agitation du Problème* (Triptyque Peur / Honte / Soulagement + Aversion à la perte chiffrée).
-     4. *Grille de 3 Offres max (Loi de Hick)* avec Ancrage Mental et badge `Recommandé`.
-     5. *Outil de Pré-Diagnostic / Configurateur de Devis Interactif* (en remplacement d'un formulaire muet).
-     6. *Preuve Mimétique Locale* (quartiers et entreprises réels) + *FAQ Prix / SLA 2h / Garantie*.
+     4. *Grille de 3 Offres max (Loi de Hick)* avec Ancrage Mental, *Price Framing inversé* réel (`tabular-nums`, entiers `Int`), badge `Recommandé` et `Chapternav` visuel si `>= 3` gammes.
+     5. *Tandem Double CTA & Outil de Pré-Diagnostic Interactif* : la pilule pleine (`.cta-pill`) ouvre le simulateur/pré-diagnostic sans risque, tandis que le lien discret à chevron (`.cta-chevron ›`, zone `>= 48x48px`) déclenche le contact/devis direct.
+     6. *Cartes Bento `+` (`aria-expanded` SSR) & Preuve Mimétique Locale* (quartiers et entreprises réels) + *FAQ Prix / SLA 2h / Garantie*.
      7. *CTA Final dans la Thumb Zone*.
    - **SEO, Bilinguisme & RGPD** : Attributs `data-i18n`, balises `hreflang="fr"` / `hreflang="en"`, OpenGraph WhatsApp, JSON-LD (`LocalBusiness` + `FAQPage`) et `0` tiret `U+2014`.
 5. **Critères d'Acceptation (*DoD*)** : `7/7` blocs et `7/7` déclencheurs présents, phrases clés $\le 12\text{ mots}$, `0` caractère `U+2014`.
@@ -52,7 +52,7 @@ Ce skill constitue le **Temps 3A (`T3A`)** de la chaîne chronologique et peut a
 2. **Skills Combinés** : `frontend-design`, `ui-tokens`, `design-spells`, `mobile-design`, `wcag-audit-patterns`.
 3. **Périmètre d'Écriture Exclusif** : `style.css` et `tokens.json`.
 4. **Protocole de Construction** :
-   - **Filtre `unslop` & Harmonie `60-30-10`** : Grille *Bento* asymétrique, `font-variant-numeric: tabular-nums` sur tous les tarifs/compteurs, zéro dégradé violet générique.
+   - **Filtre `unslop`, Harmonie `60-30-10` & Loi Optique `20px`** : Grille *Bento* asymétrique, seuil optique `--font-display` (`>= 20px`) / `--font-sans` (`< 20px`), courbe `letter-spacing` en 3 zones (`-0.015em` sur Hero, `+0.008em` sur H3/Tagline, `-0.020em` sur corps), `font-variant-numeric: tabular-nums` sur tous les tarifs/compteurs, `<input>/<select>/<textarea> >= 16px` (zéro zoom iOS), et zéro dégradé violet générique.
    - **Élévation par Luminance en Dark Mode** : `--bg-canvas: #090D16` $\rightarrow$ `--bg-card: #111827` $\rightarrow$ `--bg-elevated: #1E293B` + bordure spéculaire `1px`.
    - **Chorégraphie `MotionSites` GPU (`60 fps`)** : Animations exclusivement sur `transform`/`opacity` (`--ease-reveal` `280ms`, `--ease-spring-tap` `150ms`) + `@media (prefers-reduced-motion: reduce)`.
    - ***Thumb Zone* (`>= 44x44px`) & Élasticité Bilingue `+30 %`** : Boutons flexibles capables d'absorber la longueur du français et de l'anglais sans troncature ni scroll horizontal en `375px`.

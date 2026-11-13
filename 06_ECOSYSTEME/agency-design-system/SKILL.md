@@ -19,6 +19,7 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
      - **Archétype B - *Tactile Liquid Glass & Depth Layers*** *(Apps Mobiles, Devis Mobile, Fintech)*.
      - **Archétype C - *Warm Organic & High-Craft Luxury*** *(Immobilier, Santé, Loisirs, Hôtellerie)*.
      - **Archétype D - *High-Contrast Industrial & Sun-Readable POS*** *(Caisses POS, Ateliers, Terrain plein soleil)*.
+     - **Archétype E - *Optical Flagship & Progressive Bento*** *(Sites vitrines haute conversion, Catalogues multi-gammes, Pages publiques d'acquisition SaaS : seuil optique `20px`, échelle 10 niveaux `80px/48px`, courbe `letter-spacing` 3 zones, Tandem Double CTA et Bento `+` SSR - voir [`FICHE_04_typographie_optique_et_persuasion.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/00_FONDATIONS/FICHE_04_typographie_optique_et_persuasion.md))*.
 4. **Phase 1 - Orchestration Parallèle des 6 Sous-Agents (SA1 à SA6)**.
 5. **Phase 2 - Contrôle (`verify_design_system_probe.js`) & `STOP GATE`** : Validation de `tokens.json`, `.stitch/DESIGN.md` et `0` tiret `U+2014`.
 
@@ -52,7 +53,9 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
 4. **Protocole Technique Tri-Thème & Typographie** :
    - **Script Synchrone `Zero-FOUC` Obligatoire dans `<head>`** : Lecture immédiate de `localStorage.getItem('theme')` ou `prefers-color-scheme` avant le premier rendu peint.
    - **Élévation par Luminance en Dark Mode** : En mode sombre, remplacer les ombres invisibles par une hiérarchie de surfaces de plus en plus claires (`--bg-canvas: #090D16` $\rightarrow$ `--bg-card: #111827` $\rightarrow$ `--bg-elevated: #1E293B`) soulignées par un filet spéculaire `1px solid rgba(255,255,255,0.08)`.
-   - **Échelle Typographique Modulaire (`Ratio 1.25 Major Third` & `clamp()`) + `tabular-nums`** : `Plus Jakarta Sans` / `Inter` + obligation de `font-variant-numeric: tabular-nums` sur tous les tarifs, devis et KPIs.
+   - **Échelle Typographique Modulaire (`Ratio 1.25 Major Third` & `clamp()`) + Calibration Optique `20px` + `tabular-nums`** :
+     - Police charte client, `Plus Jakarta Sans` / `Inter`, ou pile système native `0 Ko` (`-apple-system, BlinkMacSystemFont`) sur mobile hors-ligne + `-webkit-font-smoothing: antialiased` et `font-variant-numeric: tabular-nums` obligatoire sur tous les tarifs, devis et KPIs.
+     - **Seuil Optique `20px` & Courbe `letter-spacing` en 3 Zones** : bascule `--font-display` (`>= 20px`) vs `--font-sans` (`< 20px`) avec `--tracking-hero: -0.015em` (`>= 40px`), `--tracking-sub: +0.008em` (`19-32px`) et `--tracking-body: -0.020em` (`15-17px`). En **Archétype E**, activer l'échelle 10 niveaux (`.type-nav` à `.type-footnote`, Hero `80px/48px` réservé aux pages publiques, interdit dans `/dashboard` et `/pos`), tout en forçant `<input>`, `<select>`, `<textarea> >= 16px` et `--text-muted >= 4.5:1`.
 5. **Critères d'Acceptation (*DoD*)** : `tokens.json` valide, hiérarchie Dark Mode par luminance définie, `tabular-nums` obligatoire.
 
 ---
@@ -81,6 +84,7 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
 4. **Protocole d'Ingénierie des Composants** :
    - **Ergonomie Radicale de la *Thumb Zone* (Chapitre 6)** : Concentrer les actions primaires (WhatsApp, Appel, Validation Devis, Encaissement) dans le tiers inférieur de l'écran mobile (`>= 44x44 px` Web, `>= 48x48 px` Mobile/POS).
    - **Règle d'Élasticité Multilingue `i18n FR/EN (+30 %)`** : Concevoir tous les boutons, onglets et badges avec `min-height` et `padding-inline` flexibles (jamais de `width` fixe étroite) pour absorber l'expansion de texte français/anglais sans troncature sur `375px`.
+   - **Composants Flagship (Archétype E)** : `Chapternav` horizontal tactile (`>= 48x48px`), `Tandem Double CTA` (`.cta-pill` découverte + `.cta-chevron ›` action directe, sans deux boutons pleins concurrents) et `Carte Bento '+'` (`aria-expanded="false|true"`, tiroir détaillé présent dans le DOM SSR).
    - **Les 4 États UX Systématiques** : *Loading Skeleton*, *Empty State*, *Error State*, *Success State*.
 5. **Critères d'Acceptation (*DoD*)** : Cibles dans la *Thumb Zone*, tolérance `+30 %` `FR/EN` validée, `4/4` états UX définis.
 

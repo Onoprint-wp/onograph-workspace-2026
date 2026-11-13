@@ -34,10 +34,23 @@
 * **Témoignage 2** : [Nom, Rôle/Ville, Citation concrète sur le résultat obtenu]
 
 ### Bloc 6 : Traitement des Objections (FAQ)
-* **Question 1 (Prix)** : Combien ça coûte ? ➔ [Réponse transparente]
-* **Question 2 (Délais)** : En combien de temps ? ➔ [Réponse précise]
-* **Question 3 (Garantie)** : Et si je ne suis pas satisfait ? ➔ [Réassurance]
+* **Question 1 (Prix)** : Combien ça coûte ? -> [Réponse transparente]
+* **Question 2 (Délais)** : En combien de temps ? -> [Réponse précise]
+* **Question 3 (Garantie)** : Et si je ne suis pas satisfait ? -> [Réassurance]
 
 ### Bloc 7 : L'Appel à l'Action Final
 * **Dernière relance** : [Offre spéciale, disponibilité limitée, contact direct]
 * **Coordonnées** : [Téléphone, Adresse physique, Horaires]
+
+---
+
+## 3. Variante Flagship Multi-Offres : Entonnoir Séquentiel en 7 Temps (Profils A & B, Vitrines SaaS)
+
+Lorsque le projet présente plusieurs formules/gammes ou une offre à forte valeur unitaire (voir [`FICHE_04_typographie_optique_et_persuasion.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/00_FONDATIONS/FICHE_04_typographie_optique_et_persuasion.md)), structurer la page selon cette séquence optique :
+1. **Bandeau Supérieur de Levée de Friction** : désamorce immédiatement l'objection prix, délai ou garantie dès `0 s` (uniquement sur facilité réelle).
+2. **Chapternav Visuel 1 Clic** *(actif si `>= 3` gammes ou métiers)* : ruban d'accès direct (`12px/11px`, zone tactile `>= 48x48px`).
+3. **Hero `80 %` Preuve Visuelle + Point Final Catégorique** : phrase courte (`<= 12 mots`) close par un point franc + rythme ternaire (`2 sensations + 1 preuve chiffrée`).
+4. **Comparateur Auto-Segmentant Côte à Côte** : 2 à 3 offres max + *Price Framing inversé* (`À partir de [Échéance]/mois ou [Total]` en `tabular-nums` et entiers `Int`).
+5. **Tandem Asymétrique « Double CTA »** : **Pilule pleine (`.cta-pill`)** vers simulateur / pré-diagnostic sans risque (visiteur hésitant) + **Lien discret à chevron (`.cta-chevron ›`)** vers réservation / devis / WhatsApp direct (visiteur décidé).
+6. **Cartes Bento Réassurance à Divulgation Progressive (`+`)** : surface épurée (`--bg-card`) et bouton rond `+` (`aria-expanded`) révélant les preuves détaillées et le bloc **BLUF GEO** déjà présents dans le DOM HTML SSR.
+7. **Cross-Sell Complémentaire Pertinent** : accessoires, contrat de maintenance ou consommables liés (strictement interdit à l'intérieur d'un back-office ERP/POS).

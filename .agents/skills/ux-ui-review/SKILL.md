@@ -19,18 +19,19 @@ Procédure de conception et d'audit ergonomique pour garantir la cohérence visu
 
 ## 2. Grille d'Audit en 6 Points
 
-1. **Hiérarchie visuelle & lisibilité** :
-   - Un seul objectif principal par écran ; hiérarchie `h1 > h2 > h3` sans saut de niveau.
+1. **Hiérarchie visuelle, loi optique `20px` & lisibilité** :
+   - Un seul objectif principal par écran (un Tandem Asymétrique *Pilule pleine découverte* + *Lien discret chevron `›`* vers la même conversion est autorisé sans deux boutons pleins concurrents) ; hiérarchie `h1 > h2 > h3` sans saut de niveau.
+   - Respect du seuil optique `20px` (`--font-display` `>= 20px` / `--font-sans` `< 20px`), de la courbe `letter-spacing` en 3 zones (`-0.015em` sur grands titres `>= 40px`, `+0.004em..+0.012em` sur `19-32px`, `-0.022em..-0.016em` sur corps `15-17px`) et interdiction d'injecter un Hero `80px` dans un `/dashboard` ou `/pos` métier.
    - Alignement tabulaire (`font-variant-numeric: tabular-nums`) sur tous les montants, métriques et dates.
 2. **Système de tokens & composants** :
-   - Couleurs, espacements, rayons et ombres centralisés en variables CSS ou tokens, sans valeurs magiques dispersées.
-3. **Responsive multi-écrans** :
+   - Couleurs, espacements, rayons et ombres centralisés en variables CSS ou tokens (`.type-*`, `.cta-*`), sans valeurs magiques ni sélecteurs de marque tiers dispersés.
+3. **Responsive multi-écrans & anti-zoom iOS** :
    - Vérifier la tenue de la mise en page en `1440px` (desktop), `768px` (tablette) et `375px` (mobile), sans débordement horizontal.
-   - Cibles tactiles d'au moins `48x48px` sur mobile.
+   - Cibles tactiles d'au moins `48x48px` sur mobile (y compris sur `Chapternav`, liens `.cta-chevron` et boutons ronds Bento `+`), et taille `>= 16px` obligatoire sur tous les `<input>`, `<select>` et `<textarea>`.
 4. **États d'interaction complets** :
    - Présence explicite des états `loading`, `empty` (avec message et action utile, jamais un écran cassé), `error` et `success`, ainsi que `:hover`, `:focus-visible` et `:disabled`.
 5. **Accessibilité (WCAG 2.2 AA)** :
-   - Labels associés à chaque champ, attributs `alt` pertinents sur les images porteuses de sens, navigation complète au clavier et respect de `prefers-reduced-motion`.
+   - Contraste `--text-muted >= 4.5:1` (`>= 7:1` en `Sun Mode`), attributs `aria-expanded` sur les cartes Bento à divulgation progressive (`+`), labels associés à chaque champ, attributs `alt` pertinents, navigation clavier et respect de `prefers-reduced-motion`.
 6. **Bilinguisme (`FR/EN`) le cas échéant** :
    - Tolérance à `+30 %` d'expansion textuelle sans troncature des boutons ni chevauchement dans la barre de navigation.
 

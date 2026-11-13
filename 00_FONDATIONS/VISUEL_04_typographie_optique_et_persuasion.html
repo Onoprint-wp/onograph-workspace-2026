@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Memo n°4 - Typographie Optique et Persuasion Sequentielle</title>
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --panel: #121826;
+      --card: #1c2333;
+      --gray: #282c35;
+      --yellow: #e7c02f;
+      --yellow-soft: #f8e185;
+      --bordeaux: #5a1830;
+      --bordeaux-light: #912d42;
+      --rose-soft: #fda4af;
+      --emerald: #10b981;
+      --emerald-soft: #a7f3d0;
+      --slate: #94a3b8;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: Consolas, "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(to right, rgba(231, 192, 47, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(231, 192, 47, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      padding: 28px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+    header {
+      background: var(--panel);
+      border: 2px solid var(--yellow);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: -0.012em;
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+    .subtitle { color: var(--sub); font-size: 15px; letter-spacing: -0.016em; margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .p-gold { background: rgba(231, 192, 47, 0.16); color: var(--yellow-soft); border: 1.5px solid var(--yellow); }
+    .p-bordeaux { background: rgba(90, 24, 48, 0.65); color: var(--rose-soft); border: 1.5px solid var(--bordeaux-light); }
+    .p-emerald { background: rgba(16, 185, 129, 0.18); color: var(--emerald-soft); border: 1.5px solid var(--emerald); }
+    .stamp {
+      background: var(--gray);
+      border: 2px solid var(--emerald);
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-width: 300px;
+    }
+    .stamp-title { font-size: 12px; font-weight: 700; color: var(--emerald-soft); letter-spacing: 0.04em; }
+    .stamp-main { font-size: 17px; font-weight: 700; color: var(--yellow-soft); margin: 4px 0; }
+    .stamp-sub { font-family: var(--font-mono); font-size: 12px; color: var(--sub); }
+
+    .ribbon {
+      background: var(--panel);
+      border: 2px solid var(--bordeaux-light);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .step-badge {
+      background: var(--card);
+      border: 1.5px solid rgba(231, 192, 47, 0.45);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .arrow { color: var(--yellow); font-weight: 700; font-size: 14px; }
+
+    .layer {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+    }
+    .l-gold { border-color: var(--yellow); }
+    .l-bordeaux { border-color: var(--bordeaux-light); }
+    .l-emerald { border-color: var(--emerald); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .switch-group { display: flex; gap: 8px; }
+    .btn-mode {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 980px;
+      border: 1.5px solid var(--yellow);
+      background: var(--card);
+      color: var(--yellow-soft);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-mode.active {
+      background: var(--yellow);
+      color: #0a0f1d;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    th {
+      color: var(--yellow-soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(28, 35, 51, 0.75);
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(10, 15, 29, 0.75);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--emerald-soft);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 10px; }
+
+    .bento-card {
+      background: var(--card);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      letter-spacing: 0.009em;
+      line-height: 1.18;
+      color: var(--text);
+      padding-right: 52px;
+    }
+    .bento-summary {
+      font-size: 15px;
+      letter-spacing: -0.016em;
+      color: var(--sub);
+    }
+    .bento-drawer {
+      display: none;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(231, 192, 47, 0.25);
+      font-size: 13.5px;
+      color: var(--emerald-soft);
+    }
+    .bento-card[data-open="true"] .bento-drawer { display: block; }
+    .btn-plus {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--yellow);
+      background: var(--gray);
+      color: var(--yellow-soft);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dual-cta-demo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .cta-pill {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 980px;
+      background: var(--yellow);
+      color: #0a0f1d;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.014em;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cta-chevron {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 10px;
+      color: var(--yellow-soft);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.014em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (max-width: 1024px) {
+      .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="pill p-gold">FICHE MEMO N°4 | DOCTRINE UNIVERSELLE DESIGN &amp; CONVERSION ONOGRAPH</span>
+        <h1>Typographie Optique (Seuil 20px) &amp; Persuasion Sequentielle en 7 Temps</h1>
+        <p class="subtitle">100 % agnostique (Projet [X]) : Tokens semantiques + Courbe letter-spacing 3 zones + Declinaison Profils A a E</p>
+      </div>
+      <div class="stamp">
+        <div class="stamp-title">GARDE-FOUS TECHNIQUES INTEGRES</div>
+        <div class="stamp-main">WCAG >= 4.5:1 · Input >= 16px · Touch 48px</div>
+        <div class="stamp-sub">tabular-nums · Entiers Int · 0 tiret U+2014</div>
+      </div>
+    </header>
+
+    <section class="ribbon" aria-label="Entonnoir sequentiel en 7 temps">
+      <span class="step-badge">1. Bandeau Friction Prix</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">2. Chapternav 1 Clic</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">3. Hero 80% Preuve + Point</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">4. Gamme Cote a Cote</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">5. Tandem Double CTA</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">6. Cartes Bento [+] SSR</span>
+      <span class="arrow">-&gt;</span>
+      <span class="step-badge">7. Cross-Sell Pertinent</span>
+    </section>
+
+    <section class="layer l-gold">
+      <div class="toolbar">
+        <div>
+          <span class="pill p-gold">ETAGE 1A · CALIBRATION OPTIQUE A 10 NIVEAUX (SEUIL 20PX : DISPLAY vs TEXT)</span>
+          <p class="subtitle">Basculez entre Desktop (1440x900) et Mobile (390x844) pour inspecter les tailles, interlignages et approches.</p>
+        </div>
+        <div class="switch-group" role="group" aria-label="Choix du viewport">
+          <button type="button" class="btn-mode active" id="btn-desktop" onclick="setViewport('desktop')">Desktop (1440x900)</button>
+          <button type="button" class="btn-mode" id="btn-mobile" onclick="setViewport('mobile')">Mobile (390x844)</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Niveau</th>
+            <th>Classe Universelle</th>
+            <th>Palier Optique</th>
+            <th id="col-metrics">Mesure Desktop (1440px)</th>
+            <th>Zone Letter-Spacing</th>
+            <th>Garde-Fou ONOGRAPH</th>
+          </tr>
+        </thead>
+        <tbody id="scale-body"></tbody>
+      </table>
+    </section>
+
+    <section class="layer l-bordeaux">
+      <span class="pill p-bordeaux">ETAGE 1B · LES 4 MECANIQUES PSYCHOLOGIQUES (CLIQUER SUR [+] POUR DEPLIER LE DETAIL SSR/GEO)</span>
+      <div class="grid-4">
+        <article class="bento-card" data-open="false">
+          <button type="button" class="btn-plus" aria-expanded="false" aria-label="Deplier Price Framing Inverse" onclick="toggleBento(this)">+</button>
+          <div>
+            <h3>1. Price Framing Inverse.</h3>
+            <p class="bento-summary">L'echeance periodique reelle precede le montant comptant pour desamorcer le blocage tarifaire.</p>
+            <div class="bento-drawer">
+              Exemple universel : <code>A partir de [Echeance]/mois ou [Total]</code>. Toujours affiche en <code>tabular-nums</code> (Loi 2) et calcule en entiers <code>Int</code> (Loi 3), uniquement sur une facilite reelle.
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card" data-open="false">
+          <button type="button" class="btn-plus" aria-expanded="false" aria-label="Deplier Point Final Categorique" onclick="toggleBento(this)">+</button>
+          <div>
+            <h3>2. Point Final &amp; Rythme Ternaire.</h3>
+            <p class="bento-summary">Deux sensations tangibles suivies d'une preuve chiffree verifiable. Phrases courtes (&lt;= 12 mots).</p>
+            <div class="bento-drawer">
+              Alignement total avec la Loi 1 : fluidite cognitive en 50 ms, zero subordonnee floue et zero tiret cadratin IA (<code>U+2014</code>).
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card" data-open="false">
+          <button type="button" class="btn-plus" aria-expanded="false" aria-label="Deplier Tandem Double CTA" onclick="toggleBento(this)">+</button>
+          <div>
+            <h3>3. Tandem Double CTA.</h3>
+            <p class="bento-summary">Servir l'hesitant et le decide vers la meme conversion sans violer la Loi de Hick.</p>
+            <div class="dual-cta-demo">
+              <span class="cta-pill">Simuler mon projet</span>
+              <a href="#demo" class="cta-chevron" onclick="return false;">Commander &rsaquo;</a>
+            </div>
+            <div class="bento-drawer">
+              1 seul bouton plein dominant (Niveau 3/4 Schwartz : simulateur sans risque) + 1 lien texte a chevron 48x48px (Niveau 5 : action immediate). Elasticite <code>+30 % FR/EN</code>.
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card" data-open="false">
+          <button type="button" class="btn-plus" aria-expanded="false" aria-label="Deplier Bento Divulgation Progressive" onclick="toggleBento(this)">+</button>
+          <div>
+            <h3>4. Bento Progressif SSR.</h3>
+            <p class="bento-summary">Ecran epure pour l'oeil humain, preuve integrale presente dans le DOM pour les 9 bots IA.</p>
+            <div class="bento-drawer">
+              Le bloc BLUF (40-55 mots) et les preuves Google XYZ restent dans le HTML serveur (indexables par GPTBot et PerplexityBot) tout en s'ouvrant a la demande au clic sur <code>+</code>.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="layer l-emerald">
+      <span class="pill p-emerald">ETAGE 2 · MATRICE D'ACTIVATION PAR CAS SPECIFIQUES (PROFILS A A E EN TEMPS T1.5)</span>
+      <div class="grid-5">
+        <div class="bento-card">
+          <div>
+            <h3 style="padding-right:0; font-size:18px; color:var(--yellow-soft);">Profil A · Vitrine Flash</h3>
+            <p class="bento-summary" style="margin-top:6px;">Echelle 10 niveaux complete (Hero 80/48px) + Double CTA (Pre-diagnostic + Contact direct) + Bento [+].</p>
+          </div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3 style="padding-right:0; font-size:18px; color:var(--yellow-soft);">Profil B · Corporate &amp; Gamme</h3>
+            <p class="bento-summary" style="margin-top:6px;">7/7 temps actifs : Chapternav visuel (&gt;= 3 offres), comparateur cote a cote, BLUF SSR et Cross-sell.</p>
+          </div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3 style="padding-right:0; font-size:18px; color:var(--emerald-soft);">Profil C · SaaS / ERP / POS</h3>
+            <p class="bento-summary" style="margin-top:6px;">Scission stricte : Flagship sur vitrine publique uniquement ; palier &lt; 20px (12-16px) et 0 pub dans /dashboard et /pos.</p>
+          </div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3 style="padding-right:0; font-size:18px; color:var(--emerald-soft);">Profil D · Mobile Terrain</h3>
+            <p class="bento-summary" style="margin-top:6px;">Pile native 0 Ko hors-ligne (SF Pro / Roboto), Chapternav scrollable 48dp, Bento [+] compact et input &gt;= 16px.</p>
+          </div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3 style="padding-right:0; font-size:18px; color:var(--rose-soft);">Profil E · Data &amp; Pipelines</h3>
+            <p class="bento-summary" style="margin-top:6px;">Pas de tunnel commercial ; lecture optique condensee, tabular-nums et synthese executive Bento [+].</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCALE_DATA = [
+      { lvl: "1. Global Nav", cls: ".type-nav", opt: "Text (< 20px)", d: "12px / 44px (-0.010em)", m: "12px / 48px (-0.010em)", zone: "Micro-condensee", guard: "Hauteur clic >= 48px mobile" },
+      { lvl: "2. Chapternav", cls: ".type-chapternav", opt: "Text (< 20px)", d: "12px / 16px (-0.010em)", m: "11px / 15px (-0.008em)", zone: "Micro-condensee", guard: "Tuile icone+texte >= 48x48px" },
+      { lvl: "3. Eyebrow", cls: ".type-eyebrow", opt: "Text (< 20px)", d: "14px / 18px (-0.014em)", m: "12px / 16px (-0.010em)", zone: "Surtitre net (600)", guard: "--color-accent contraste >= 4.5:1" },
+      { lvl: "4. Hero H1", cls: ".type-hero", opt: "Display (>= 20px)", d: "80px / 84px (-0.015em)", m: "48px / 52px (-0.003em)", zone: "Zone 1 : Sculpturale serree", guard: "Uniquement pages publiques (jamais ERP/POS)" },
+      { lvl: "5. Section H2", cls: ".type-h2", opt: "Display (>= 20px)", d: "48px / 52px (-0.003em)", m: "32px / 36px (+0.004em)", zone: "Bascule Sculpturale -> Aeree", guard: "Hierarchie semantique H1 > H2 stricte" },
+      { lvl: "6. Bento H3", cls: ".type-h3", opt: "Display (>= 20px)", d: "24px / 28px (+0.009em)", m: "21px / 25px (+0.011em)", zone: "Zone 2 : Respiration positive", guard: "Zero troncature (+30 % i18n FR/EN)" },
+      { lvl: "7. Tagline", cls: ".type-tagline", opt: "Display (>= 20px)", d: "24px / 28px (+0.009em)", m: "19px / 23px (+0.012em)", zone: "Zone 2 : Respiration positive", guard: "Phrase <= 12 mots + point final" },
+      { lvl: "8. Corps", cls: ".type-body", opt: "Text (< 20px)", d: "17px / 25px (-0.022em)", m: "15px / 22px (-0.016em)", zone: "Zone 3 : Lecture rapide", guard: "Champs <input>/<select> forces >= 16px" },
+      { lvl: "9. Double CTA", cls: ".cta-pill / .cta-chevron", opt: "Text (< 20px)", d: "14px / 18px (-0.014em)", m: "14px / 18px (-0.014em)", zone: "Action nette (pilule 980px)", guard: "Boite tactile >= 48px + padding elastique" },
+      { lvl: "10. Notes & Prix", cls: ".type-footnote", opt: "Text (< 20px)", d: "12px / 16px (-0.010em)", m: "12px / 16px (-0.008em)", zone: "Mentions & echeances", guard: "tabular-nums + --text-muted >= 4.5:1" }
+    ];
+
+    function setViewport(mode) {
+      document.getElementById("btn-desktop").classList.toggle("active", mode === "desktop");
+      document.getElementById("btn-mobile").classList.toggle("active", mode === "mobile");
+      document.getElementById("col-metrics").textContent = mode === "desktop" ? "Mesure Desktop (1440px)" : "Mesure Mobile (390px)";
+      const tbody = document.getElementById("scale-body");
+      tbody.innerHTML = SCALE_DATA.map((row) => `
+        <tr>
+          <td><strong>${row.lvl}</strong></td>
+          <td><code>${row.cls}</code></td>
+          <td>${row.opt}</td>
+          <td><code>${mode === "desktop" ? row.d : row.m}</code></td>
+          <td>${row.zone}</td>
+          <td>${row.guard}</td>
+        </tr>
+      `).join("");
+    }
+
+    function toggleBento(btn) {
+      const card = btn.closest(".bento-card");
+      const open = card.getAttribute("data-open") === "true";
+      card.setAttribute("data-open", String(!open));
+      btn.setAttribute("aria-expanded", String(!open));
+      btn.textContent = !open ? "x" : "+";
+    }
+
+    setViewport("desktop");
+  </script>
+</body>
+</html>

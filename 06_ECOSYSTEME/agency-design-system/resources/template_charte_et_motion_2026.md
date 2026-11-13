@@ -1,7 +1,7 @@
 # 🎨 CHARTE GRAPHIQUE 360°, DESIGN TOKENS & MOTION DESIGN 2026
 
 - **Projet** : `[NOM_DU_PROJET]`
-- **Archétype Design 2026 Retenu** : `[A: Swiss Bento | B: Liquid Glass | C: Warm Organic | D: High-Contrast POS]`
+- **Archétype Design 2026 Retenu** : `[A: Swiss Bento | B: Liquid Glass | C: Warm Organic | D: High-Contrast POS | E: Optical Flagship]`
 - **Cas Cible** : `[Site Vitrine | SaaS ERP POS | App Mobile]`
 
 ---
@@ -20,15 +20,19 @@
 
 ---
 
-## 2. Typographie Fluide (`clamp()`) & Alignement Financier (`tabular-nums`)
+## 2. Typographie Fluide (`clamp()`), Seuil Optique (`20px`) & Alignement Financier (`tabular-nums`)
 
-- **Police Titres (`--font-display`)** : `[Ex: Plus Jakarta Sans / Space Grotesk / Fraunces]`
-- **Police Interface (`--font-sans`)** : `[Ex: Inter / Geist Sans]`
+- **Police Titres (`--font-display`, `>= 20px`)** : `[Charte Client / Plus Jakarta Sans / Pile native 0 Ko -apple-system, BlinkMacSystemFont]`
+- **Police Interface (`--font-sans`, `< 20px`)** : `[Charte Client / Inter / Pile native 0 Ko]` + `-webkit-font-smoothing: antialiased`
 - **Police Chiffres & Codes (`--font-mono`)** : `[Ex: JetBrains Mono]` *(Obligation : `font-variant-numeric: tabular-nums` sur tous les montants, KPIs et compteurs)*
-- **Échelle Fluide** :
-  - `H1 Hero` : `clamp(2.25rem, 4vw + 1rem, 3.75rem)` (`line-height: 1.1`, `letter-spacing: -0.02em`)
-  - `H2 Section` : `clamp(1.75rem, 2.5vw + 0.75rem, 2.5rem)` (`line-height: 1.2`)
-  - `Body` : `1rem` (`16px` minimum sur mobile pour éviter le zoom iOS automatique sur les `<input>`)
+- **Courbe Optique `letter-spacing` en 3 Zones** :
+  - `--tracking-hero` (`>= 40px`) : `-0.015em` à `-0.003em` (condensation sculpturale)
+  - `--tracking-sub` (`19px` à `32px`) : `+0.004em` à `+0.012em` (respiration positive sur H3 Bento et taglines)
+  - `--tracking-body` (`15px` à `17px`) : `-0.022em` à `-0.016em` (balayage oculaire rapide)
+- **Échelle Retenue** :
+  - *Mode Standard (Archétypes A-D & Apps internes)* : `H1` `clamp(2.25rem, 4vw + 1rem, 3.75rem)`, `H2` `clamp(1.75rem, 2.5vw + 0.75rem, 2.5rem)`, `Body` `1rem` (`16px`).
+  - *Mode Optical Flagship 10 Niveaux (Archétype E - Vitrines publiques uniquement, interdit en `/dashboard` et `/pos`)* : `.type-hero` `80px/48px`, `.type-h2` `48px/32px`, `.type-h3` `24px/21px`, `.type-body` `17px/15px`, `.cta-pill` / `.cta-chevron` `14px` (rayon `980px`, boîte tactile `>= 48x48px`).
+  - *Garde-fou Formulaire iOS* : `font-size >= 16px` (`1rem`) obligatoire sur tous les `<input>`, `<select>` et `<textarea>`.
 
 ---
 

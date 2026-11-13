@@ -21,8 +21,8 @@
 Pour chaque page web ou support print produit par l'agence, valider ces 6 cases :
 
 - [ ] **Aversion à la perte activée** : A-t-on rappelé le coût financier de l'inaction (l'argent perdu chaque heure de panne) ?
-- [ ] **Ancrage mental posé** : A-t-on mentionné le prix d'un équipement neuf avant d'annoncer le tarif de révision ?
-- [ ] **Loi de Hick respectée** : Y a-t-il un seul objectif d'action prioritaire par écran (WhatsApp direct) ?
-- [ ] **Scanning en F optimisé** : Les informations vitales sont-elles sur la trajectoire oculaire naturelle ?
+- [ ] **Ancrage mental & *Price Framing inversé* posés** : A-t-on mentionné le coût de remplacement neuf ou affiché l'échéance périodique réelle avant le total (`tabular-nums` & entiers `Int`) ?
+- [ ] **Loi de Hick respectée (Tandem Asymétrique autorisé)** : Y a-t-il un seul objectif de conversion par écran (un seul bouton plein `.cta-pill` accompagné au besoin d'un raccourci discret à chevron `.cta-chevron ›` vers la même conversion) ?
+- [ ] **Scanning optique & Divulgation progressive (`+`) optimisés** : Les phrases clés font-elles `<= 12 mots` avec point final franc (`0` tiret `U+2014`), et les détails lourds sont-ils logés dans des tiroirs Bento `+` SSR ?
 - [ ] **Preuve mimétique locale** : Les témoignages mentionnent-ils des entreprises et des villes locales réelles ?
 - [ ] **Soulagement dopaminergique immédiat** : Le message de confirmation post-formulaire rassure-t-il instantanément le client ?

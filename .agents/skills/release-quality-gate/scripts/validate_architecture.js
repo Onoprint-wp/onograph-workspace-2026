@@ -311,6 +311,34 @@ if (!fs.existsSync(visualPngPath)) {
   recordPass(`docs/agent-architecture/visuel-onograph-architecture-v1.png present (${fs.statSync(visualPngPath).size} octets)`);
 }
 
+// 5b. Verification optionnelle de 00_FONDATIONS/ lorsque present (Workspace Maitre ONOGRAPH)
+const fondationsDir = path.join(rootDir, '00_FONDATIONS');
+if (fs.existsSync(fondationsDir)) {
+  const expectedFiches = [
+    'FICHE_01_interface_et_brief.md',
+    'FICHE_02_fonctionnement_des_agents.md',
+    'FICHE_03_du_modele_au_produit_ia.md',
+    'FICHE_04_typographie_optique_et_persuasion.md',
+    'VISUEL_03_du_modele_au_produit_ia.html',
+    'VISUEL_04_typographie_optique_et_persuasion.html',
+  ];
+  for (const fName of expectedFiches) {
+    const fPath = path.join(fondationsDir, fName);
+    const rel = `00_FONDATIONS/${fName}`;
+    if (!fs.existsSync(fPath)) {
+      recordFail(`Fiche fondamentale manquante : ${rel}`);
+    } else {
+      const content = fs.readFileSync(fPath, 'utf8');
+      checkHygiene(rel, content);
+      if (/PROJETS(%20|\s+)ENCOURS/i.test(content)) {
+        recordFail(`Lien externe vers un dossier client hors-workspace detecte dans : ${rel}`);
+      } else {
+        recordPass(`${rel} present, propre et 100 % universel`);
+      }
+    }
+  }
+}
+
 console.log('=== VALIDATION ONOGRAPH AGENT ARCHITECTURE v1.0 ===');
 checks.forEach((c) => console.log('  ' + c));
 if (warnings.length > 0) {

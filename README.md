@@ -12,7 +12,7 @@ Ce dossier est votre **workspace** : l'endroit où l'agent Antigravity crée, li
 | `05_APPLICATIONS/` | Applications web et mobile | 5 |
 | `06_ECOSYSTEME/` | Vos modèles réutilisables : briefs, skills, process | 6 |
 | `_RESSOURCES/` | Logos, polices, photos, documents sources | toutes |
-| `AGENTS.md` & `.agents/` | Constitution, règles modulaires, hooks, `skills.json` et 6 skills transversaux ONOGRAPH v1.0 | gouvernance |
+| `AGENTS.md` & `.agents/` | Constitution, règles modulaires, hooks, `skills.json` et 7 skills transversaux ONOGRAPH v1.0 | gouvernance |
 | `docs/agent-architecture/` | Documentation de référence, protocole multi-agents, Quality Gates et scripts d'installation/rollback | gouvernance |
 
 ## Règles de nommage

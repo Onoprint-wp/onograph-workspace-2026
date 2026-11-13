@@ -80,8 +80,8 @@ Dès le lancement (en lisant `.agents/teamwork/HANDOFF.md` ou en posant max 3 qu
 2. **Skills Combinés** : `seo-aeo-content-quality-auditor`, `seo-geo`, `ai-seo`, `avoid-ai-writing`.
 3. **Périmètre d'Écriture Exclusif** : `[x]-geo-2026/03-contenu-geo/` (`hero_bluf_[x].md`, `tableaux_comparatifs_semantiques.html`, `fiches_metiers_ou_produits.md`, `faq_visible_[x].html`).
 4. **Instructions Opérationnelles Pas à Pas** :
-   - **Méthode BLUF (*Bottom Line Up Front*)** :
-     - Rédiger un bloc de **40 à 55 mots** placé immédiatement sous le `<h1>` : qui est `[X]`, ce qu'il résout, pour qui, et avec quel résultat mesurable chiffré.
+   - **Méthode BLUF (*Bottom Line Up Front*) & Tiroirs Bento SSR** :
+     - Rédiger un bloc de **40 à 55 mots** placé immédiatement sous le `<h1>` (ou logé dans le DOM HTML SSR d'un tiroir Bento à divulgation progressive `+` en Archétype E afin d'allier pureté visuelle humaine et indexation intégrale par les 9 bots IA) : qui est `[X]`, ce qu'il résout, pour qui, et avec quel résultat mesurable chiffré.
      - Rédiger une phrase **AEO dédiée de 35 à 40 mots** calibrée pour l'extraction directe en *Featured Snippet / AI Overview*.
    - **Tableaux HTML5 Natifs `<table>` (Vital pour le RAG)** :
      - Construire deux vrais tableaux sémantiques `<table><thead><tbody>` (jamais de fausses tables en `<div>`) :
@@ -130,10 +130,11 @@ Dès le lancement (en lisant `.agents/teamwork/HANDOFF.md` ou en posant max 3 qu
 2. **Skills Combinés** : `copywriting-psychologist`, `headline-psychologist`, `loss-aversion-designer`, `price-psychology-strategist`, `social-proof-architect`, `objection-preemptor`, `subject-line-psychologist`, `sequence-psychologist`, `avoid-ai-writing`.
 3. **Périmètre d'Écriture Exclusif** : `[x]-geo-2026/06-copywriting-et-sequences/` (`copy_7_blocs_fr_en.md`, `sequences_whatsapp_email.md`, `scripts_vente_et_objections.md`).
 4. **Protocole de Rédaction Neuro-Persuasive** :
-   - **Application de la Cascade des 3 Cerveaux & des 7 Déclencheurs** :
-     - Accroches à **Fluidité Cognitive maximale ($\le 12\text{ mots par phrase}$)** pour le Cerveau Reptilien (`50 ms`).
-     - Chiffrage de l'**Aversion à la perte** et du triptyque *Peur / Honte / Soulagement* pour le Cerveau Limbique + **Preuve physique anti-méfiance**.
-     - Ancrage tarifaire, garantie écrite et SLA/GTI pour le Néocortex.
+   - **Application de la Cascade des 3 Cerveaux, des 7 Déclencheurs & des 4 Lois Optico-Persuasives ([`FICHE_04`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/00_FONDATIONS/FICHE_04_typographie_optique_et_persuasion.md))** :
+     - **Point Final Catégorique & Rythme Ternaire** : accroches courtes (`<= 12 mots par phrase`, Cerveau Reptilien `50 ms`) closes par un point franc, alternant **2 sensations concrètes + 1 preuve chiffrée vérifiable** (`0` tiret `U+2014`).
+     - **Aversion à la perte & Preuve physique** : chiffrage du coût de l'inaction et du triptyque *Peur / Honte / Soulagement* pour le Cerveau Limbique.
+     - ***Price Framing Inversé* & Néocortex** : lorsqu'un abonnement ou échéancier réel existe, annoncer l'échéance périodique avant le total (`À partir de [Échéance]/mois ou [Total]` en `tabular-nums` et entiers `Int`), assorti de la garantie écrite et du SLA/GTI.
+     - **Tandem Asymétrique Double CTA** : rédiger systématiquement le couple *Pilule découverte sans risque* (Niveaux 3/4 de Schwartz : simulateur / aperçu) + *Lien court à chevron `›`* (Niveau 5 : action directe), calibré pour `+30 %` d'expansion `FR/EN`.
    - **Séquences de Conversion & Relance Automatisées (`FR` & `EN`)** :
      1. *Séquence WhatsApp Instantanée (`J+0 < 5 min`, `J+2 Relance Preuve`, `J+7 Offre Sérénité`)*.
      2. *Séquence d'Onboarding & Activation (`J+1`, `J+3`, `J+14`)* pour supprimer le churn.
