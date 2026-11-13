@@ -21,10 +21,11 @@ Ce document codifie les contrôles obligatoires exigés avant toute clôture de 
 - Précision financière stricte en entiers (`XAF / FCFA`, `EUR`) sans arithmétique flottante binaire sur les montants.
 - Encodage `UTF-8 sans BOM` et guillemets systématiques sur les chemins Windows contenant des espaces.
 
-### 1.3 Sécurité & Protection des Projets
-- Absence totale de clés, mots de passe ou jetons exposés dans le code, l'historique Git ou les rapports (`[REDACTED]` obligatoire dans les audits).
-- Couverture `.gitignore` vérifiée avant tout commit.
-- Validation serveur des entrées, échappement anti-XSS/SQL, contrôle d'accès RBAC/anti-IDOR et activation de `RLS` sur les tables exposées.
+### 1.3 Sécurité, Exploitation & Pré-Production (`Bloc 06 : Infra x IA`)
+- **JWT & Propagation d'identité** : zéro `jwt.decode()` sans vérification cryptographique, zéro `getSession()` serveur seul, zéro fallback secret codé en dur, stockage `HttpOnly/Secure` (Web) ou `expo-secure-store` (Mobile), et propagation de `{ user_id, tenant_id, role }` hors du prompt jusqu'au `RLS` et aux outils.
+- **Secrets & Historique Git** : absence totale de clés, mots de passe ou jetons exposés dans le code courant, dans `git log` ou dans les rapports (`[REDACTED]` obligatoire), vérification HMAC sur tous les webhooks et `process.env` inaccessible aux outils de l'agent.
+- **Logs & Traçabilité** : séparation entre logs techniques JSON masqués (*redaction* des en-têtes/tokens/PII + erreurs `500` muettes), trace IA (`trace_id`) et table métier `AuditLog` immuable.
+- **Sauvegardes des 4 actifs & *Restore Drill*** (proportionné aux `Profils B à E`) : couverture Base SQL + Buckets fichiers sources + Prompts/Evals Git + `SyncQueue` Offline, consignée dans `PRODUCTION_READINESS.md`. Tant qu'un test réel de restauration (*Restore Drill*) n'est pas exécuté et daté, le verdict de mise en production reste `NOT VERIFIED`.
 - Respect absolu des **10 contraintes de protection** définies dans `AGENTS.md` (aucune suppression non approuvée, aucune action autonome sur base de prod, déploiement prod, paiement, login sensible ou CAPTCHA, étanchéité stricte entre clients).
 
 ### 1.4 Assurance Qualité (QA)

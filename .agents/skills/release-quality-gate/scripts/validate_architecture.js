@@ -200,6 +200,16 @@ for (const sName of expectedSkills) {
   recordPass(`${rel} valide (${Buffer.byteLength(content, 'utf8')} octets)`);
 }
 
+const prodProbePath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'scripts', 'verify_production_gate_probe.js');
+const prodTplPath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'resources', 'template_production_readiness.md');
+if (!fs.existsSync(prodProbePath) || !fs.existsSync(prodTplPath)) {
+  recordFail('Sonde verify_production_gate_probe.js ou template_production_readiness.md manquant dans release-quality-gate');
+} else {
+  checkHygiene('.agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js', fs.readFileSync(prodProbePath, 'utf8'));
+  checkHygiene('.agents/skills/release-quality-gate/resources/template_production_readiness.md', fs.readFileSync(prodTplPath, 'utf8'));
+  recordPass('Sonde verify_production_gate_probe.js + template_production_readiness.md valides');
+}
+
 // 4. Verification .agents/skills.json
 const skillsJsonPath = path.join(rootDir, '.agents', 'skills.json');
 if (!fs.existsSync(skillsJsonPath)) {

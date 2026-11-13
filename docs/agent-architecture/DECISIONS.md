@@ -63,3 +63,11 @@ Ce registre consigne les choix structurants retenus lors de la conception et de 
   2. Ajouter le skill transversal `.agents/skills/ai-production-engineering/` (chargé à la demande = `0` jeton permanent), accompagné du gabarit `resources/template_golden_evals.json` et de la sonde `scripts/verify_ai_engineering_probe.js`.
   3. Étendre `06_ECOSYSTEME/agency-tech-radar/SKILL.md` et `ADR_00_STACK_DECISION.md` avec un **7e critère décisionnel** (`0/5` à `5/5`) verrouillant l'un des 6 modes standards (`NONE`, `BUILD_TIME`, `PUBLIC_READONLY`, `TENANT_RAG_HITL`, `OFFLINE_ASYNC_QUEUE`, `BATCH_WORKFLOW`).
 - **Conséquence** : Couverture bout-en-bout des 6 piliers d'ingénierie IA pour tout `Projet [X]`, propagée automatiquement vers les autres workspaces via `install-onograph-architecture.ps1`.
+
+---
+
+## ADR-008 - Verrou Pré-Production `Bloc 06 : Infra x IA` (`JWT`, `Secrets`, `Logs`, `Sauvegardes`)
+- **Date** : 2026-11-13
+- **Contexte** : Le passage d'un pilote fonctionnel à un produit réel en production exige de contrôler conjointement la sécurité d'infrastructure et les risques propres aux systèmes IA (mandataire abusé *Confused Deputy* sur les `JWT`, clés LLM/webhooks et fuites dans `git log`, exposition de données dans les `Logs` vs `trace_id`, et sauvegarde cohérente des 4 actifs Base SQL + Buckets RAG + Prompts/Evals Git + `SyncQueue`), tout en proportionnant l'exigence aux `Profils A à E`.
+- **Décision** : Intégrer cette grille graduée dans `.agents/skills/release-quality-gate/SKILL.md`, fournir le manifeste universel `resources/template_production_readiness.md` et créer la sonde exécutable `scripts/verify_production_gate_probe.js` (avec mode `--strict-prod` bloquant tant que `Statut Restore Drill` n'est pas `VALIDE` et daté).
+- **Conséquence** : Impossibilité de déclarer un faux `PASS` de mise en production sans vérification cryptographique des sessions, propreté de l'historique Git, masquage des journaux et preuve réelle de restauration des sauvegardes.

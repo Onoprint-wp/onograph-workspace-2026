@@ -80,7 +80,10 @@ FORMATION ANTIGRAVITY/
 │       │   └── SKILL.md
 │       └── release-quality-gate/
 │           ├── SKILL.md
-│           └── scripts/validate_architecture.js
+│           ├── resources/template_production_readiness.md
+│           └── scripts/
+│               ├── validate_architecture.js
+│               └── verify_production_gate_probe.js
 └── docs/
     └── agent-architecture/
         ├── overview.md

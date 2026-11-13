@@ -66,6 +66,15 @@ pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1"
 node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "."
 ```
 
+### Auditer un projet avant mise en production (`JWT`, `Secrets`, `Logs`, `Sauvegardes`)
+```powershell
+# Audit standard (signale les failles code en FAIL et le Restore Drill manquant en NOT VERIFIED)
+node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js" "<chemin_du_projet>"
+
+# Coupe-circuit strict avant déploiement réel en production (exige Restore Drill = VALIDE)
+node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js" "<chemin_du_projet>" --strict-prod
+```
+
 ### Déployer cette architecture en 1 commande vers un autre projet ONOGRAPH
 Le script réutilisable `install-onograph-architecture.ps1` copie `AGENTS.md`, `.agents/` (`rules`, `skills`, `hooks.json`, `skills.json`), `docs/agent-architecture/` et durcit `.gitignore` sans jamais écraser un fichier métier existant :
 ```powershell

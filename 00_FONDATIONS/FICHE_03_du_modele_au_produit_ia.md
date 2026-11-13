@@ -67,6 +67,11 @@ Un **vrai produit IA (`REAL PRODUCT`)** repose donc sur une architecture à **de
   4. La résistance aux tentatives d'injection de prompt.
 - **Traçabilité unitaire (`Tracing a single request`)** : chaque exécution journalise un `trace_id` reliant `prompt_version`, `model_id`, identifiants des sources consultées, outils invoqués, nombre de jetons (entrée/cache/sortie), latence en `ms` et statut final.
 - **Défense contre l'injection indirecte (`Testing for attacks`)** : tout contenu provenant de l'extérieur est encapsulé comme donnée non fiable (jamais concaténé aveuglément aux consignes système) et ne peut jamais élargir les permissions de l'utilisateur courant.
+- **Verrou de Pré-Production `Infra x IA` (4 piliers obligatoires avant mise en ligne)** :
+  1. **`JWT` & Identité hors-prompt** : vérification cryptographique serveur (`jwt.verify` / `getUser`, zéro fallback secret), stockage `HttpOnly/Secure` ou `expo-secure-store`, et propagation immuable de `{ user_id, tenant_id, role }` jusqu'au `RLS` et aux outils (anti-*Confused Deputy*).
+  2. **`Secrets`, Webhooks & `git log`** : zéro secret exposé côté client ni dans l'historique Git, vérification HMAC des webhooks, `process.env` hors portée des outils LLM et plafond financier sur l'AI Gateway.
+  3. **`Logs` en 3 flux séparés** : logs techniques JSON masqués (*redaction* des tokens/mots de passe/PII + erreurs `500` muettes), trace IA (`trace_id`) et table `AuditLog` immuable.
+  4. **`Sauvegardes` des 4 actifs & *Restore Drill*** : Base SQL + Buckets fichiers sources RAG + Prompts/Schémas/Evals Git + Export `SyncQueue` Offline. Sans exercice réel de restauration daté (*Restore Drill*), la mise en production demeure `NOT VERIFIED`.
 
 ---
 
@@ -99,4 +104,5 @@ flowchart TD
 - Skill d'ingénierie associé : `.agents/skills/ai-production-engineering/SKILL.md`
 - Sonde de contrôle automatique : `.agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js`
 - Gabarit universel de cas d'évaluation : `.agents/skills/ai-production-engineering/resources/template_golden_evals.json`
+- Sonde & manifeste de pré-production (`Bloc 06`) : `.agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js` et `resources/template_production_readiness.md`
 - Routeur technologique `T1.5` : `06_ECOSYSTEME/agency-tech-radar/SKILL.md`
