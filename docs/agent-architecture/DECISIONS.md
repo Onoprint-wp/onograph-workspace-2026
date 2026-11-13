@@ -52,3 +52,14 @@ Ce registre consigne les choix structurants retenus lors de la conception et de 
 - **Contexte** : Lors du test réel d'invocation `invoke_subagent(..., Workspace="share")` et `Workspace="branch"` au sein même de la session ayant initialisé `git init`, le moteur Antigravity a renvoyé `share workspace not supported for VCS type Unknown` et `it is in a Git repository ... that the language server did not detect when the workspace was opened; reopen the workspace to branch it with its VCS`, tandis que `git worktree add` natif fonctionne immédiatement avec les chemins comportant des espaces et les fichiers `.gitkeep`.
 - **Décision** : Documenter explicitement dans `.agents/rules/collaboration.md`, `delegation-protocol.md` et `install-onograph-architecture.ps1` l'obligation de réouvrir le workspace dans Antigravity après un `git init` initial avant d'utiliser `share` ou `branch` (et d'utiliser `inherit` à périmètres disjoints durant la session d'initialisation).
 - **Conséquence** : Élimination de toute erreur surprise lors de l'amorçage d'un nouveau projet client non encore versionné.
+
+---
+
+## ADR-007 - Doctrine Universelle d'Ingénierie IA en Production (`MODEL -> REAL PRODUCT`) et Critère n°7 du Tech Radar
+- **Date** : 2026-11-13
+- **Contexte** : L'encadrement des agents de développement (blocs `01-02`) devait être complété par un cadre universel et agnostique couvrant l'IA embarquée dans les produits livrés (blocs `03` Données mouvantes/RAG, `04` Refus du fine-tuning prématuré, `05` AI Gateway/Coûts/Cache, `06` Evals, `trace_id` et anti-Prompt Injection), adaptable à chaque typologie de projet sans sur-ingénierie.
+- **Décision** :
+  1. Formaliser la doctrine universelle dans `00_FONDATIONS/FICHE_03_du_modele_au_produit_ia.md` (+ `VISUEL_03_du_modele_au_produit_ia.png` et `.html`).
+  2. Ajouter le skill transversal `.agents/skills/ai-production-engineering/` (chargé à la demande = `0` jeton permanent), accompagné du gabarit `resources/template_golden_evals.json` et de la sonde `scripts/verify_ai_engineering_probe.js`.
+  3. Étendre `06_ECOSYSTEME/agency-tech-radar/SKILL.md` et `ADR_00_STACK_DECISION.md` avec un **7e critère décisionnel** (`0/5` à `5/5`) verrouillant l'un des 6 modes standards (`NONE`, `BUILD_TIME`, `PUBLIC_READONLY`, `TENANT_RAG_HITL`, `OFFLINE_ASYNC_QUEUE`, `BATCH_WORKFLOW`).
+- **Conséquence** : Couverture bout-en-bout des 6 piliers d'ingénierie IA pour tout `Projet [X]`, propagée automatiquement vers les autres workspaces via `install-onograph-architecture.ps1`.

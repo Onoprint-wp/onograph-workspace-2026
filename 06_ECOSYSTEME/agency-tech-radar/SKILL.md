@@ -1,6 +1,6 @@
 ---
 name: agency-tech-radar
-description: "Skill d'Orientation Technologique & Choix des Langages (Temps T1.5). Analyse 6 critères objectifs dès le cadrage (complexité métier, contrainte Offline terrain, volumétrie financière/RBAC, exigence SEO/GEO SSR, cible matérielle Web/Mobile/POS, budget Cloud client) pour sélectionner le profil technologique optimal (Profils A à E) et verrouiller ADR_00_STACK_DECISION.md avant toute implémentation."
+description: "Skill d'Orientation Technologique & Choix des Langages (Temps T1.5). Analyse 7 critères objectifs dès le cadrage (complexité métier, contrainte Offline terrain, volumétrie financière/RBAC, exigence SEO/GEO SSR, cible matérielle Web/Mobile/POS, budget Cloud client, intensité IA embarquée & données mouvantes) pour sélectionner le profil technologique optimal (Profils A à E), verrouiller le mode IA et générer ADR_00_STACK_DECISION.md avant toute implémentation."
 ---
 
 # 🧭 AGENCY TECH RADAR (Choix des Langages & Orientation Technologique en `T1.5`)
@@ -10,15 +10,22 @@ Votre mission intervient au **Temps `T1.5` (immédiatement après le Cadrage Mé
 
 ---
 
-## 🎯 1. Les 6 Critères Décisionnels Évalués Dès le Départ
+## 🎯 1. Les 7 Critères Décisionnels Évalués Dès le Départ
 
-Avant de proposer une stack, évaluez systématiquement le projet sur ces **6 axes notés de 1 à 5** :
-1. **Complexité Métier & Rôles (`RBAC`)** : Simple présentation (`1`) vs Multi-rôles Caissier/Gérant/Comptable/Auditeur (`5`).
-2. **Contrainte *Offline-First* Terrain** : Connexion stable (`1`) vs Zone à coupures 3G/Fibre exigeant une continuité locale à 100 % (`5`).
-3. **Criticité Arithmétique & Financière** : Devis informatif (`1`) vs Caisse POS, TVA, Stocks, Grand Livre OHADA et Mobile Money (`5`).
-4. **Exigence SEO & Agentic GEO 2026 (`SSR`)** : Outil interne fermé (`1`) vs Acquisition publique maximale sur Google et les 9 bots IA (`5`).
-5. **Cible Matérielle & Ergonomie** : Navigateur Desktop/Mobile classique (`1`), Terminal POS + Imprimante Thermique `80mm` (`3`), Smartphone Terrain Android/iOS à une main (`5`).
-6. **Budget Cloud & Capacité de Maintenance Client** : Zéro abonnement serveur souhaité (`1`) vs Infrastructure Cloud scalable multi-boutiques (`5`).
+Avant de proposer une stack, évaluez systématiquement le projet sur ces **7 axes** :
+1. **Complexité Métier & Rôles (`RBAC`)** (`1` à `5`) : Simple présentation (`1`) vs Multi-rôles Caissier/Gérant/Comptable/Auditeur (`5`).
+2. **Contrainte *Offline-First* Terrain** (`1` à `5`) : Connexion stable (`1`) vs Zone à coupures 3G/Fibre exigeant une continuité locale à 100 % (`5`).
+3. **Criticité Arithmétique & Financière** (`1` à `5`) : Devis informatif (`1`) vs Caisse POS, TVA, Stocks, Grand Livre OHADA et Mobile Money (`5`).
+4. **Exigence SEO & Agentic GEO 2026 (`SSR`)** (`1` à `5`) : Outil interne fermé (`1`) vs Acquisition publique maximale sur Google et les 9 bots IA (`5`).
+5. **Cible Matérielle & Ergonomie** (`1` à `5`) : Navigateur Desktop/Mobile classique (`1`), Terminal POS + Imprimante Thermique `80mm` (`3`), Smartphone Terrain Android/iOS à une main (`5`).
+6. **Budget Cloud & Capacité de Maintenance Client** (`1` à `5`) : Zéro abonnement serveur souhaité (`1`) vs Infrastructure Cloud scalable multi-boutiques (`5`).
+7. **Intensité IA Embarquée & Criticité des Données Mouvantes** (`0` à `5`) :
+   - `0` = Aucune IA runtime (`Mode : NONE`).
+   - `1` = IA utilisée uniquement à la conception / arbres JSON compilés (`Mode : BUILD_TIME` -> `Profil A`).
+   - `2` = Assistant d'orientation public borné sans outil d'écriture (`Mode : PUBLIC_READONLY` -> `Profil B`).
+   - `3 - 4` = IA Métier multi-tenant sous `RLS` + validation humaine (`Mode : TENANT_RAG_HITL` -> `Profil C`) ou IA Mobile différée via `SyncQueue` (`Mode : OFFLINE_ASYNC_QUEUE` -> `Profil D`).
+   - `5` = Pipeline documentaire, RAG évolutif ou agent métier industriel (`Mode : BATCH_WORKFLOW` -> `Profil E`).
+   *(Dès que ce Critère 7 vaut `>= 1`, activer obligatoirement le skill transversal `.agents/skills/ai-production-engineering/SKILL.md`.)*
 
 ---
 

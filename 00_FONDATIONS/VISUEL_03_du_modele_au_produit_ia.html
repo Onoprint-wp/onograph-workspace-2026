@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Memo n°3 - Du Modele Brut au Produit IA Reel en Production</title>
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --panel: #121826;
+      --card: #1c2333;
+      --gray: #282c35;
+      --yellow: #e7c02f;
+      --yellow-soft: #f8e185;
+      --bordeaux: #5a1830;
+      --bordeaux-light: #912d42;
+      --rose-soft: #fda4af;
+      --emerald: #10b981;
+      --emerald-soft: #a7f3d0;
+      --slate: #94a3b8;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(to right, rgba(231, 192, 47, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(231, 192, 47, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      padding: 28px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+    header {
+      background: var(--panel);
+      border: 2px solid var(--yellow);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 26px; letter-spacing: -0.01em; margin-top: 6px; }
+    .subtitle { color: var(--sub); font-size: 15px; margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .p-gold { background: rgba(231, 192, 47, 0.16); color: var(--yellow-soft); border: 1.5px solid var(--yellow); }
+    .p-bordeaux { background: rgba(90, 24, 48, 0.65); color: var(--rose-soft); border: 1.5px solid var(--bordeaux-light); }
+    .p-emerald { background: rgba(16, 185, 129, 0.18); color: var(--emerald-soft); border: 1.5px solid var(--emerald); }
+    .ribbon {
+      background: var(--panel);
+      border: 2px solid var(--bordeaux-light);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .ribbon .arrow { color: var(--yellow); font-weight: 700; font-size: 15px; }
+    .layer {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+    }
+    .l-gold { border-color: var(--yellow); }
+    .l-bordeaux { border-color: var(--bordeaux-light); }
+    .l-emerald { border-color: var(--emerald); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-left: 5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card.c-bordeaux { border-left-color: var(--bordeaux-light); }
+    .card.c-emerald { border-left-color: var(--emerald); }
+    .card:hover, .card.active {
+      transform: translateY(-2px);
+      border-color: var(--yellow);
+      background: #232c40;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card h3 { font-size: 16px; color: var(--text); }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gray);
+      color: var(--yellow-soft);
+      border: 1px solid var(--yellow);
+      white-space: nowrap;
+    }
+    .card ul { list-style: none; font-size: 13.5px; color: var(--sub); }
+    .card ul li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-weight: bold;
+    }
+    .btn-print {
+      background: rgba(231, 192, 47, 0.18);
+      color: var(--yellow-soft);
+      border: 1.5px solid var(--yellow);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #inspector {
+      position: sticky;
+      bottom: 16px;
+      background: rgba(18, 24, 38, 0.97);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 14.5px;
+    }
+    @media (max-width: 1200px) {
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="pill p-gold">FICHE MEMO N°3 | DOCTRINE UNIVERSELLE D'INGENIERIE IA ONOGRAPH</span>
+        <h1>Du Modele Brut au Produit IA Reel en Production (MODEL -> REAL PRODUCT)</h1>
+        <p class="subtitle">Cliquez sur n'importe quelle brique universelle ou cas specifique pour afficher sa regle d'arbitrage et ses controles.</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">Imprimer / PDF</button>
+    </header>
+
+    <div class="ribbon">
+      <span class="pill p-bordeaux" style="margin:0;">MODEL (15%)</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-gold" style="margin:0;">01. AGENTS</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-gold" style="margin:0;">02. MONDE EXT.</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-bordeaux" style="margin:0;">03. DONNEES</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-bordeaux" style="margin:0;">04. COMPORTEMENT</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-emerald" style="margin:0;">05. COUT & CACHE</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-emerald" style="margin:0;">06. PRODUCTION</span>
+      <span class="arrow">--&gt;</span>
+      <span class="pill p-emerald" style="margin:0;">REAL PRODUCT (100%)</span>
+    </div>
+
+    <!-- ETAGE 1 -->
+    <section class="layer l-gold">
+      <span class="pill p-gold">ETAGE 1 | TRONC COMMUN UNIVERSEL : LES 6 BRIQUES OBLIGATOIRES AUTOUR DU MODELE</span>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card" data-tip="Le LLM ne calcule jamais un montant financier et ne decide jamais seul d'un droit d'acces : il extrait ou synthetise, puis le code serveur deterministe calcule en entiers (Int) et applique le RBAC.">
+          <div class="card-head"><h3>01. Agents, Planification & Memoire</h3><span class="tag">BLOC 01</span></div>
+          <ul>
+            <li>Frontiere stricte : LLM interprete, code calcule</li>
+            <li>Contexte permanent sobre (anti Lost-in-Middle)</li>
+            <li>Sous-agents isoles pour l'exploration lourde</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Tout appel d'outil (Tool Calling / MCP) est valide cote serveur via un schema strict (Zod / JSON Schema) avant execution.">
+          <div class="card-head"><h3>02. Monde Exterieur, MCP & Skills</h3><span class="tag">BLOC 02</span></div>
+          <ul>
+            <li>Chargement Lazy des Skills et connecteurs MCP</li>
+            <li>Validation serveur stricte des arguments d'outils</li>
+            <li>Verrou humain sur toute action irreversible</li>
+          </ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Piege n°1 en production ('When data keeps changing') : chaque document indexe doit porter un tenant_id, une date de validite et etre invalide des que la source metier change.">
+          <div class="card-head"><h3>03. Donnees Metier, Fraicheur & Verite</h3><span class="tag">BLOC 03</span></div>
+          <ul>
+            <li>Horodatage et version sur chaque source lue</li>
+            <li>Cloisonnement tenant_id / RLS AVANT recherche</li>
+            <li>Abstention explicite si la source est absente</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card c-bordeaux" data-tip="Dans 95 % des projets, le fine-tuning (LoRA/RL) est contre-productif au demarrage : il fige des connaissances perissables. Prioriser Prompt Systeme + RAG/SQL + Outils + Few-shot.">
+          <div class="card-head"><h3>04. Comportement Modele (Zero LoRA hatif)</h3><span class="tag">BLOC 04</span></div>
+          <ul>
+            <li>Interdiction du fine-tuning prematuré</li>
+            <li>Prompt Systeme -&gt; RAG/SQL -&gt; Outils -&gt; Few-shot</li>
+            <li>Distillation reservee aux tres forts volumes</li>
+          </ul>
+        </div>
+        <div class="card c-emerald" data-tip="Aucune cle API LLM dans le front-end. Passer par une AI Gateway serveur gerant le routage Flash/Pro, le Prompt Caching et un plafond mensuel par organisation.">
+          <div class="card-head"><h3>05. AI Gateway, Routage & Coûts</h3><span class="tag">BLOC 05</span></div>
+          <ul>
+            <li>Zero cle LLM publique cote navigateur/mobile</li>
+            <li>Routage modele leger (Flash) vs lourd (Pro)</li>
+            <li>Prompt caching + coupe-circuit budgetaire</li>
+          </ul>
+        </div>
+        <div class="card c-emerald" data-tip="Pour garantir que le produit fonctionne toujours le mois suivant : suite evals/golden_cases.json (>= 10 cas), trace_id sur chaque appel et isolation <untrusted_data> contre la Prompt Injection.">
+          <div class="card-head"><h3>06. Production : Evals, Trace & Bouclier</h3><span class="tag">BLOC 06</span></div>
+          <ul>
+            <li>Jeu reproductible evals/golden_cases.json</li>
+            <li>Trace unitaire (trace_id, prompt_v, cout, ms)</li>
+            <li>Bouclier anti-Prompt Injection indirecte</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAGE 2 -->
+    <section class="layer l-bordeaux">
+      <span class="pill p-bordeaux">ETAGE 2 | DECLINAISON PAR CAS SPECIFIQUES (/agency-tech-radar - CRITERE N°7 : 0/5 -> 5/5)</span>
+      <div class="grid-5">
+        <div class="card" data-tip="Cas 1 (Profil A) : aucun appel LLM en production. L'IA sert uniquement pendant la conception (textes, llms.txt, arbres JSON deterministes). Cout serveur : 0.">
+          <div class="card-head"><h3>Cas 1 · PROFIL A</h3><span class="tag">0 - 1 / 5</span></div>
+          <ul>
+            <li>Mode : BUILD_TIME</li>
+            <li>Vitrine / Outil statique</li>
+            <li>Arbres JSON compiles</li>
+            <li>0 cle API · 0 cout runtime</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Cas 2 (Profil B) : assistant d'information public sur route SSR protegee par rate-limiting IP, plafond quotidien, Prompt Caching et aucun outil d'ecriture interne.">
+          <div class="card-head"><h3>Cas 2 · PROFIL B</h3><span class="tag">2 / 5</span></div>
+          <ul>
+            <li>Mode : PUBLIC_READONLY</li>
+            <li>Corporate SSR public</li>
+            <li>Rate-limit + Prompt Cache</li>
+            <li>Zero outil d'ecriture</li>
+          </ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Cas 3 (Profil C) : SaaS B2B / ERP multi-tenant. Recherche SQL + pgvector filtree par RLS (tenant_id) AVANT le modele, quotas par client et validation humaine HITL.">
+          <div class="card-head"><h3>Cas 3 · PROFIL C</h3><span class="tag">3 - 4 / 5</span></div>
+          <ul>
+            <li>Mode : TENANT_RAG_HITL</li>
+            <li>SaaS / ERP Multi-Tenant</li>
+            <li>SQL + pgvector sous RLS</li>
+            <li>Validation humaine HITL</li>
+          </ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Cas 4 (Profil D) : application mobile terrain Offline-First. Validation locale immediate sans reseau, mise en file SyncQueue et enrichissement IA asynchrone a la reconnexion.">
+          <div class="card-head"><h3>Cas 4 · PROFIL D</h3><span class="tag">3 - 4 / 5</span></div>
+          <ul>
+            <li>Mode : OFFLINE_ASYNC</li>
+            <li>Mobile Offline-First</li>
+            <li>File SyncQueue locale</li>
+            <li>IA/OCR au retour reseau</li>
+          </ul>
+        </div>
+        <div class="card c-emerald" data-tip="Cas 5 (Profil E) : pipelines documentaires et agents metier. Extraction typee idempotente, seuil de confiance routant vers un humain et suite evals/ bloquante.">
+          <div class="card-head"><h3>Cas 5 · PROFIL E</h3><span class="tag">5 / 5</span></div>
+          <ul>
+            <li>Mode : BATCH_WORKFLOW</li>
+            <li>Pipelines Data & Agents</li>
+            <li>Seuil confiance -&gt; Humain</li>
+            <li>Suite evals/ bloquante CI</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARBITRAGE DONNEES -->
+    <section class="layer l-emerald">
+      <span class="pill p-emerald">ARBITRAGE UNIVERSEL : QUEL MECANISME CHOISIR POUR LES DONNEES METIER ?</span>
+      <div class="grid-4">
+        <div class="card c-emerald" data-tip="Exemple : reglement interieur, grille de prestations stable, charte de marque. L'injection directe avec Prompt Caching est plus simple, plus rapide et plus exacte qu'un RAG.">
+          <h3>1. Corpus fixe &lt; 30 pages</h3>
+          <ul><li>Injection directe + Prompt Caching</li><li>Zero base vectorielle inutile</li></ul>
+        </div>
+        <div class="card c-emerald" data-tip="Exemple : stock restant, solde client, tarif unitaire exact, statut d'une commande. Toujours interroger SQL ou une API deterministe via Tool Calling.">
+          <h3>2. Chiffres, stocks, tarifs</h3>
+          <ul><li>Requete SQL / API deterministe</li><li>Jamais de RAG approximatif</li></ul>
+        </div>
+        <div class="card c-emerald" data-tip="Exemple : base documentaire juridique, manuels techniques multiples, archives contrats. Combiner recherche lexicale (BM25), vecteurs, RLS tenant_id et citation de source.">
+          <h3>3. Base &gt; 50 docs mouvants</h3>
+          <ul><li>RAG Hybride (BM25 + Vecteurs)</li><li>Filtre RLS + date de validite</li></ul>
+        </div>
+        <div class="card c-emerald" data-tip="Uniquement lorsqu'un classifieur ou extracteur stable depasse 100 000 appels mensuels et possede deja son jeu d'evaluation de reference.">
+          <h3>4. Volume &gt; 100k appels/mois</h3>
+          <ul><li>Distillation vers modele leger</li><li>Apres preuve sur suite evals/</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <div id="inspector">
+      <div id="inspector-text">
+        <strong>Inspecteur d'ingenierie IA :</strong> Cliquez sur n'importe quelle carte ci-dessus pour afficher sa regle d'architecture et ses garde-fous de production.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const inspectorText = document.getElementById('inspector-text');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        const h = card.querySelector('h3');
+        const title = h ? h.innerText : 'Detail';
+        inspectorText.innerHTML = '<strong>' + title + ' :</strong> ' + card.getAttribute('data-tip');
+      });
+    });
+  </script>
+</body>
+</html>

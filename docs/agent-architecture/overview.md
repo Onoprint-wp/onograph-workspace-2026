@@ -72,6 +72,10 @@ FORMATION ANTIGRAVITY/
 │       │   └── SKILL.md
 │       ├── backend-review/
 │       │   └── SKILL.md
+│       ├── ai-production-engineering/
+│       │   ├── SKILL.md
+│       │   ├── resources/template_golden_evals.json
+│       │   └── scripts/verify_ai_engineering_probe.js
 │       ├── visual-validation/
 │       │   └── SKILL.md
 │       └── release-quality-gate/
@@ -110,13 +114,14 @@ FORMATION ANTIGRAVITY/
 
 ## 4. Catalogue des Skills Disponibles en Priorité Workspace
 
-### 4.1 Les 6 Skills Transversaux (`.agents/skills/` - Priorité #1)
+### 4.1 Les 7 Skills Transversaux (`.agents/skills/` - Priorité #1)
 1. **`project-audit`** : audit initial en lecture seule d'un dossier projet (inclut `scripts/audit_workspace.ps1`).
 2. **`ux-ui-review`** : audit et conception ergonomique, design tokens, responsive, accessibilité et conformité charte.
 3. **`frontend-implementation`** : architecture de composants, intégration UI sans élément mort, performance et sécurité client.
 4. **`backend-review`** : revue API, schémas de données, RBAC, anti-IDOR, précision comptable et secrets serveur.
-5. **`visual-validation`** : tests parcours et contrôle visuel desktop/mobile via sous-agent `browser` et `chrome-devtools-mcp`.
-6. **`release-quality-gate`** : qualification finale de livraison et vérification structurelle (inclut `scripts/validate_architecture.js`).
+5. **`ai-production-engineering`** : ingénierie IA universelle `MODEL -> REAL PRODUCT` déclinée selon les Profils `A` à `E` (fraîcheur données/RAG, refus du fine-tuning prématuré, AI Gateway/coûts/cache, `trace_id`, anti-Prompt Injection et sonde `scripts/verify_ai_engineering_probe.js`).
+6. **`visual-validation`** : tests parcours et contrôle visuel desktop/mobile via sous-agent `browser` et `chrome-devtools-mcp`.
+7. **`release-quality-gate`** : qualification finale de livraison et vérification structurelle (inclut `scripts/validate_architecture.js`).
 
 ### 4.2 Skills Métier Exposés via `.agents/skills.json` (Priorité #2)
 - **Les 16 Skills d'usine `06_ECOSYSTEME/`** : `agency-guardrails-zero-error`, `agency-cadrage-360`, `agency-tech-radar`, `agency-design-system`, `agency-copy-geo-2026`, `agency-data-devops`, `web-builder-pro`, `saas-builder-pro`, `mobile-builder-pro`, `web-qa-auditor`, `saas-qa-auditor`, `mobile-qa-auditor`, `agency-livrables-pro`, `master-web-az`, `master-saas-az`, `master-mobile-az`.

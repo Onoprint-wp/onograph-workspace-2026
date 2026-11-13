@@ -175,6 +175,7 @@ const expectedSkills = [
   'ux-ui-review',
   'frontend-implementation',
   'backend-review',
+  'ai-production-engineering',
   'visual-validation',
   'release-quality-gate',
 ];

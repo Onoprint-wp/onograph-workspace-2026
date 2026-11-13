@@ -54,13 +54,13 @@ Dans Antigravity, les **Agents 01 à 07** constituent des **responsabilités log
 - **Mécanisme natif privilégié** : exécution directe ou travailleur dédié (`define_subagent` avec `EnableWriteTools: true` / `swarm` en mode `workspace: "share"`).
 
 ### Agent 04 - Back-end & Data Engineer
-- **Missions** : conception des API et de la logique métier, modélisation des schémas de données, authentification/RBAC, anti-IDOR, calculs financiers entiers (`XAF`/`EUR`), *Soft Delete* comptable et sécurité des secrets serveur.
-- **Skill associé** : `.agents/skills/backend-review/SKILL.md` (et `agency-data-devops` / `saas-builder-pro`).
+- **Missions** : conception des API et de la logique métier, modélisation des schémas de données, authentification/RBAC, anti-IDOR, calculs financiers entiers (`XAF`/`EUR`), *Soft Delete* comptable, sécurité des secrets serveur et ingénierie des briques IA serveur (`AI Gateway`, `RAG` sous `RLS`, `trace_id`).
+- **Skill associé** : `.agents/skills/backend-review/SKILL.md`, `.agents/skills/ai-production-engineering/SKILL.md` (et `agency-data-devops` / `saas-builder-pro`).
 - **Mécanisme natif privilégié** : exécution directe ou travailleur dédié en mode `workspace: "share"` + `firebase-mcp-server` / `stripe` (test) / CLI Prisma ou Supabase.
 
 ### Agent 05 - QA & Security Engineer
-- **Missions** : écriture et exécution des tests automatisés, contrôle de compilation et de non-régression, audit de sécurité applicative (secrets, injections, permissions) et vérification des critères d'acceptation.
-- **Skill associé** : `.agents/skills/release-quality-gate/SKILL.md` (et `*-qa-auditor` / `agency-guardrails-zero-error`).
+- **Missions** : écriture et exécution des tests automatisés, contrôle de compilation et de non-régression, audit de sécurité applicative (secrets, injections, *Indirect Prompt Injection*, permissions), validation des jeux d'évaluation IA (`evals/golden_cases.json`) et vérification des critères d'acceptation.
+- **Skill associé** : `.agents/skills/release-quality-gate/SKILL.md`, `.agents/skills/ai-production-engineering/SKILL.md` (et `*-qa-auditor` / `agency-guardrails-zero-error`).
 - **Mécanisme natif privilégié** : sous-agent d'audit en lecture (`research` ou `define_subagent` avec `EnableWriteTools: false`) complété par l'exécution des suites de tests via `run_command`.
 
 ### Agent 06 - Browser & Visual Validation

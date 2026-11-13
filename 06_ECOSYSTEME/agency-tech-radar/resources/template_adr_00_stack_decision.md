@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Notation des 6 Critères Décisionnels (`/5`)
+## 1. Notation des 7 Critères Décisionnels (`/5`)
 
 | Critère d'Évaluation | Score (`/5`) | Justification Métier & Terrain |
 | :--- | :---: | :--- |
@@ -18,12 +18,14 @@
 | **4. Exigence SEO & Agentic GEO (`SSR`)** | `[X]/5` | `[Justification]` |
 | **5. Cible Matérielle (Web / POS 80mm / Mobile)** | `[X]/5` | `[Justification]` |
 | **6. Budget Cloud & Autonomie Client** | `[X]/5` | `[Justification]` |
+| **7. Intensité IA Embarquée & Données Mouvantes** | `[0-5]/5` | `[Justification + arbitrage données : statique / SQL / RAG]` |
 
 ---
 
 ## 2. Stack Technologique & Langages Verrouillés
 
 - **Langage Principal** : `[Ex: TypeScript 5.x strict / HTML5+CSS3+JS ES6+]`
+- **Mode d'Ingénierie IA Retenu** : `[NONE | BUILD_TIME | PUBLIC_READONLY | TENANT_RAG_HITL | OFFLINE_ASYNC_QUEUE | BATCH_WORKFLOW]`
 - **Framework Front-End / Mobile** : `[Ex: Next.js 15 App Router / Expo SDK 52 / Vanilla JS]`
 - **Styling & Animations** : `[Ex: Tailwind CSS + Radix UI + Framer Motion GPU 60fps]`
 - **ORM & Base Locale (Offline)** : `[Ex: Prisma + SQLite (dev.db / better-sqlite3 / IndexedDB)]`
