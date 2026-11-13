@@ -287,6 +287,12 @@ for (const dName of expectedDocs) {
   }
 }
 
+const auditReportPath = path.join(rootDir, 'docs', 'agent-architecture', 'audit-and-validation-report.md');
+if (fs.existsSync(auditReportPath)) {
+  checkHygiene('docs/agent-architecture/audit-and-validation-report.md', fs.readFileSync(auditReportPath, 'utf8'));
+  recordPass('docs/agent-architecture/audit-and-validation-report.md conforme');
+}
+
 const visualPngPath = path.join(rootDir, 'docs', 'agent-architecture', 'visuel-onograph-architecture-v1.png');
 if (!fs.existsSync(visualPngPath)) {
   warnings.push('docs/agent-architecture/visuel-onograph-architecture-v1.png absent');

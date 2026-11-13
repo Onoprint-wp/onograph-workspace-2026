@@ -34,7 +34,7 @@ Ce document consigne de manière factuelle l'audit initial de l'environnement ac
 
 1. **Réouverture requise après un tout premier `git init` pour `workspace: "share"` et `"branch"` (`ADR-006`)** : le serveur de langage Antigravity détecte le dépôt Git uniquement à l'ouverture du dossier. Dans ce workspace désormais muni de `.git` et de ses 8 `.gitkeep`, `share` et `branch` seront nativement opérationnels dès votre prochaine réouverture du dossier (ou *Developer: Reload Window*).
 2. **Comportement vérifié de `EnableWriteTools: false`** : la désactivation des outils d'écriture retire `write_file`, `edit_file` et `run_command` du sous-agent. Le script `audit_workspace.ps1` est donc exécuté par le Principal Orchestrator avant ou après délégation analytique.
-3. **Préservation totale des projets existants** : en dehors des deux remplacements typographiques ponctuels (`—` vers `-` dans `VISUEL_02_plan_fonctionnement_agents.html` et `PROJET_COMPLET_ULRITECH.md`) et de la mise à jour de l'index `README.md` expressément validés par le Human Architect, 100 % des fichiers projets existants sont intacts.
+3. **Préservation totale des projets existants** : en dehors des deux remplacements typographiques ponctuels (tiret cadratin `U+2014` vers `-` dans `VISUEL_02_plan_fonctionnement_agents.html` et `PROJET_COMPLET_ULRITECH.md`) et de la mise à jour de l'index `README.md` expressément validés par le Human Architect, 100 % des fichiers projets existants sont intacts.
 
 ---
 
