@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONOGRAPH Agent Architecture v1.0 - Plan Visuel Interactif</title>
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --panel: #121826;
+      --card: #1c2333;
+      --gray: #282c35;
+      --yellow: #e7c02f;
+      --yellow-soft: #f8e185;
+      --bordeaux: #5a1830;
+      --bordeaux-light: #912d42;
+      --rose-soft: #fda4af;
+      --emerald: #10b981;
+      --emerald-soft: #a7f3d0;
+      --crimson: #e11d48;
+      --slate: #94a3b8;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(to right, rgba(231, 192, 47, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(231, 192, 47, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      padding: 28px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+    header {
+      background: var(--panel);
+      border: 2px solid var(--yellow);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 27px; letter-spacing: -0.01em; margin-top: 6px; }
+    .subtitle { color: var(--sub); font-size: 15px; margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .p-gold { background: rgba(231, 192, 47, 0.16); color: var(--yellow-soft); border: 1.5px solid var(--yellow); }
+    .p-bordeaux { background: rgba(90, 24, 48, 0.65); color: var(--rose-soft); border: 1.5px solid var(--bordeaux-light); }
+    .p-emerald { background: rgba(16, 185, 129, 0.18); color: var(--emerald-soft); border: 1.5px solid var(--emerald); }
+    .p-gray { background: var(--gray); color: var(--text); border: 1.5px solid var(--slate); }
+    .swatches {
+      background: var(--gray);
+      border: 1.5px solid var(--bordeaux-light);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 280px;
+    }
+    .swatches-row { display: flex; gap: 8px; margin-top: 8px; }
+    .swatch { width: 42px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); }
+    .layer {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+    }
+    .l-gold { border-color: var(--yellow); }
+    .l-bordeaux { border-color: var(--bordeaux-light); }
+    .l-emerald { border-color: var(--emerald); }
+    .l-slate { border-color: var(--slate); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 6px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 10px 0 14px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-left: 5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card.c-bordeaux { border-left-color: var(--bordeaux-light); }
+    .card.c-emerald { border-left-color: var(--emerald); }
+    .card:hover, .card.active {
+      transform: translateY(-2px);
+      border-color: var(--yellow);
+      background: #232c40;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card h3 { font-size: 16px; color: var(--text); }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gray);
+      color: var(--yellow-soft);
+      border: 1px solid var(--yellow);
+    }
+    .card ul { list-style: none; font-size: 13.5px; color: var(--sub); }
+    .card ul li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-weight: bold;
+    }
+    .step-box {
+      background: var(--card);
+      border: 1.5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .step-box.sb-bordeaux { border-color: var(--bordeaux-light); }
+    .step-box.sb-emerald { border-color: var(--emerald); }
+    .step-box:hover, .step-box.active { transform: translateY(-2px); background: #232c40; }
+    .step-box strong { display: block; font-size: 14px; color: var(--yellow-soft); margin-bottom: 4px; }
+    .step-box.sb-bordeaux strong { color: var(--rose-soft); }
+    .step-box.sb-emerald strong { color: var(--emerald-soft); }
+    .step-box span { font-size: 13px; color: var(--sub); }
+    .connector {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: -6px 0 12px 0;
+    }
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid rgba(148,163,184,0.28);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .constraints-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .constraint-item {
+      background: var(--card);
+      border: 1px solid rgba(145, 45, 66, 0.65);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+    .btn-print {
+      background: rgba(231, 192, 47, 0.18);
+      color: var(--yellow-soft);
+      border: 1.5px solid var(--yellow);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(231, 192, 47, 0.3); }
+    #inspector {
+      position: sticky;
+      bottom: 16px;
+      background: rgba(18, 24, 38, 0.97);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 14.5px;
+    }
+    @media (max-width: 1180px) {
+      .grid-4, .grid-6, .grid-2, .constraints-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="pill p-gold">ONOGRAPH AGENT ARCHITECTURE v1.0 | GOOGLE ANTIGRAVITY (agy 1.3.5+)</span>
+        <h1>Architecture Souveraine d'Orchestration Multi-Agents ONOGRAPH</h1>
+        <p class="subtitle">Cliquez sur n'importe quel composant pour inspecter sa regle, son fichier associe et son protocole d'usage.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <div class="swatches">
+          <div style="font-size:12px; font-weight:700; color:var(--yellow-soft);">CHARTE SOUVERAINE ONOGRAPH</div>
+          <div style="font-size:12px; color:var(--sub); font-family:Consolas, monospace;">#E7C02F · #5A1830 · #912D42 · #282C35 · #10B981</div>
+          <div class="swatches-row">
+            <div class="swatch" style="background:#e7c02f;" title="Or ONOGRAPH #E7C02F"></div>
+            <div class="swatch" style="background:#5a1830;" title="Bordeaux #5A1830"></div>
+            <div class="swatch" style="background:#912d42;" title="Bordeaux Clair #912D42"></div>
+            <div class="swatch" style="background:#282c35;" title="Anthracite #282C35"></div>
+            <div class="swatch" style="background:#10b981;" title="Emeraude Validation #10B981"></div>
+          </div>
+        </div>
+        <button class="btn-print" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+    </header>
+
+    <!-- NIVEAU 1 -->
+    <section class="layer l-gold">
+      <span class="pill p-gold">NIVEAU 1 | HUMAN ARCHITECT (PROPRIETAIRE, ARBITRE & SIGNATAIRE UNIQUE)</span>
+      <div class="grid-4">
+        <div class="card" data-tip="Vous fixez l'objectif metier, le budget et les priorites. Ciblez precisement un dossier client avec @01_SITES_WEB/... pour garantir l'etancheite.">
+          <div class="card-head"><h3>1. Proprietaire des Objectifs</h3><span class="tag">DECIDEUR</span></div>
+          <ul><li>Brief metier, priorites & perimetre</li><li>Ciblage @fichier, @dossier, @[Quote]</li></ul>
+        </div>
+        <div class="card" data-tip="Toute modification majeure passe par un Artefact de Plan soumis a votre validation avant execution (/plan). Les chartes clients validees sont intouchables.">
+          <div class="card-head"><h3>2. Arbitre Technique & Creatif</h3><span class="tag">ARBITRE</span></div>
+          <ul><li>Validation de l'Artefact de Plan (/plan)</li><li>Preservation des chartes graphiques</li></ul>
+        </div>
+        <div class="card" data-tip="Aucune suppression de fichier, migration destructive DB ou mise en production n'est permise sans votre autorisation explicite. Arret obligatoire devant CAPTCHA/Paiement.">
+          <div class="card-head"><h3>3. Validateur Operations Critiques</h3><span class="tag">CONTROLE</span></div>
+          <ul><li>Accord requis : DB prod, deploy, delete</li><li>Relais manuel CAPTCHA / Auth / Paiement</li></ul>
+        </div>
+        <div class="card" data-tip="Un livrable n'est accepte que sur presentation de preuves d'execution verifiables (tests, captures, sondes).">
+          <div class="card-head"><h3>4. Acceptation Finale</h3><span class="tag">SIGNATAIRE</span></div>
+          <ul><li>Exige des preuves reelles d'execution</li><li>Seul signataire du GO de livraison</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <span class="pill p-gold" style="margin:0;">DESCENDANT : Brief, /plan, /teamwork, Validation Artefact</span>
+      <span class="pill p-emerald" style="margin:0;">REMONTANT : Plan verifiable, Diagnostics, Preuves Quality Gate</span>
+    </div>
+
+    <!-- NIVEAU 2 -->
+    <section class="layer l-bordeaux">
+      <span class="pill p-bordeaux">NIVEAU 2 | PRINCIPAL ORCHESTRATOR (PROTOCOLE D'EXECUTION OBLIGATOIRE EN 6 ETAPES)</span>
+      <div class="grid-6">
+        <div class="step-box" data-tip="Etape 1 (UNDERSTAND) : analyser le brief, auditer l'existant en lecture seule (project-audit) et identifier tout ce qui doit etre preserve.">
+          <strong>1. UNDERSTAND</strong><span>Contexte, contraintes & existant a preserver</span>
+        </div>
+        <div class="step-box" data-tip="Etape 2 (PLAN) : decouper en taches atomiques verifiables, identifier les dependances et soumettre un Artefact de plan avant toute refonte.">
+          <strong>2. PLAN</strong><span>Decoupage verifiable, risques & Artefact</span>
+        </div>
+        <div class="step-box sb-bordeaux" data-tip="Etape 3 (EXECUTE) : appliquer les changements dans le seul perimetre autorise ; deleguer en mode isolé (share/branch) si le parallelisme apporte un gain reel.">
+          <strong>3. EXECUTE</strong><span>Edition ciblee ou delegation isolee</span>
+        </div>
+        <div class="step-box sb-bordeaux" data-tip="Etape 4 (OBSERVE) : lire systematiquement les codes retour, journaux console/terminal et captures sans rien supposer.">
+          <strong>4. OBSERVE</strong><span>Codes retour, logs, sorties & captures</span>
+        </div>
+        <div class="step-box sb-emerald" data-tip="Etape 5 (VERIFY) : compiler, lancer les tests automatises, verifier le rendu desktop/mobile et passer les sondes validate_architecture.js et zero_error_gate.js.">
+          <strong>5. VERIFY</strong><span>Build, tests, sondes & rendu navigateur</span>
+        </div>
+        <div class="step-box sb-emerald" data-tip="Etape 6 (DELIVER) : consolider les livrables, documenter les decisions dans DECISIONS.md et remettre le verdict Quality Gate avec preuves.">
+          <strong>6. DELIVER</strong><span>Changements, preuves, limites & docs</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card c-bordeaux" data-tip="Defini dans AGENTS.md Section 2 : evite toute boucle infinie ou degradation du code en cas d'obstacle environnemental ou technique.">
+          <div class="card-head"><h3>Garde-fou d'Auto-Correction (Max 3 Essais)</h3><span class="tag">STOP LOOP</span></div>
+          <ul><li>Apres 3 tentatives infructueuses sur un meme blocage : arret immediat des modifications, diagnostic factuel et options soumises au Human Architect.</li></ul>
+        </div>
+        <div class="card" data-tip="Defini dans .agents/rules/collaboration.md : aucun sous-agent ou worker swarm n'est lance sans ces 6 parametres explicites.">
+          <div class="card-head"><h3>Contrat de Delegation (6 Champs Obligatoires)</h3><span class="tag">CONTRAT</span></div>
+          <ul><li>1. Objectif · 2. Perimetre autorise · 3. Fichiers concernes · 4. Dependances · 5. Criteres de reussite · 6. Livrable attendu</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <span class="pill p-gold" style="margin:0;">invoke_subagent (Contexte isole / Lecture seule / Browser)</span>
+      <span class="pill p-bordeaux" style="margin:0;">swarm + workspace: "share" | "branch" (Code parallele sans conflit)</span>
+    </div>
+
+    <!-- NIVEAU 3 -->
+    <section class="layer l-gold">
+      <span class="pill p-gold">NIVEAU 3 | 7 AGENTS SPECIALISES (RESPONSABILITES LOGIQUES & COMPTE RENDU NORMALISE)</span>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="card" data-tip="Fichier : .agents/skills/project-audit/SKILL.md + scripts/audit_workspace.ps1. Cadrage fonctionnel, parcours utilisateurs et audit non destructif.">
+          <div class="card-head"><h3>Agent 01 · Product & Business</h3><span class="tag">ANALYST</span></div>
+          <ul><li>Besoins, parcours & criteres d'acceptation</li><li>Skill : project-audit (+ audit_workspace.ps1)</li></ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Fichier : .agents/skills/ux-ui-review/SKILL.md + .agents/rules/design-system.md. Respect des chartes clients/ONOGRAPH, responsive et WCAG 2.2 AA.">
+          <div class="card-head"><h3>Agent 02 · UX/UI & Design</h3><span class="tag">DESIGN</span></div>
+          <ul><li>Tokens, responsive, WCAG 2.2 AA, chartes</li><li>Skill : ux-ui-review + StitchMCP</li></ul>
+        </div>
+        <div class="card" data-tip="Fichier : .agents/skills/frontend-implementation/SKILL.md. Architecture composants, 4 etats d'interface (loading/empty/error/success) et zero bouton mort.">
+          <div class="card-head"><h3>Agent 03 · Front-end Engineer</h3><span class="tag">FRONT</span></div>
+          <ul><li>Composants, 4 etats UI, perf, zero lien mort</li><li>Skill : frontend-implementation</li></ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Fichier : .agents/skills/backend-review/SKILL.md. Validation entrees serveur, RBAC, anti-IDOR, RLS PostgreSQL/Supabase et montants XAF/EUR en entiers.">
+          <div class="card-head"><h3>Agent 04 · Back-end & Data</h3><span class="tag">BACK</span></div>
+          <ul><li>API, schemas, RBAC, anti-IDOR, RLS, entiers</li><li>Skill : backend-review</li></ul>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card c-emerald" data-tip="Fichier : .agents/skills/release-quality-gate/SKILL.md. Execution des tests automatises, verification des permissions et chasse aux secrets exposes.">
+          <div class="card-head"><h3>Agent 05 · QA & Security</h3><span class="tag">QA / SEC</span></div>
+          <ul><li>Tests auto, non-regression, audit secrets</li><li>Skill : release-quality-gate</li></ul>
+        </div>
+        <div class="card c-emerald" data-tip="Fichier : .agents/skills/visual-validation/SKILL.md. Pilotage du sous-agent browser (modele flash) certifie par BROWSER_HOST_FACTS et chrome-devtools-mcp.">
+          <div class="card-head"><h3>Agent 06 · Browser & Visual</h3><span class="tag">BROWSER</span></div>
+          <ul><li>Parcours reels desktop/mobile, console/net</li><li>Skill : visual-validation + browser (flash)</li></ul>
+        </div>
+        <div class="card" data-tip="Guides docs/agent-architecture/*, journal DECISIONS.md, install-onograph-architecture.ps1 et procedure de rollback non destructive.">
+          <div class="card-head"><h3>Agent 07 · Docs & Release</h3><span class="tag">RELEASE</span></div>
+          <ul><li>Guides techniques, DECISIONS.md, rollback</li><li>Skill : release-quality-gate</li></ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Tout agent delegue remet obligatoirement ces 6 sections pour permettre au Principal Orchestrator de consolider et verifier sans angle mort.">
+          <div class="card-head"><h3>Compte Rendu (6 Rubriques)</h3><span class="tag">RAPPORT</span></div>
+          <ul><li>1. Travail · 2. Fichiers · 3. Tests executes</li><li>4. Resultats · 5. Problemes · 6. Risques</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIVEAU 4 -->
+    <section class="layer l-slate">
+      <span class="pill p-gray">NIVEAU 4 | SHARED CAPABILITIES (RESSOURCES TRANSVERSALES & PRIORITE WORKSPACE)</span>
+      <div class="grid-4">
+        <div class="card" data-tip="Budget permanent maitrise (~2 200 tokens sur 20 000 max) : seules AGENTS.md, architecture.md et security.md sont always_on ; les 4 autres s'activent par glob ou model_decision.">
+          <div class="card-head"><h3>Regles Persistantes</h3><span class="tag">RULES</span></div>
+          <ul>
+            <li>AGENTS.md racine (sans YAML, &lt;24 Ko)</li>
+            <li>always_on : architecture.md & security.md</li>
+            <li>model_decision : collaboration & testing</li>
+            <li>glob : code-quality & design-system</li>
+          </ul>
+        </div>
+        <div class="card c-bordeaux" data-tip="Contourne la saturation des 1 422 skills globaux : .agents/skills/ (Priorite #1) + .agents/skills.json (Priorite #2) garantissent la disponibilite immediate des 26 skills ONOGRAPH.">
+          <div class="card-head"><h3>26 Skills Prioritaires</h3><span class="tag">SKILLS</span></div>
+          <ul>
+            <li>Priorite #1 : 6 skills .agents/skills/*</li>
+            <li>Priorite #2 : .agents/skills.json</li>
+            <li>16 skills metier 06_ECOSYSTEME/</li>
+            <li>4 skills souverains onograph-*</li>
+          </ul>
+        </div>
+        <div class="card c-emerald" data-tip=".agents/hooks.json embarque pre_tool_guard.js (desactive par defaut, activable via enabled: true) pour intercepter rm -rf, DROP TABLE, git reset --hard ou deploy prod.">
+          <div class="card-head"><h3>Hooks, Sondes & Git</h3><span class="tag">DEVOPS</span></div>
+          <ul>
+            <li>.agents/hooks.json (pre_tool_guard.js)</li>
+            <li>validate_architecture.js & zero_error_gate</li>
+            <li>Git main + .gitignore + .gitkeep</li>
+            <li>install-onograph-architecture.ps1</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Aucune fonctionnalite MCP n'est simulee : si un connecteur optionnel (ex: prisma-mcp-server, supabase) n'est pas monte, l'agent bascule vers la CLI locale documentee.">
+          <div class="card-head"><h3>MCP & Memoire Hors-Projet</h3><span class="tag">MCP / MEM</span></div>
+          <ul>
+            <li>Actifs : Stitch, Chrome, Firebase, Stripe</li>
+            <li>NotebookLM + Google Workspace OAuth</li>
+            <li>Artefacts & scratch/ dans brain/&lt;id&gt;/</li>
+            <li>Registre architectural : DECISIONS.md</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIVEAU 5 -->
+    <div class="grid-2" style="margin-bottom:20px;">
+      <section class="layer l-emerald" style="margin-bottom:0;">
+        <span class="pill p-emerald">NIVEAU 5A | HUMAN VALIDATION & QUALITY GATE A PREUVES</span>
+        <p style="font-size:14px; color:var(--sub); margin-bottom:8px;">Aucune tache n'est declaree terminee parce que du code a ete genere : seule la preuve d'execution fait foi.</p>
+        <div class="verdict-row"><span class="pill p-emerald" style="margin:0;">PASS</span><span>Tous les controles requis executes et 100 % conformes</span></div>
+        <div class="verdict-row"><span class="pill p-gold" style="margin:0;">PASS WITH WARNINGS</span><span>Controles critiques reussis, reserves mineures documentees</span></div>
+        <div class="verdict-row"><span class="pill p-bordeaux" style="margin:0; border-color:var(--crimson);">FAIL</span><span>Critere bloquant en echec : livraison bloquee jusqu'a correction</span></div>
+        <div class="verdict-row"><span class="pill p-gray" style="margin:0;">NOT VERIFIED</span><span>Controle non executable faute d'outil/acces : signale explicitement</span></div>
+      </section>
+
+      <section class="layer l-bordeaux" style="margin-bottom:0;">
+        <span class="pill p-bordeaux">NIVEAU 5B | 10 CONTRAINTES ABSOLUES DE PROTECTION ONOGRAPH</span>
+        <div class="constraints-grid">
+          <div class="constraint-item">01. Zero suppression sans accord humain</div>
+          <div class="constraint-item">06. Zero secret ou cle API expose en clair</div>
+          <div class="constraint-item">02. Zero modif DB prod sans validation</div>
+          <div class="constraint-item">07. Zero remplacement d'une charte validee</div>
+          <div class="constraint-item">03. Zero deploiement prod sans autorisation</div>
+          <div class="constraint-item">08. Zero invention de test, metrique ou URL</div>
+          <div class="constraint-item">04. Zero operation de paiement autonome</div>
+          <div class="constraint-item">09. Zero fin de mission si un controle est FAIL</div>
+          <div class="constraint-item">05. Zero bypass Auth / Acces / CAPTCHA</div>
+          <div class="constraint-item">10. Zero melange de donnees entre clients</div>
+        </div>
+      </section>
+    </div>
+
+    <div id="inspector">
+      <div id="inspector-text">
+        <strong>Inspecteur architectural ONOGRAPH :</strong> Cliquez sur n'importe quelle carte ou etape ci-dessus pour afficher sa regle operationnelle et les fichiers associes.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const interactiveItems = document.querySelectorAll('.card, .step-box');
+    const inspectorText = document.getElementById('inspector-text');
+    interactiveItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        interactiveItems.forEach((el) => el.classList.remove('active'));
+        item.classList.add('active');
+        const heading = item.querySelector('h3, strong');
+        const title = heading ? heading.innerText : 'Composant';
+        inspectorText.innerHTML = '<strong>' + title + ' :</strong> ' + item.getAttribute('data-tip');
+      });
+    });
+  </script>
+</body>
+</html>

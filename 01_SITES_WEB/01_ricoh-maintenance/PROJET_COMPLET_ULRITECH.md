@@ -31,7 +31,7 @@
 ## 1. VISION GLOBALE & CADRAGE DU PROJET
 
 * **Nom de la marque** : **UlriTech Copieurs**
-* **Promesse de marque** : *L'Expertise Indépendante Ricoh — Zéro Interruption d'Impression.*
+* **Promesse de marque** : *L'Expertise Indépendante Ricoh - Zéro Interruption d'Impression.*
 * **Porteur du projet** : Ulrich, Technicien Électromécanicien spécialisé sur les systèmes d'impression numérique Ricoh.
 * **Maître d'œuvre** : Votre Agence de Communication & d'Ingénierie (Pôles : IT, Graphisme, Marketing, Impression).
 * **Cible B2B prioritaire** : 

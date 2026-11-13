@@ -17,6 +17,8 @@ $wsRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 $managedPaths = @(
     "AGENTS.md",
+    ".agents\hooks.json",
+    ".agents\scripts\pre_tool_guard.js",
     ".agents\skills.json",
     ".agents\rules\architecture.md",
     ".agents\rules\code-quality.md",
@@ -56,7 +58,7 @@ foreach ($rel in $managedPaths) {
 }
 
 if (-not $DryRun) {
-    foreach ($emptyCandidate in @(".agents\rules", ".agents\skills", ".agents", "docs")) {
+    foreach ($emptyCandidate in @(".agents\rules", ".agents\skills", ".agents\scripts", ".agents", "docs")) {
         $p = Join-Path $wsRoot $emptyCandidate
         if ((Test-Path -LiteralPath $p) -and ((Get-ChildItem -LiteralPath $p -Force).Count -eq 0)) {
             Remove-Item -LiteralPath $p -Force

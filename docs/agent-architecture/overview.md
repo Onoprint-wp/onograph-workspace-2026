@@ -6,6 +6,10 @@ Ce document présente l'architecture agentique déployée dans le workspace `FOR
 
 ## 1. Schéma d'Architecture Final (5 Niveaux)
 
+> **Référentiels visuels inclus** :
+> - Affiche haute résolution aux couleurs souveraines ONOGRAPH : `docs/agent-architecture/visuel-onograph-architecture-v1.png`
+> - Plan interactif HTML cliquable : `docs/agent-architecture/visuel-onograph-architecture-v1.html`
+
 ```mermaid
 flowchart TD
     L1["NIVEAU 1 : HUMAN ARCHITECT (Objectifs, priorites, arbitrage et acceptation finale)"]
@@ -47,7 +51,10 @@ FORMATION ANTIGRAVITY/
 ├── .gitignore
 ├── AGENTS.md
 ├── .agents/
+│   ├── hooks.json
 │   ├── skills.json
+│   ├── scripts/
+│   │   └── pre_tool_guard.js
 │   ├── rules/
 │   │   ├── architecture.md
 │   │   ├── code-quality.md
@@ -79,6 +86,9 @@ FORMATION ANTIGRAVITY/
         ├── operations-guide.md
         ├── DECISIONS.md
         ├── audit-and-validation-report.md
+        ├── visuel-onograph-architecture-v1.png
+        ├── visuel-onograph-architecture-v1.html
+        ├── install-onograph-architecture.ps1
         └── rollback-architecture.ps1
 ```
 

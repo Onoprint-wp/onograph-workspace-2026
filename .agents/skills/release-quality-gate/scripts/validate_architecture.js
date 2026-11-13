@@ -239,6 +239,30 @@ if (!fs.existsSync(skillsJsonPath)) {
   }
 }
 
+// 4b. Verification .agents/hooks.json et scripts associes
+const hooksJsonPath = path.join(rootDir, '.agents', 'hooks.json');
+if (!fs.existsSync(hooksJsonPath)) {
+  warnings.push('.agents/hooks.json absent (optionnel)');
+} else {
+  try {
+    const rawHooks = fs.readFileSync(hooksJsonPath, 'utf8');
+    checkHygiene('.agents/hooks.json', rawHooks);
+    const parsedHooks = JSON.parse(rawHooks);
+    const guardCfg = parsedHooks['onograph-destructive-command-guard'];
+    const guardScriptPath = path.join(rootDir, '.agents', 'scripts', 'pre_tool_guard.js');
+    if (!guardCfg || typeof guardCfg.enabled !== 'boolean') {
+      recordFail('.agents/hooks.json : structure onograph-destructive-command-guard invalide');
+    } else if (!fs.existsSync(guardScriptPath)) {
+      recordFail('.agents/scripts/pre_tool_guard.js manquant alors que .agents/hooks.json le reference');
+    } else {
+      checkHygiene('.agents/scripts/pre_tool_guard.js', fs.readFileSync(guardScriptPath, 'utf8'));
+      recordPass(`.agents/hooks.json + pre_tool_guard.js valides (enabled: ${guardCfg.enabled})`);
+    }
+  } catch (err) {
+    recordFail(`.agents/hooks.json : JSON invalide (${err.message})`);
+  }
+}
+
 // 5. Verification docs/agent-architecture/
 const expectedDocs = [
   'overview.md',
@@ -246,17 +270,28 @@ const expectedDocs = [
   'delegation-protocol.md',
   'quality-gates.md',
   'operations-guide.md',
+  'DECISIONS.md',
+  'install-onograph-architecture.ps1',
+  'rollback-architecture.ps1',
+  'visuel-onograph-architecture-v1.html',
 ];
 for (const dName of expectedDocs) {
   const dPath = path.join(rootDir, 'docs', 'agent-architecture', dName);
   const rel = `docs/agent-architecture/${dName}`;
   if (!fs.existsSync(dPath)) {
-    recordFail(`Documentation manquante : ${rel}`);
+    recordFail(`Documentation ou outil manquant : ${rel}`);
   } else {
     const content = fs.readFileSync(dPath, 'utf8');
     checkHygiene(rel, content);
     recordPass(`${rel} present et conforme`);
   }
+}
+
+const visualPngPath = path.join(rootDir, 'docs', 'agent-architecture', 'visuel-onograph-architecture-v1.png');
+if (!fs.existsSync(visualPngPath)) {
+  warnings.push('docs/agent-architecture/visuel-onograph-architecture-v1.png absent');
+} else {
+  recordPass(`docs/agent-architecture/visuel-onograph-architecture-v1.png present (${fs.statSync(visualPngPath).size} octets)`);
 }
 
 console.log('=== VALIDATION ONOGRAPH AGENT ARCHITECTURE v1.0 ===');

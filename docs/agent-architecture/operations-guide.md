@@ -66,6 +66,19 @@ pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1"
 node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "."
 ```
 
+### Déployer cette architecture en 1 commande vers un autre projet ONOGRAPH
+Le script réutilisable `install-onograph-architecture.ps1` copie `AGENTS.md`, `.agents/` (`rules`, `skills`, `hooks.json`, `skills.json`), `docs/agent-architecture/` et durcit `.gitignore` sans jamais écraser un fichier métier existant :
+```powershell
+# 1. Simulation sans écriture (-DryRun par défaut)
+pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_NOUVEAU_PROJET" -DryRun
+
+# 2. Déploiement réel (+ initialisation Git optionnelle si absent)
+pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_NOUVEAU_PROJET" -Apply -InitGitIfMissing
+```
+
+### Activer le verrou déterministe `PreToolUse` (`.agents/hooks.json`)
+Par défaut, `.agents/hooks.json` est livré avec `"enabled": false` pour ne pas modifier vos habitudes tant que vous ne le décidez pas. Pour activer l'interception automatique (`force_ask`) des commandes sensibles (`Remove-Item -Recurse`, `rm -rf`, `DROP TABLE`, `git reset --hard`, déploiements prod), passez `"enabled": true` dans `.agents/hooks.json`.
+
 ---
 
 ## 4. Procédure de Retour Arrière (Rollback de la Configuration)

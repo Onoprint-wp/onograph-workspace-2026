@@ -33,3 +33,14 @@ Ce registre consigne les choix structurants retenus lors de la conception et de 
 - **Contexte** : Antigravity `1.3.5` propose nativement les sous-agents intégrés (`research`, `browser`, `image-generator`, `self`), la création dynamique de session (`define_subagent`) et l'essaim (`swarm`), mais ne charge pas de fichiers statiques `.agents/subagents/` hors plugins compilés.
 - **Décision** : Modéliser les Agents 01 à 07 comme responsabilités logiques adossées aux 6 `SKILL.md` de `.agents/skills/`, et les instancier en sous-agents réels via `invoke_subagent`, `define_subagent` ou `swarm` selon le besoin réel d'isolation ou de parallélisme.
 - **Conséquence** : Zéro commande fictive, compatibilité 100 % native et souplesse d'exécution entre tâches légères et chantiers parallèles.
+
+---
+
+## ADR-005 - Finitions d'Exploitation : Parité Worktrees `.gitkeep`, Hook `PreToolUse` opt-in et Déploiement Multi-Workspaces
+- **Date** : 2026-11-13
+- **Contexte** : Trois besoins complémentaires ont été identifiés et validés : (1) Git ignore par défaut les dossiers vides lors de la création de copies de travail `workspace: "share"` / `"branch"`, (2) un garde-fou déterministe `PreToolUse` renforce la sécurité terminal sans gêner l'usage courant, et (3) l'architecture doit pouvoir être répliquée en une commande sur d'autres projets ONOGRAPH.
+- **Décision** :
+  1. Ajouter un marqueur `.gitkeep` dans les 8 répertoires initialement vides (`_RESSOURCES`, `02_SEO_ANALYTICS`, `03_DESIGN_CONTENUS/*`, `04_AUTOMATISATION_DATA/*`).
+  2. Livrer `.agents/hooks.json` (`"enabled": false` par défaut, activable à la demande) couplé à `.agents/scripts/pre_tool_guard.js` (`force_ask` sur suppressions récursives, `DROP/TRUNCATE`, `git reset --hard` et déploiements prod).
+  3. Fournir `docs/agent-architecture/install-onograph-architecture.ps1` (`-DryRun` par défaut) ainsi que le référentiel visuel aux couleurs souveraines ONOGRAPH (`visuel-onograph-architecture-v1.png` et `.html`).
+- **Conséquence** : Arborescence 100 % identique dans les worktrees isolés `share`/`branch`, protection terminal activable sans friction et portabilité immédiate vers tous les futurs projets clients.
