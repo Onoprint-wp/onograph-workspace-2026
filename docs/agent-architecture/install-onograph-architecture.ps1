@@ -171,6 +171,7 @@ if ($InitGitIfMissing) {
         } else {
             git -C $TargetWorkspace init -b main | Out-Null
             Write-Output "[GIT INIT] Depot Git initialise sur main"
+            Write-Output "[IMPORTANT] Si ce dossier etait deja ouvert dans Antigravity, reouvrez le workspace (Reload Window) et effectuez un premier commit avant d'utiliser workspace: 'share' ou 'branch'."
         }
     }
 }

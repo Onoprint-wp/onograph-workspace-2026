@@ -22,7 +22,7 @@ Chaque prompt envoyé via `invoke_subagent` ou `swarm(action="add")` doit spéci
 
 ## 3. Prévention des Conflits d'Écriture
 - **Interdiction absolue** de lancer deux agents simultanément en écriture sur un même fichier.
-- Lorsque plusieurs agents modifient du code en parallèle dans un dépôt Git initialisé, privilégier **`workspace: "share"`** (copie de travail isolée type *git worktree*) ou **`workspace: "branch"`** (clone dédié), puis consolider et vérifier avant fusion.
+- Lorsque plusieurs agents modifient du code en parallèle dans un dépôt Git déjà ouvert, privilégier **`workspace: "share"`** (copie de travail isolée type *git worktree*) ou **`workspace: "branch"`** (clone dédié), puis consolider et vérifier avant fusion. **Attention** : si `git init` vient d'être exécuté durant la session courante, le serveur de langage Antigravity conserve `VCS type Unknown` jusqu'à la réouverture du workspace (*Reload Window* / réouvrir le dossier) ; d'ici là, utiliser `workspace: "inherit"` avec des répertoires d'écriture strictement disjoints.
 - Si `workspace: "inherit"` est utilisé, cloisonner chaque agent dans un répertoire de sortie exclusif et disjoint.
 
 ## 4. Compte Rendu Structuré Exigé de Chaque Sous-Agent

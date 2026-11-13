@@ -14,7 +14,7 @@ Ce guide définit les règles opérationnelles permettant de faire collaborer pl
 | Deux chantiers indépendants modifiant du code en parallèle | Sous-agents spécialisés ou Essaim | `define_subagent` + `invoke_subagent` ou `swarm(action="add")` | `share` (ou `branch`) |
 | Revue sécurité/QA indépendante après développement | Sous-agent auditeur impartial | `define_subagent(EnableWriteTools=false)` + `invoke_subagent` | `inherit` |
 
-> **Prérequis technique vérifié** : les modes `workspace: "share"` et `workspace: "branch"` s'appuient sur Git. Ils fonctionnent nativement dans ce workspace car le dépôt Git racine est initialisé. Si vous ouvrez un autre dossier externe dépourvu de `.git`, initialisez d'abord Git ou utilisez des dossiers de sortie disjoints en mode `inherit`.
+> **Prérequis technique vérifié (`agy 1.3.5`)** : les modes `workspace: "share"` et `workspace: "branch"` s'appuient sur la détection Git effectuée par le serveur de langage Antigravity **à l'ouverture du workspace**. Si un dépôt `.git` vient d'être initialisé en cours de session (`git init`), Antigravity retourne `VCS type Unknown` jusqu'à ce que vous réouvriez le dossier (*Reload Window* / *Reopen Workspace*). Dès la réouverture suivante, `.git` et les marqueurs `.gitkeep` étant présents, `share` et `branch` sont pleinement actifs ; avant réouverture, utilisez `workspace: "inherit"` sur des dossiers disjoints.
 
 ---
 

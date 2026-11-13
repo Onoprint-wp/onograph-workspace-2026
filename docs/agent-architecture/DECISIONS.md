@@ -44,3 +44,11 @@ Ce registre consigne les choix structurants retenus lors de la conception et de 
   2. Livrer `.agents/hooks.json` (`"enabled": false` par défaut, activable à la demande) couplé à `.agents/scripts/pre_tool_guard.js` (`force_ask` sur suppressions récursives, `DROP/TRUNCATE`, `git reset --hard` et déploiements prod).
   3. Fournir `docs/agent-architecture/install-onograph-architecture.ps1` (`-DryRun` par défaut) ainsi que le référentiel visuel aux couleurs souveraines ONOGRAPH (`visuel-onograph-architecture-v1.png` et `.html`).
 - **Conséquence** : Arborescence 100 % identique dans les worktrees isolés `share`/`branch`, protection terminal activable sans friction et portabilité immédiate vers tous les futurs projets clients.
+
+---
+
+## ADR-006 - Détection VCS à l'ouverture par le Language Server Antigravity (`share` / `branch`)
+- **Date** : 2026-11-13
+- **Contexte** : Lors du test réel d'invocation `invoke_subagent(..., Workspace="share")` et `Workspace="branch"` au sein même de la session ayant initialisé `git init`, le moteur Antigravity a renvoyé `share workspace not supported for VCS type Unknown` et `it is in a Git repository ... that the language server did not detect when the workspace was opened; reopen the workspace to branch it with its VCS`, tandis que `git worktree add` natif fonctionne immédiatement avec les chemins comportant des espaces et les fichiers `.gitkeep`.
+- **Décision** : Documenter explicitement dans `.agents/rules/collaboration.md`, `delegation-protocol.md` et `install-onograph-architecture.ps1` l'obligation de réouvrir le workspace dans Antigravity après un `git init` initial avant d'utiliser `share` ou `branch` (et d'utiliser `inherit` à périmètres disjoints durant la session d'initialisation).
+- **Conséquence** : Élimination de toute erreur surprise lors de l'amorçage d'un nouveau projet client non encore versionné.
