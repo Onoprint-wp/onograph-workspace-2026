@@ -1,0 +1,83 @@
+# Guide Pratique d'Exploitation pour les Projets ONOGRAPH
+
+Ce guide explique comment utiliser concrètement l'architecture agentique **ONOGRAPH v1.0** au quotidien dans Google Antigravity, comment démarrer un nouveau projet et comment revenir en arrière si nécessaire.
+
+---
+
+## 1. Fonctionnement Automatique au Quotidien
+
+Dès l'ouverture du workspace `d:\BUREAU 2026\FORMATION ANTIGRAVITY` dans Antigravity :
+1. **`AGENTS.md`**, **`.agents/rules/architecture.md`** et **`.agents/rules/security.md`** sont actifs automatiquement à chaque échange.
+2. Les règles **`code-quality.md`** et **`design-system.md`** s'activent automatiquement dès que l'agent lit ou modifie un fichier de code ou d'interface correspondant à leurs motifs `glob`.
+3. Les règles **`collaboration.md`** et **`testing.md`** ainsi que les **26 Skills prioritaires** (les 6 skills de `.agents/skills/` + les 16 skills de `06_ECOSYSTEME/` + les 4 skills `onograph-*` via `.agents/skills.json`) sont chargés à la demande selon votre brief, sans saturer la mémoire.
+
+---
+
+## 2. Recettes de Lancement par Type de Mission
+
+### Cas A - Auditer ou reprendre un projet existant sans rien casser
+```text
+/plan
+Utilise le skill project-audit sur @01_SITES_WEB/01_ricoh-maintenance :
+1. Dresse l'état technique et fonctionnel actuel sans modifier aucun fichier.
+2. Identifie les risques et propose un plan d'évolution vérifiable.
+```
+
+### Cas B - Concevoir ou refondre une interface UX/UI
+```text
+/plan
+En appliquant ux-ui-review et frontend-implementation sur @[dossier-projet] :
+- Objectif : [décrire l'écran ou le parcours]
+- Contrainte : conserver strictement la charte graphique existante du projet
+- Vérification attendue : test desktop/mobile et rapport visual-validation
+```
+
+### Cas C - Développer une fonctionnalité complète Front + Back en parallèle
+```text
+/plan /teamwork
+Développe la fonctionnalité [nom] dans @[dossier-projet] selon le protocole ONOGRAPH :
+1. Fige d'abord le contrat de données et le plan soumis à validation.
+2. Délègue en parallèle Front-end (Agent 03) et Back-end (Agent 04) en mode workspace "share".
+3. Exécute la recette QA/Sécurité (Agent 05), la validation navigateur (Agent 06) et livre le verdict release-quality-gate.
+```
+
+### Cas D - Lancer l'usine complète A-à-Z (`06_ECOSYSTEME/`) sur un nouveau client
+Vos commandes maîtres existantes restent 100 % compatibles et bénéficient désormais de la priorité workspace :
+- Site web / Landing page : `/master-web-az /teamwork /plan`
+- SaaS / ERP / Portail métier : `/master-saas-az /teamwork /plan`
+- Application mobile Expo / PWA : `/master-mobile-az /teamwork /plan`
+
+---
+
+## 3. Commandes Utiles de Vérification & Maintenance
+
+### Vérifier la santé de l'architecture agentique à tout moment
+```powershell
+node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
+```
+
+### Auditer rapidement un sous-dossier projet en lecture seule
+```powershell
+pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1" -TargetPath "01_SITES_WEB/01_ricoh-maintenance"
+```
+
+### Vérifier la conformité typographique T0 (`zero_error_gate.js`)
+```powershell
+node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "."
+```
+
+---
+
+## 4. Procédure de Retour Arrière (Rollback de la Configuration)
+
+Si vous souhaitez désinstaller ou réinitialiser uniquement la couche de configuration **ONOGRAPH Agent Architecture v1.0** sans toucher à aucun projet métier :
+
+1. **Simulation à blanc (par défaut, ne supprime rien)** :
+   ```powershell
+   pwsh -NoProfile -File "docs/agent-architecture/rollback-architecture.ps1" -DryRun
+   ```
+2. **Exécution effective après vérification de la liste affichée** :
+   ```powershell
+   pwsh -NoProfile -File "docs/agent-architecture/rollback-architecture.ps1" -ConfirmRollback
+   ```
+3. **Alternative Git atomique** : l'installation étant isolée dans un commit dédié après le snapshot initial, vous pouvez également inspecter ou annuler ce commit avec `git log --oneline -n 5` puis `git revert <hash_commit_architecture>`.

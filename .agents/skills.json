@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "path": "06_ECOSYSTEME"
+    },
+    {
+      "path": "~/.gemini/config/skills",
+      "include_only": [
+        "onograph-brand-and-rules",
+        "onograph-client-portal-and-pdf",
+        "onograph-rbac-and-workflows",
+        "onograph-snapshot-guard"
+      ]
+    }
+  ]
+}

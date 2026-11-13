@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+// validate_architecture.js - Sonde de conformite ONOGRAPH Agent Architecture v1.0
+// Verifie sans aucune action destructive :
+// 1. AGENTS.md (presence, < 24 Ko, absence de frontmatter YAML)
+// 2. .agents/rules/*.md (scan a plat, frontmatter YAML valide, triggers snake_case, < 24 Ko, budget tokens)
+// 3. .agents/skills/<name>/SKILL.md (frontmatter name + description valides)
+// 4. .agents/skills.json (validite JSON et existence des cibles declarees)
+// 5. docs/agent-architecture/* (presence des guides requis)
+// 6. Hygiene typographique et securite (zero U+2014/U+2013, zero fuite de secret)
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const rootDir = path.resolve(process.argv[2] || process.cwd());
+const errors = [];
+const warnings = [];
+const checks = [];
+
+function recordPass(msg) {
+  checks.push(`[PASS] ${msg}`);
+}
+
+function recordFail(msg) {
+  errors.push(msg);
+  checks.push(`[FAIL] ${msg}`);
+}
+
+function parseFrontmatter(content) {
+  if (!content.startsWith('---\n') && !content.startsWith('---\r\n')) {
+    return null;
+  }
+  const lines = content.split(/\r?\n/);
+  let endIdx = -1;
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i].trim() === '---') {
+      endIdx = i;
+      break;
+    }
+  }
+  if (endIdx === -1) return null;
+
+  const fmLines = lines.slice(1, endIdx);
+  const data = {};
+  let currentKey = null;
+  let multilineBuf = [];
+
+  const flushMultiline = () => {
+    if (currentKey) {
+      data[currentKey] = multilineBuf.join(' ').trim();
+      currentKey = null;
+      multilineBuf = [];
+    }
+  };
+
+  for (const line of fmLines) {
+    if (/^\s+/.test(line) && currentKey) {
+      multilineBuf.push(line.trim());
+      continue;
+    }
+    flushMultiline();
+    const m = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/);
+    if (m) {
+      const key = m[1];
+      let val = m[2].trim();
+      if (val === '>-' || val === '>' || val === '|-' || val === '|') {
+        currentKey = key;
+        multilineBuf = [];
+      } else {
+        val = val.replace(/^["']|["']$/g, '');
+        data[key] = val;
+      }
+    }
+  }
+  flushMultiline();
+  return data;
+}
+
+function checkHygiene(relPath, content) {
+  if (content.includes('\u2014') || content.includes('\u2013')) {
+    recordFail(`Caractere U+2014 ou U+2013 interdit dans ${relPath}`);
+  }
+  if (/sk_live_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z-_]{35}/.test(content)) {
+    recordFail(`Motif de cle API reelle detecte dans ${relPath}`);
+  }
+}
+
+// 1. Verification AGENTS.md
+const agentsMdPath = path.join(rootDir, 'AGENTS.md');
+let alwaysOnBytes = 0;
+if (!fs.existsSync(agentsMdPath)) {
+  recordFail('AGENTS.md manquant a la racine du workspace');
+} else {
+  const content = fs.readFileSync(agentsMdPath, 'utf8');
+  const bytes = Buffer.byteLength(content, 'utf8');
+  alwaysOnBytes += bytes;
+  if (bytes > 24000) {
+    recordFail(`AGENTS.md depasse la limite Antigravity de 24 000 octets (${bytes} octets)`);
+  } else if (content.startsWith('---\n') || content.startsWith('---\r\n')) {
+    recordFail('AGENTS.md ne doit pas contenir de frontmatter YAML selon agy-customizations');
+  } else {
+    recordPass(`AGENTS.md valide (${bytes} octets, sans frontmatter YAML)`);
+  }
+  checkHygiene('AGENTS.md', content);
+}
+
+// 2. Verification .agents/rules/*.md
+const expectedRules = [
+  'architecture.md',
+  'code-quality.md',
+  'design-system.md',
+  'security.md',
+  'testing.md',
+  'collaboration.md',
+];
+const validTriggers = new Set(['always_on', 'model_decision', 'glob', 'manual']);
+const rulesDir = path.join(rootDir, '.agents', 'rules');
+
+if (!fs.existsSync(rulesDir)) {
+  recordFail('Dossier .agents/rules/ manquant');
+} else {
+  const entries = fs.readdirSync(rulesDir, { withFileTypes: true });
+  for (const e of entries) {
+    if (e.isDirectory()) {
+      warnings.push(`Sous-dossier ignore par le scan a plat Antigravity : .agents/rules/${e.name}`);
+    }
+  }
+  for (const rName of expectedRules) {
+    const rPath = path.join(rulesDir, rName);
+    const rel = `.agents/rules/${rName}`;
+    if (!fs.existsSync(rPath)) {
+      recordFail(`Regle manquante : ${rel}`);
+      continue;
+    }
+    const content = fs.readFileSync(rPath, 'utf8');
+    const bytes = Buffer.byteLength(content, 'utf8');
+    if (bytes > 24000) {
+      recordFail(`${rel} depasse 24 000 octets (${bytes})`);
+      continue;
+    }
+    const fm = parseFrontmatter(content);
+    if (!fm || !fm.trigger) {
+      recordFail(`${rel} : frontmatter YAML ou champ 'trigger' manquant`);
+      continue;
+    }
+    if (!validTriggers.has(fm.trigger)) {
+      recordFail(`${rel} : trigger invalide '${fm.trigger}' (attendu snake_case: always_on|model_decision|glob|manual)`);
+      continue;
+    }
+    if (fm.trigger === 'model_decision' && (!fm.description || fm.description.length < 10)) {
+      recordFail(`${rel} : 'description' obligatoire pour trigger: model_decision`);
+      continue;
+    }
+    if (fm.trigger === 'glob' && (!fm.globs || fm.globs.length < 2)) {
+      recordFail(`${rel} : 'globs' obligatoire pour trigger: glob`);
+      continue;
+    }
+    if (fm.trigger === 'always_on') {
+      alwaysOnBytes += bytes;
+    }
+    checkHygiene(rel, content);
+    recordPass(`${rel} valide (trigger: ${fm.trigger}, ${bytes} octets)`);
+  }
+}
+
+const estimatedAlwaysOnTokens = Math.ceil(alwaysOnBytes / 4);
+if (estimatedAlwaysOnTokens > 18000) {
+  warnings.push(`Budget always_on eleve (~${estimatedAlwaysOnTokens} tokens sur 20 000 max)`);
+} else {
+  recordPass(`Budget permanent maitrise (~${estimatedAlwaysOnTokens} tokens estimes sur 20 000 max)`);
+}
+
+// 3. Verification .agents/skills/*/SKILL.md
+const expectedSkills = [
+  'project-audit',
+  'ux-ui-review',
+  'frontend-implementation',
+  'backend-review',
+  'visual-validation',
+  'release-quality-gate',
+];
+for (const sName of expectedSkills) {
+  const sPath = path.join(rootDir, '.agents', 'skills', sName, 'SKILL.md');
+  const rel = `.agents/skills/${sName}/SKILL.md`;
+  if (!fs.existsSync(sPath)) {
+    recordFail(`Skill manquant : ${rel}`);
+    continue;
+  }
+  const content = fs.readFileSync(sPath, 'utf8');
+  const fm = parseFrontmatter(content);
+  if (!fm || !fm.name || !fm.description) {
+    recordFail(`${rel} : frontmatter YAML 'name' ou 'description' manquant`);
+    continue;
+  }
+  if (fm.name !== sName) {
+    recordFail(`${rel} : 'name' (${fm.name}) ne correspond pas au dossier (${sName})`);
+    continue;
+  }
+  checkHygiene(rel, content);
+  recordPass(`${rel} valide (${Buffer.byteLength(content, 'utf8')} octets)`);
+}
+
+// 4. Verification .agents/skills.json
+const skillsJsonPath = path.join(rootDir, '.agents', 'skills.json');
+if (!fs.existsSync(skillsJsonPath)) {
+  warnings.push('.agents/skills.json absent (optionnel mais recommande contre la saturation globale)');
+} else {
+  try {
+    const raw = fs.readFileSync(skillsJsonPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed.entries)) {
+      recordFail('.agents/skills.json : tableau "entries" manquant');
+    } else {
+      let resolvedCount = 0;
+      for (const entry of parsed.entries) {
+        let p = entry.path;
+        if (p.startsWith('~/')) {
+          p = path.join(os.homedir(), p.slice(2));
+        } else if (!path.isAbsolute(p)) {
+          p = path.join(rootDir, p);
+        }
+        if (!fs.existsSync(p)) {
+          recordFail(`.agents/skills.json : chemin introuvable '${entry.path}' -> ${p}`);
+        } else {
+          resolvedCount++;
+          if (Array.isArray(entry.include_only)) {
+            for (const inc of entry.include_only) {
+              const incSkill = path.join(p, inc, 'SKILL.md');
+              if (!fs.existsSync(incSkill)) {
+                warnings.push(`.agents/skills.json : skill '${inc}' non trouve sous ${p}`);
+              }
+            }
+          }
+        }
+      }
+      recordPass(`.agents/skills.json valide (${resolvedCount} entree(s) resolue(s))`);
+    }
+  } catch (err) {
+    recordFail(`.agents/skills.json : JSON invalide (${err.message})`);
+  }
+}
+
+// 5. Verification docs/agent-architecture/
+const expectedDocs = [
+  'overview.md',
+  'agent-responsibilities.md',
+  'delegation-protocol.md',
+  'quality-gates.md',
+  'operations-guide.md',
+];
+for (const dName of expectedDocs) {
+  const dPath = path.join(rootDir, 'docs', 'agent-architecture', dName);
+  const rel = `docs/agent-architecture/${dName}`;
+  if (!fs.existsSync(dPath)) {
+    recordFail(`Documentation manquante : ${rel}`);
+  } else {
+    const content = fs.readFileSync(dPath, 'utf8');
+    checkHygiene(rel, content);
+    recordPass(`${rel} present et conforme`);
+  }
+}
+
+console.log('=== VALIDATION ONOGRAPH AGENT ARCHITECTURE v1.0 ===');
+checks.forEach((c) => console.log('  ' + c));
+if (warnings.length > 0) {
+  console.log('\nAvertissements :');
+  warnings.forEach((w) => console.log('  [WARN] ' + w));
+}
+
+if (errors.length > 0) {
+  console.error(`\nVERDICT SONDE : FAIL (${errors.length} erreur(s) bloquante(s))`);
+  process.exit(1);
+}
+
+console.log(`\nVERDICT SONDE : ${warnings.length > 0 ? 'PASS WITH WARNINGS' : 'PASS'} (0 erreur bloquante)`);
+process.exit(0);

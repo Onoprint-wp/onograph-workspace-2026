@@ -1,0 +1,35 @@
+# Journal des Décisions Architecturales (ADR) - ONOGRAPH Agent Architecture
+
+Ce registre consigne les choix structurants retenus lors de la conception et de la mise en place de l'environnement multi-agents ONOGRAPH dans Google Antigravity.
+
+---
+
+## ADR-001 - Priorisation Workspace via `.agents/skills.json` face à la saturation globale
+- **Date** : 2026-11-13
+- **Contexte** : L'audit Phase 0 a révélé la présence de `1 422` skills globaux dans `~/.gemini/config/skills/`, provoquant la troncature automatique du budget de contexte global et l'exclusion par défaut des skills `onograph-*` et `agency-*`.
+- **Décision** : Placer les 6 nouveaux skills transversaux dans `.agents/skills/` (Priorité #1 native) et déclarer `06_ECOSYSTEME` ainsi que les 4 skills `onograph-*` (via filtre `include_only`) dans `.agents/skills.json` (Priorité #2 native), sans aucune duplication de fichiers ni altération de la configuration globale de l'utilisateur.
+- **Conséquence** : Les 26 skills stratégiques d'ONOGRAPH sont systématiquement découverts en priorité maximale à l'ouverture du workspace.
+
+---
+
+## ADR-002 - Répartition hybride des modes d'activation dans `.agents/rules/`
+- **Date** : 2026-11-13
+- **Contexte** : Antigravity impose un plafond de `24 Ko` par fichier de règle et un budget cumulé de `20 000` jetons pour l'ensemble des règles permanentes (`always_on` et `AGENTS.md`).
+- **Décision** : Limiter le mode permanent à `AGENTS.md` (`< 5 Ko`), `architecture.md` (`always_on`) et `security.md` (`always_on`). Configurer `code-quality.md` et `design-system.md` en `trigger: glob`, et `collaboration.md` ainsi que `testing.md` en `trigger: model_decision`.
+- **Conséquence** : Consommation permanente réduite à moins de `3 000` jetons (~15 % du quota autorisé) tout en garantissant l'application automatique des règles pertinentes selon l'action en cours.
+
+---
+
+## ADR-003 - Initialisation Git racine en deux commits séparés (Baseline puis Architecture)
+- **Date** : 2026-11-13
+- **Contexte** : Les modes parallèles isolés natifs d'Antigravity (`workspace: "share"` et `workspace: "branch"` dans `invoke_subagent` et `swarm`) exigent un dépôt Git initialisé dont `HEAD` référence les fichiers du workspace.
+- **Décision** : Initialiser Git (`main`) avec un `.gitignore` durci, enregistrer d'abord un commit de référence intact des 83 fichiers préexistants (`chore: baseline workspace snapshot`), puis enregistrer toute l'architecture agentique dans un second commit dédié.
+- **Conséquence** : Activation complète du parallélisme natif `share`/`branch`, preuve mathématique `git diff` de non-altération des projets existants et retour arrière atomique en une commande.
+
+---
+
+## ADR-004 - Implémentation honnête des 7 Agents Spécialisés (Rôles logiques + Délégation native)
+- **Date** : 2026-11-13
+- **Contexte** : Antigravity `1.3.5` propose nativement les sous-agents intégrés (`research`, `browser`, `image-generator`, `self`), la création dynamique de session (`define_subagent`) et l'essaim (`swarm`), mais ne charge pas de fichiers statiques `.agents/subagents/` hors plugins compilés.
+- **Décision** : Modéliser les Agents 01 à 07 comme responsabilités logiques adossées aux 6 `SKILL.md` de `.agents/skills/`, et les instancier en sous-agents réels via `invoke_subagent`, `define_subagent` ou `swarm` selon le besoin réel d'isolation ou de parallélisme.
+- **Conséquence** : Zéro commande fictive, compatibilité 100 % native et souplesse d'exécution entre tâches légères et chantiers parallèles.
