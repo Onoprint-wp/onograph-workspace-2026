@@ -1,0 +1,54 @@
+# ==============================================================================
+# ONOGRAPH AGENT ARCHITECTURE v1.0 - Protection Workspace & Projets
+# ==============================================================================
+
+# Dépendances & builds applicatifs
+node_modules/
+.next/
+dist/
+build/
+out/
+.vercel/
+.expo/
+.turbo/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Variables d'environnement, secrets & certificats (Protection absolue)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+*credentials*.json
+*service-account*.json
+
+# Bases de données locales & journaux transactionnels
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Coffres d'accès, sauvegardes temporaires & archives de débogage
+00_BRIEF_ET_INTRANTS/_COFFRE_ACCES_HORS_GIT/
+**/_COFFRE_ACCES_HORS_GIT/
+_ARCHIVE_DEBUG/
+**/_ARCHIVE_DEBUG/
+.backup_*/
+.snapshots/
+*.bak
+*.tmp
+*.log
+
+# Fichiers système OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

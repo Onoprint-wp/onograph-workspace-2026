@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Visuel Interactif — Agents Antigravity</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121b33;
+      --card: #172342;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --teal: #14b8a6;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      padding: 28px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1440px; margin: 0 auto; }
+    header {
+      background: rgba(18, 27, 51, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .b-cyan { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid var(--cyan); }
+    .b-blue { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid var(--blue); }
+    .b-violet { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid var(--violet); }
+    .b-amber { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid var(--amber); }
+    .b-green { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border: 1px solid var(--green); }
+    .b-teal { background: rgba(20, 184, 166, 0.18); color: #99f6e4; border: 1px solid var(--teal); }
+    .b-rose { background: rgba(244, 63, 94, 0.18); color: #fecdd3; border: 1px solid var(--rose); }
+    h1 { font-size: 26px; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-top: 4px; }
+    .layer {
+      background: rgba(18, 27, 51, 0.88);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+    }
+    .layer.l-blue { border-color: rgba(59, 130, 246, 0.55); }
+    .layer.l-core { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 28px rgba(56, 189, 248, 0.08); }
+    .layer.l-green { border-color: rgba(16, 185, 129, 0.55); }
+    .layer.l-teal { border-color: rgba(20, 184, 166, 0.55); }
+    .layer.l-sky { border-color: rgba(56, 189, 248, 0.55); }
+    .layer.l-rose { border-color: rgba(244, 63, 94, 0.55); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .grid-core { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover, .card.active {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      background: #1d2d54;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 6px; color: #e2e8f0; }
+    .card ul { list-style: none; font-size: 13.5px; color: #cbd5e1; }
+    .card ul li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .step {
+      background: #132c4e;
+      border: 1.5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .step strong { display: block; font-size: 13px; color: #7dd3fc; margin-bottom: 4px; }
+    .step span { font-size: 12.5px; color: #e2e8f0; }
+    .connector {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin: -6px 0 12px 0;
+      font-size: 13px;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .connector span {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+    #inspector {
+      position: sticky;
+      bottom: 16px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid var(--cyan);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    #inspector code {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+    }
+    .btn-print {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid var(--cyan);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(56, 189, 248, 0.28); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    @media (max-width: 1100px) {
+      .grid-4, .grid-core, .grid-2, .grid-3, .loop-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge b-cyan">FORMATION ANTIGRAVITY · PLAN INTERACTIF</span>
+        <h1>Plan de Fonctionnement des Agents sur Antigravity</h1>
+        <p class="subtitle">Cliquez sur n'importe quel bloc pour afficher un exemple concret d'usage dans la barre d'inspection en bas.</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">Imprimer / Exporter PDF</button>
+    </header>
+
+    <!-- COUCHE 1 -->
+    <section class="layer l-blue">
+      <span class="badge b-blue">COUCHE 1 · VOUS (ARCHITECTE & ARBITRE) & PILOTAGE DE L'INTERFACE</span>
+      <div class="grid-4">
+        <div class="card" data-tip="Basculez entre la vue Ingénierie (code/Git) et Knowledge Work (dossiers/livrables) dans Settings > General > Interface Layout. L'Agent Manager permet de suivre 5 ou 10 projets en parallèle.">
+          <h3>1. Vues & Agent Manager</h3>
+          <ul>
+            <li>Vue Software Engineering (Code, Git)</li>
+            <li>Vue Knowledge Work (Dossiers métier)</li>
+            <li>Agent Manager multi-sessions</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Astuce : tapez @FICHE_01 ou surlignez un passage de réponse (@[Quote]) pour cibler votre demande. Vous pouvez écrire pendant que l'agent travaille (message mis en file d'attente).">
+          <h3>2. Brief, @Mentions & File</h3>
+          <ul>
+            <li>Brief structuré OCCSCCL</li>
+            <li>Ciblage @fichier, @dossier, @[Quote]</li>
+            <li>Queued messages sans interruption</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Exemple : tapez '/plan /teamwork Crée le portail client' pour exiger d'abord un plan validable puis une exécution par une équipe d'agents spécialisés.">
+          <h3>3. Commandes / d'Action</h3>
+          <ul>
+            <li>/plan · /grill-me (cadrer avant d'agir)</li>
+            <li>/teamwork · /boost · /goal</li>
+            <li>/browser · /schedule · /learn · /compact</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Avant de cliquer sur Proceed dans un Artefact, surlignez une phrase précise pour laisser un commentaire (façon Google Docs) : l'agent corrigera ce point exact.">
+          <h3>4. Contrôle & Validation</h3>
+          <ul>
+            <li>Artefacts annotables + bouton Proceed</li>
+            <li>QCM interactif (ask_question)</li>
+            <li>Relais humain (CAPTCHA / Paiement)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <span>⬇ Brief, @mentions & Commandes /</span>
+      <span>⬆ Artefacts, QCM & Livrables vérifiés</span>
+    </div>
+
+    <!-- COUCHE 2 -->
+    <div class="grid-core">
+      <section class="layer" style="border-color: rgba(139,92,246,0.6); margin-bottom:0;">
+        <span class="badge b-violet">MÉMOIRE HORS-PROJET · brain/&lt;id&gt;/</span>
+        <div class="card" style="margin-top:10px;" data-tip="Tout ce qui sert à réfléchir (plans, scripts jetables scratch/, logs transcript.jsonl) est stocké dans brain/<id>/ afin de garder le dossier de votre client 100 % propre.">
+          <h3>Séparation Propre</h3>
+          <ul>
+            <li>Artefacts (.md, diagrammes, carrousels)</li>
+            <li>scratch/ (scripts & calculs jetables)</li>
+            <li>transcript.jsonl (journal complet)</li>
+            <li>AGENTS.md (règles prioritaires)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="layer l-core" style="margin-bottom:0;">
+        <span class="badge b-cyan">COUCHE 2 · AGENT PRINCIPAL (COORDINATEUR CENTRAL)</span>
+        <div class="loop-steps">
+          <div class="step"><strong>1. RÉFLEXION</strong><span>Analyse & Plan</span></div>
+          <div class="step"><strong>2. ACTION</strong><span>Outils & Agents</span></div>
+          <div class="step"><strong>3. OBSERVATION</strong><span>Logs & Sorties</span></div>
+          <div class="step"><strong>4. VÉRIFICATION</strong><span>Tests & Sondes</span></div>
+          <div class="step"><strong>5. LIVRAISON</strong><span>Code & Artefact</span></div>
+        </div>
+        <div class="card" data-tip="L'agent ne bloque jamais dans une boucle d'attente : lorsqu'un serveur continu (IsDaemon) ou un sous-agent travaille, le système réveille automatiquement l'agent dès qu'un événement arrive.">
+          <h3>Réveil Événementiel Réactif & Auto-Correction</h3>
+          <ul>
+            <li>Si l'étape 4 (Vérification) détecte une erreur, l'agent reboucle seul vers l'étape 1.</li>
+            <li>Gère les serveurs continus (IsDaemon) et tâches planifiées (schedule) en tâche de fond.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="layer" style="border-color: rgba(245,158,11,0.6); margin-bottom:0;">
+        <span class="badge b-amber">ÉQUIPEMENT LAZY-LOADED</span>
+        <div class="card" style="margin-top:10px;" data-tip="Lazy Loading : l'agent ne lit le fichier SKILL.md complet ou le schéma JSON d'un outil MCP (Stitch, Firebase, Stripe) qu'au moment précis où votre mission l'exige.">
+          <h3>Chargé à la Demande</h3>
+          <ul>
+            <li>Skills (SKILL.md ouverts au besoin)</li>
+            <li>MCP : Stitch, Firebase, Chrome, Stripe</li>
+            <li>Marketplace & Sidecars 3D/UI</li>
+            <li>Multi-comptes OAuth (AGY_ACCOUNT)</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="connector">
+      <span>↙ invoke_subagent (Délégation ciblée)</span>
+      <span>↘ swarm / /teamwork (Équipe parallèle)</span>
+    </div>
+
+    <!-- COUCHE 3 -->
+    <div class="grid-2">
+      <section class="layer l-green" style="margin-bottom:0;">
+        <span class="badge b-green">COUCHE 3A · SOUS-AGENTS SPÉCIALISÉS (Contextes isolés)</span>
+        <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
+          <div class="card" data-tip="Idéal pour fouiller 50 fichiers sans saturer la mémoire principale : research travaille en lecture seule et ne renvoie qu'une synthèse structurée.">
+            <h3>research (Lecture seule)</h3>
+            <ul><li>Exploration massive sans écriture</li><li>Protège la fenêtre de contexte</li></ul>
+          </div>
+          <div class="card" data-tip="Tourne par défaut sur un modèle rapide (flash) pour cliquer, remplir des formulaires, capturer l'écran et tester vos pages web réelles.">
+            <h3>browser (Modèle flash)</h3>
+            <ul><li>Vrai navigateur intégré</li><li>Tests visuels UI & localhost</li></ul>
+          </div>
+          <div class="card" data-tip="Génère ou édite des illustrations, maquettes ou icônes sur brief et renvoie directement les chemins des fichiers créés.">
+            <h3>image-generator</h3>
+            <ul><li>Création & retouche d'images</li><li>Intégration directe au projet</li></ul>
+          </div>
+          <div class="card" data-tip="Avec define_subagent, l'agent principal peut inventer un spécialiste sur mesure (ex: Auditeur Sécurité SQL) avec ses outils exacts.">
+            <h3>self & Sur-mesure</h3>
+            <ul><li>Rôle & prompt système dédiés</li><li>Droits d'écriture/MCP à la carte</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer l-teal" style="margin-bottom:0;">
+        <span class="badge b-teal">COUCHE 3B · ESSAIM D'AGENTS (SWARM / /teamwork)</span>
+        <div class="card" style="margin-top:12px; margin-bottom:12px;" data-tip="Dans un Swarm, aucun agent ne communique en cachette : tout passe par le Shared Board avec des @mentions publiques pour une traçabilité totale.">
+          <h3>SHARED BOARD (Tableau de messages public partagé)</h3>
+          <ul>
+            <li>Briefs publics, @mentions croisées, suivi d'avancement et revues QA</li>
+          </ul>
+        </div>
+        <div class="card" data-tip="Un worker en état 'waiting' dort sur le tableau et coûte 0 jeton jusqu'à ce qu'un collègue le mentionne. Option 'fork' : clone la mémoire du coordinateur si nécessaire.">
+          <h3>Cycle de vie des Workers (Front · Back/Data · QA)</h3>
+          <ul>
+            <li><span class="dot" style="background:#22c55e;"></span><strong>working</strong> (actif) · <span class="dot" style="background:#facc15;"></span><strong>waiting</strong> (veille = 0 jeton) · <span class="dot" style="background:#94a3b8;"></span><strong>stopped</strong></li>
+            <li>Démarre vierge (économe) ou cloné via <strong>fork</strong> (avec historique)</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- COUCHE 4 -->
+    <div class="grid-2">
+      <section class="layer l-sky" style="margin-bottom:0;">
+        <span class="badge b-cyan">COUCHE 4A · 3 MODES D'ISOLATION WORKSPACE</span>
+        <div class="grid-3">
+          <div class="card" data-tip="inherit : utilise votre dossier actuel. Parfait pour la lecture seule ou quand chaque sous-agent écrit dans son propre fichier.">
+            <h3>inherit</h3>
+            <ul><li>Dossier actuel partagé</li><li>Audit ou fichiers distincts</li></ul>
+          </div>
+          <div class="card" data-tip="share : crée une copie de travail dédiée partageant le dépôt (comme git worktree). Deux agents codent en même temps sans jamais s'écraser.">
+            <h3>share</h3>
+            <ul><li>Copie type git worktree</li><li>Code parallèle sans conflit</li></ul>
+          </div>
+          <div class="card" data-tip="branch : crée un clone complet indépendant pour tester une refonte risquée avant de décider de fusionner.">
+            <h3>branch</h3>
+            <ul><li>Clone totalement isolé</li><li>Tests risqués sécurisés</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer l-rose" style="margin-bottom:0;">
+        <span class="badge b-rose">COUCHE 4B · SÉCURITÉ, SANDBOXES & RELAIS HUMAIN</span>
+        <div class="grid-3">
+          <div class="card" data-tip="Vous gardez la maîtrise du terminal grâce aux listes d'autorisation (Allowlist) et de blocage (Denylist) des commandes.">
+            <h3>Politiques Terminal</h3>
+            <ul><li>Allowlist / Denylist</li><li>Accord sur actions sensibles</li></ul>
+          </div>
+          <div class="card" data-tip="Le sous-agent browser ne peut lire aucun fichier arbitraire de votre PC : il n'accède qu'aux sas temporaires uploads/ et references/, avec vérification système des URL visitées.">
+            <h3>Sas browser_sandbox</h3>
+            <ul><li>Sas uploads/ & references/</li><li>Preuve hôte anti-hallucination</li></ul>
+          </div>
+          <div class="card" data-tip="Règle stricte : aucun contournement de CAPTCHA, de contrôle d'accès ou de page de paiement. L'agent se met en pause, vous validez, puis il reprend dans le même onglet.">
+            <h3>Arrêt Critique</h3>
+            <ul><li>Pause devant CAPTCHA / Login</li><li>Pause devant tout Paiement</li></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="inspector">
+      <div id="inspector-text">
+        <strong>Inspecteur pédagogique :</strong> Cliquez sur n'importe quelle carte du schéma ci-dessus pour afficher son explication pratique et ses bonnes pratiques.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const inspectorText = document.getElementById('inspector-text');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const title = card.querySelector('h3') ? card.querySelector('h3').innerText : 'Détail';
+        inspectorText.innerHTML = '<strong>' + title + ' :</strong> ' + card.getAttribute('data-tip');
+      });
+    });
+  </script>
+</body>
+</html>

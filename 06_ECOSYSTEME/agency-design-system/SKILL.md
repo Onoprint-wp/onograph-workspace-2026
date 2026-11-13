@@ -1,0 +1,115 @@
+---
+name: agency-design-system
+description: Orchestrateur Design System, Charte Graphique 360°, Filtre Anti-Cliché unslop, Chorégraphie MotionSites 60fps, Bilinguisme UI i18n (+30%), Thème Zero-FOUC (Light / Dark OLED / Sun Mode), Prototypage StitchMCP et Print Sérigraphie FOGRA39 (Sticker SAV Bleed 3mm) (Temps 2). Déploie 7 Fiches de Mission (1 Directeur Artistique + 6 Sous-Agents) pour tout Projet X (Site Vitrine, SaaS/ERP/POS, App Mobile).
+---
+
+# 🎨 `/agency-design-system` - Direction Artistique 2026 (`unslop` + `MotionSites`), Tokens W3C, `Zero-FOUC Dark/Light`, `StitchMCP` & Sérigraphie `FOGRA39`
+
+Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/agency-cadrage-360` et avant les 3 Builders). Il combine la **rigueur du Chapitre 6 du Grand Livre Blanc** ([`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md)) et la **formule gagnante du Benchmark UI/UX (`MotionSites` 1er + `unslop` 2e)** à travers **7 Fiches de Mission complètes** (`1 Agent Principal` + `6 Sous-Agents Spécialisés`).
+
+---
+
+## 👑 Agent Principal - Directeur Artistique Exécutif & Architecte Design System
+
+1. **Objectif Métier** : Éradiquer tout rendu « IA générique » (*AI Slop*), concevoir un système visuel et interactif de classe mondiale en moins de 12 minutes, et unifier les pixels d'écran (`Light / Dark OLED / Sun Mode`) avec l'encre d'imprimerie (`CMJN FOGRA39` & **Stickers SAV QR `Bleed 3mm`**).
+2. **Skills Combinés** : `/teamwork`, `frontend-design`, `design-md`, `ui-tokens`, `ui-skills`, `design-spells`, `visual-emotion-engineer`, MCP `StitchMCP`.
+3. **Phase 0 - Sélection de l'Archétype 2026 & Liste Noire `unslop`** :
+   - Lire `.agents/teamwork/HANDOFF.md` et sélectionner l'archétype adapté :
+     - **Archétype A - *Swiss Neo-Editorial & Bento Grid*** *(SaaS B2B, Industrie, Ingénierie)*.
+     - **Archétype B - *Tactile Liquid Glass & Depth Layers*** *(Apps Mobiles, Devis Mobile, Fintech)*.
+     - **Archétype C - *Warm Organic & High-Craft Luxury*** *(Immobilier, Santé, Loisirs, Hôtellerie)*.
+     - **Archétype D - *High-Contrast Industrial & Sun-Readable POS*** *(Caisses POS, Ateliers, Terrain plein soleil)*.
+4. **Phase 1 - Orchestration Parallèle des 6 Sous-Agents (SA1 à SA6)**.
+5. **Phase 2 - Contrôle (`verify_design_system_probe.js`) & `STOP GATE`** : Validation de `tokens.json`, `.stitch/DESIGN.md` et `0` tiret `U+2014`.
+
+---
+
+## 🖌️ FICHES DE MISSION DES 6 SOUS-AGENTS DU DESIGN SYSTEM
+
+### 🎭 Sous-Agent 1 (SA1) - Gardien Anti-Cliché `unslop` & Psychologie Chromatique (`60-30-10`)
+
+1. **Objectif Métier** : Activer le **Cerveau Reptilien en `50 ms`** par une direction artistique distinctive en appliquant la liste noire `unslop`.
+2. **Skills Combinés** : `frontend-design`, `visual-emotion-engineer`, `brand-perception-psychologist`.
+3. **Périmètre d'Écriture Exclusif** : Section 1 de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md` et `.stitch/DESIGN.md`.
+4. **Protocole `unslop` & Harmonie `60-30-10`** :
+   - **Liste Noire des 10 Clichés Visuels IA Interdits (`unslop`)** :
+     1. ❌ Dégradés génériques `purple-600` / `indigo-600` non justifiés par la charte client.
+     2. ❌ Alignement monotone de 3 cartes identiques centrées avec icône ronde au sommet.
+     3. ❌ Blanc pur `#FFFFFF` éblouissant ou noir pur `#000000` baveux en fond global.
+     4. ❌ Ombres portées noires épaisses (`rgba(0,0,0,0.5)`) sur fond sombre.
+     5. ❌ Compteurs sociaux inventés ou avatars de banques d'images occidentales génériques.
+   - **Règle `60-30-10` & Palette Sémantique ([`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md))** :
+     - `60 %` Surface dominante apaisante (`#F8FAFC` Light / `#090D16` Dark), `30 %` Structure (`#0F172A`), `10 %` Accent d'action exclusif aux CTA et urgences (`color.status.urgent`, `warning`, `operational`).
+5. **Critères d'Acceptation (*DoD*)** : `0` cliché `unslop`, contrastes WCAG 2.2 AA $\ge 4.5:1$ ($\ge 7:1$ en mode Soleil).
+
+---
+
+### 🧬 Sous-Agent 2 (SA2) - Architecte `tokens.json`, `tabular-nums` & Moteur Tri-Thème `Zero-FOUC` (`Light / Dark OLED / Sun`)
+
+1. **Objectif Métier** : Fournir un système de tokens W3C unique et un basculement `Light / Dark / Sun` instantané sans jamais provoquer de flash blanc au chargement (*FOUC*).
+2. **Skills Combinés** : `ui-tokens`, `tailwind-patterns`, `wcag-audit-patterns`.
+3. **Périmètre d'Écriture Exclusif** : `tokens.json` et spécifications CSS `:root` / `[data-theme="dark"]` / `[data-theme="sun"]`.
+4. **Protocole Technique Tri-Thème & Typographie** :
+   - **Script Synchrone `Zero-FOUC` Obligatoire dans `<head>`** : Lecture immédiate de `localStorage.getItem('theme')` ou `prefers-color-scheme` avant le premier rendu peint.
+   - **Élévation par Luminance en Dark Mode** : En mode sombre, remplacer les ombres invisibles par une hiérarchie de surfaces de plus en plus claires (`--bg-canvas: #090D16` $\rightarrow$ `--bg-card: #111827` $\rightarrow$ `--bg-elevated: #1E293B`) soulignées par un filet spéculaire `1px solid rgba(255,255,255,0.08)`.
+   - **Échelle Typographique Modulaire (`Ratio 1.25 Major Third` & `clamp()`) + `tabular-nums`** : `Plus Jakarta Sans` / `Inter` + obligation de `font-variant-numeric: tabular-nums` sur tous les tarifs, devis et KPIs.
+5. **Critères d'Acceptation (*DoD*)** : `tokens.json` valide, hiérarchie Dark Mode par luminance définie, `tabular-nums` obligatoire.
+
+---
+
+### ✨ Sous-Agent 3 (SA3) - Chorégraphe `MotionSites` GPU `60 fps` (Site Vitrine, Dashboard & Devis Mobile)
+
+1. **Objectif Métier** : Appliquer la chorégraphie interactive qui a classé **`MotionSites` n°1 du benchmark** sur les 3 cas d'usage : *Site Vitrine*, *Dashboard* et *Application de Devis Mobile*.
+2. **Skills Combinés** : `design-spells`, `animejs-animation`, `magic-animator`, `ui-skills`.
+3. **Périmètre d'Écriture Exclusif** : Section Motion de `tokens.json` et Section 3 de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
+4. **Protocole Chorégraphique `MotionSites` (`60 fps` GPU)** :
+   - **Loi GPU Stricte** : Animer exclusivement `transform` (`translate3d`, `scale`, `rotate`) et `opacity`.
+   - **Chorégraphie Spécifique aux 3 Cas du Benchmark** :
+     1. *Sur Site Vitrine* : *Staggered Hero Reveal* (`+60 ms` par bloc avec `cubic-bezier(0.22, 1, 0.36, 1)`) + bouton WhatsApp/Devis à retour tactile `scale(0.97)`.
+     2. *Sur Dashboard SaaS* : Transitions de filtres et d'onglets en `200 ms`, *Skeleton Shimmer* sur réseau 3G et barres de progression animées.
+     3. *Sur Application de Devis Mobile / Pré-Diagnostic* : **Barre de Total Collante en Bas (*Sticky Bottom Live Quote*)** dont le montant s'anime en temps réel (*Number Ticker* `150 ms`) à chaque option touchée au pouce.
+   - **Accessibilité & Batterie** : Désactivation automatique sous `@media (prefers-reduced-motion: reduce)`.
+5. **Critères d'Acceptation (*DoD*)** : 3 courbes physiques définies, chorégraphie *Sticky Live Quote* spécifiée, `100 %` GPU.
+
+---
+
+### 🧩 Sous-Agent 4 (SA4) - Architecte Composants Bento, *Thumb Zone* (`44px`/`48px`), Élasticité `i18n FR/EN (+30 %)` & 4 États UX
+
+1. **Objectif Métier** : Garantir que chaque composant (Bento, formulaires, tables, boutons) reste parfait au pouce et ne casse jamais lors du passage de l'anglais au français (`+30 %` de longueur de texte).
+2. **Skills Combinés** : `shadcn`, `magic-ui-generator`, `mobile-design`, `hig-foundations`, `iconsax-library`.
+3. **Périmètre d'Écriture Exclusif** : Section Composants de `.stitch/DESIGN.md` et `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
+4. **Protocole d'Ingénierie des Composants** :
+   - **Ergonomie Radicale de la *Thumb Zone* (Chapitre 6)** : Concentrer les actions primaires (WhatsApp, Appel, Validation Devis, Encaissement) dans le tiers inférieur de l'écran mobile (`>= 44x44 px` Web, `>= 48x48 px` Mobile/POS).
+   - **Règle d'Élasticité Multilingue `i18n FR/EN (+30 %)`** : Concevoir tous les boutons, onglets et badges avec `min-height` et `padding-inline` flexibles (jamais de `width` fixe étroite) pour absorber l'expansion de texte français/anglais sans troncature sur `375px`.
+   - **Les 4 États UX Systématiques** : *Loading Skeleton*, *Empty State*, *Error State*, *Success State*.
+5. **Critères d'Acceptation (*DoD*)** : Cibles dans la *Thumb Zone*, tolérance `+30 %` `FR/EN` validée, `4/4` états UX définis.
+
+---
+
+### 🖼️ Sous-Agent 5 (SA5) - Prototypiste IA `StitchMCP` & Directeur des Prompts Visuels Authentiques
+
+1. **Objectif Métier** : Générer les maquettes de référence HD (`.png` / `.html`) et les prompts d'images IA ancrés dans la réalité locale du client.
+2. **Skills Combinés** : MCP `StitchMCP`, `design-md`, `unsplash-integration`.
+3. **Périmètre d'Écriture Exclusif** : `.stitch/designs/` et Section Directives Images de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
+4. **Protocole `StitchMCP` & Authenticité Visuelle ([`MODELE_DOSSIER_CADRAGE_360.md` §5](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/MODELE_DOSSIER_CADRAGE_360.md))** :
+   - Générer les maquettes Desktop (`1920x1080`), Tablette POS (`1024x768`) et Mobile (`390x844`) en versions *Light* et *Dark*.
+   - Rédiger les **Prompts d'Images IA / Shooting Authentiques** : spécifier la tenue professionnelle, la posture, l'environnement d'atelier/bureau local réaliste et la lumière naturelle (zéro image artificielle hors contexte).
+5. **Critères d'Acceptation (*DoD*)** : Maquettes présentes dans `.stitch/designs/` et prompts visuels prêts à l'emploi.
+
+---
+
+### 🖨️ Sous-Agent 6 (SA6) - Ingénieur `CCGraphique` Print `FOGRA39`, Sérigraphie (`Bleed 3mm`) & Verrou Physique « Sticker SAV QR »
+
+1. **Objectif Métier** : Assurer la convergence parfaite entre les pixels d'écran et l'impression industrielle (tickets 80mm, factures A4, sérigraphie et **Stickers SAV indélébiles**).
+2. **Skills Combinés** : `favicon`, `documentation`.
+3. **Périmètre d'Écriture Exclusif** : Section Print & Sérigraphie de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
+4. **Protocole Imprimerie & Sérigraphie (Chapitre 6 & [`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md))** :
+   - **Correspondance Chromatique Exacte** : `HEX / RGB` $\leftrightarrow$ `CMJN Coated FOGRA39 (TAC <= 300 %)` $\leftrightarrow$ `Pantone (ex. 186 C)` $\leftrightarrow$ `RAL`.
+   - **Le Verrou Physique : Gabarit du « Sticker SAV Vinyle Indélébile QR Code »** :
+     - Conçu pour être collé directement sur chaque machine réparée ou équipement livré afin que le client flashe l'appareil en 1 seconde en cas de besoin (`?utm_source=sticker_sav_qr`).
+   - **Les 4 Contraintes Techniques de Sérigraphie & Traceur Obligatoires** :
+     1. **Débord de coupe (*Bleed*)** : Toujours **`3 mm`** sur les 4 côtés.
+     2. **Zone de sécurité intérieure (*Quiet/Safe Zone*)** : Tous les textes et QR Codes à au moins **`4 mm`** du bord de découpe.
+     3. **Résolution minimale** : **`300 DPI`** à l'échelle `1:1`.
+     4. **Vectorisation obligatoire** : Tous les logos et textes convertis en courbes (*Outlines*) avant envoi au traceur, et `0` caractère `> U+25FF` dans les flux thermiques `80mm` / PDF `A4`.
+5. **Critères d'Acceptation (*DoD*)** : Table CMJN/Pantone complète, 4 règles de sérigraphie (`3mm`/`4mm`/`300 DPI`/Outlines) et gabarit Sticker SAV verrouillés.

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UlriTech Copieurs | Dépannage, Vente & Maintenance Ricoh</title>
+  <meta name="description" content="Dépannage express en 2h de copieurs et imprimantes Ricoh. Vente de machines reconditionnées garanties, pièces d'origine et contrats de maintenance.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top bar urgence -->
+  <header class="top-bar">
+    <div class="container top-bar-content">
+      <div class="emergency-badge">
+        <span class="pulse-dot"></span>
+        <span>Urgence panne : technicien de garde disponible</span>
+      </div>
+      <div class="contact-quick">
+        <a href="tel:+237600000000" class="phone-link">📞 +237 600 00 00 00</a>
+        <a href="https://wa.me/237600000000?text=Bonjour%20UlriTech,%20mon%20copieur%20Ricoh%20est%20en%20panne" target="_blank" class="whatsapp-btn">
+          💬 SOS WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation principale -->
+  <nav class="main-nav">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-red">Ulri</span><span class="logo-dark">Tech</span>
+        <span class="logo-tag">Copieurs</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#diagnostic">Diagnostic Panne</a></li>
+        <li><a href="#catalogue">Machines & Pièces</a></li>
+        <li><a href="#contrats">Contrats</a></li>
+      </ul>
+      <a href="#contact" class="btn-primary">Demander une intervention</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="pill-expert">⚙️ Spécialiste Indépendant Systèmes Ricoh</div>
+        <h1>Votre copieur Ricoh en panne ? <span class="highlight">Dépannage sous 2h</span> sur site.</h1>
+        <p class="hero-desc">
+          Ne laissez pas un bourrage ou un code erreur paralyser votre imprimerie ou secrétariat. 
+          Ulrich intervient directement avec pièces de rechange d'origine et garantie d'intervention.
+        </p>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Intervention express</strong> (Urgence 7j/7)</div>
+          </div>
+          <div class="feature-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Pièces & Toners d'origine</strong> garantis</div>
+          </div>
+          <div class="feature-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Devis transparent</strong> sans mauvaise surprise</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-hero-primary">Réserver un technicien</a>
+          <a href="https://wa.me/237600000000?text=Bonjour,%20besoin%20d%27un%20diagnostic%20Ricoh" class="btn-hero-secondary">
+            Envoyer une photo de la panne
+          </a>
+        </div>
+      </div>
+
+      <!-- Formulaire express de dépannage -->
+      <div class="hero-form-card" id="contact">
+        <div class="card-header">
+          <h3>⚡ Demande d'intervention rapide</h3>
+          <p>Un technicien vous rappelle en moins de 15 minutes</p>
+        </div>
+        <form id="booking-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="name">Votre Nom ou Nom de l'entreprise *</label>
+            <input type="text" id="name" required placeholder="Ex: Secrétariat Moderne">
+          </div>
+          <div class="form-group">
+            <label for="phone">Numéro Téléphone / WhatsApp *</label>
+            <input type="tel" id="phone" required placeholder="Ex: 6XX XX XX XX">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="model">Modèle Ricoh (si connu)</label>
+              <input type="text" id="model" placeholder="Ex: MP C3004, MP 2014...">
+            </div>
+            <div class="form-group">
+              <label for="service-type">Type de besoin</label>
+              <select id="service-type">
+                <option value="depannage">Dépannage urgent</option>
+                <option value="achat-machine">Achat copieur révisé</option>
+                <option value="pieces-toner">Pièces / Consommable</option>
+                <option value="contrat">Contrat d'entretien</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Description de la panne ou code d'erreur</label>
+            <textarea id="message" rows="2" placeholder="Ex: Code SC542 affiché à l'écran, papier coincé au four..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Valider ma demande prioritaire</button>
+        </form>
+        <div id="form-feedback" class="feedback-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outil de Pré-diagnostic interactif -->
+  <section class="diagnostic-section" id="diagnostic">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-title">Outil Pratique</span>
+        <h2>Identifiez votre panne Ricoh en 1 clic</h2>
+        <p>Sélectionnez le symptôme pour connaître l'urgence et la solution</p>
+      </div>
+
+      <div class="diagnostic-cards">
+        <button class="diag-card" onclick="selectDiagnostic('sc')">
+          <div class="diag-icon">⚠️</div>
+          <h4>Code Erreur "SC..."</h4>
+          <p>Ex: SC 542, SC 551, SC 300 affiché en rouge</p>
+        </button>
+
+        <button class="diag-card" onclick="selectDiagnostic('jam')">
+          <div class="diag-icon">📄</div>
+          <h4>Bourrage répétitif</h4>
+          <p>Papier coincé avant le tambour ou dans l'unité de fusion</p>
+        </button>
+
+        <button class="diag-card" onclick="selectDiagnostic('streak')">
+          <div class="diag-icon">🖋️</div>
+          <h4>Traces & Bandes noires</h4>
+          <p>Lignes verticales, taches répétées sur les impressions</p>
+        </button>
+
+        <button class="diag-card" onclick="selectDiagnostic('toner')">
+          <div class="diag-icon">🎨</div>
+          <h4>Problème Encre / Toner</h4>
+          <p>Toner non reconnu, impressions délavées ou pâles</p>
+        </button>
+      </div>
+
+      <div id="diagnostic-result" class="diag-result-box">
+        <p>👆 <em>Cliquez sur l'une des pannes ci-dessus pour afficher la solution recommandée.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Métiers -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-title">Expertise Globale</span>
+        <h2>Nos Solutions Spécialisées Ricoh</h2>
+        <p>Une couverture complète pour sécuriser votre activité d'impression</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🛠️</div>
+          <h3>Dépannage & SAV sur site</h3>
+          <p>Diagnostic approfondi, remplacement de pièces usées, réglage de tambours, unités de fusion et laser.</p>
+          <ul class="service-list">
+            <li>Intervention sur site sous 2h</li>
+            <li>Rapport technique fourni</li>
+            <li>Garantie de réparation 30 jours</li>
+          </ul>
+        </div>
+
+        <div class="service-card highlight-card">
+          <div class="best-seller">Recommandé PME</div>
+          <div class="service-icon">🤝</div>
+          <h3>Contrats de Maintenance</h3>
+          <p>Tranquillité absolue. Visites préventives programmées, priorité d'appel et tarifs préférentiels sur les pièces.</p>
+          <ul class="service-list">
+            <li>Nettoyage et révision mensuelle</li>
+            <li>Assistance téléphonique 6j/7</li>
+            <li>Aucun frais de déplacement</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🖨️</div>
+          <h3>Vente Copieurs Reconditionnés</h3>
+          <p>Machines professionnelles multi-fonctions entièrement révisées par Ulrich, prêtes pour de gros volumes.</p>
+          <ul class="service-list">
+            <li>Contrôle de 42 points techniques</li>
+            <li>Garantie 6 à 12 mois</li>
+            <li>Installation et paramétrage réseau</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📦</div>
+          <h3>Pièces Détachées & Consommables</h3>
+          <p>Stock permanent de tambours, rouleaux de fusion, racles, roues d'entraînement et toners d'origine certifiés.</p>
+          <ul class="service-list">
+            <li>100% compatibles Ricoh</li>
+            <li>Disponibilité immédiate</li>
+            <li>Conseil de montage inclus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages clients (Cible B2B) -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-title">Ils nous font confiance</span>
+        <h2>Ce que disent nos clients professionnels</h2>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p class="testi-text">"Dans notre imprimerie, une Ricoh arrêtée nous fait perdre des contrats. Ulrich est arrivé en 45 minutes et a remplacé le rouleau de fusion immédiatement. Du travail de vrai pro !"</p>
+          <div class="testi-author">
+            <strong>Cabinet & Imprimerie Alpha</strong>
+            <span>Client sous contrat</span>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <p class="testi-text">"Nous avons acheté un photocopieur MP C3004 reconditionné par UlriTech il y a 8 mois. La machine tourne comme neuve, pour la moitié du prix du neuf."</p>
+          <div class="testi-author">
+            <strong>Secrétariat Général de l'Étoile</strong>
+            <span>Bureautique & Reprographie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-col">
+        <h3><span class="logo-red">Ulri</span>Tech Copieurs</h3>
+        <p>L'expertise technique indépendante dédiée aux photocopieurs et imprimantes Ricoh.</p>
+        <p>Réparation, pièces détachées, vente et contrats sérénité.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Direct</h4>
+        <p>📍 Atelier & Dépannage sur site</p>
+        <p>📞 Dépannage : +237 600 00 00 00</p>
+        <p>💬 WhatsApp direct 7j/7</p>
+      </div>
+      <div class="footer-col">
+        <h4>Écosystème Agence</h4>
+        <p>Conception & Stratégie : Pôle Ingénierie & Communication Digitale</p>
+        <p>© 2026 UlriTech Copieurs. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barre flottante mobile WhatsApp -->
+  <div class="floating-mobile-bar">
+    <a href="https://wa.me/237600000000?text=Urgence%20Ricoh%20:%20J%27ai%20besoin%20d%27un%20technicien" class="btn-float-wa">
+      💬 SOS Dépannage WhatsApp
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

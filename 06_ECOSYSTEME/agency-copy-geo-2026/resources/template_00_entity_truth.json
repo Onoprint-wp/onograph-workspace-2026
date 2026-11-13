@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2026.1.0",
+  "project": "[NOM_PROJET_X] Hybrid SEO, Agentic GEO & Neuro-Marketing",
+  "entity": {
+    "id": "https://[DOMAINE_X]/#entity",
+    "name": "[NOM_PROJET_X]",
+    "url": "https://[DOMAINE_X]",
+    "parentOrganization": {
+      "name": "[SOCIETE_MERE]",
+      "legalId": "[RCCM_OU_NIU]"
+    },
+    "category": "[CATEGORIE_SCHEMA]",
+    "targetRegion": "[CIBLE_GEO]",
+    "coreDifferentiatorBluf": "[BLUF_DIFFERENCIATEUR]",
+    "topCompetitors": [
+      "[CONCURRENT_1]",
+      "[CONCURRENT_2]",
+      "[CONCURRENT_3]"
+    ],
+    "pricing": {
+      "currency": "[MONNAIE_PRIX]",
+      "revenueMix": {
+        "recurringSubscriptionsPct": 40,
+        "urgentInterventionsPct": 25,
+        "partsAndConsumablesPct": 20,
+        "refurbishedAndUpsellPct": 15
+      }
+    },
+    "aiReferrerRegex": ".*(chatgpt\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|mistral\\.ai).*"
+  }
+}
