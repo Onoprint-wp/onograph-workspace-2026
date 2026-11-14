@@ -1,5 +1,5 @@
 # 🚀 GUIDE DE DÉMARRAGE RAPIDE : LES 16 SKILLS (`3 SKILL MASTERS A-À-Z` + `13 MODULAIRES T0 -> T5`)
-*Fiche réflexe opérationnelle de conception de A à Z (Site Web, SaaS/ERP/POS & Application Mobile) - Manuel complet : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md`*
+*Fiche réflexe opérationnelle de conception de A à Z (Site Web, SaaS/ERP/POS & Application Mobile) - Manuel complet : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` | Mode d'emploi pas-à-pas : `docs/agent-architecture/MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md`*
 
 ---
 

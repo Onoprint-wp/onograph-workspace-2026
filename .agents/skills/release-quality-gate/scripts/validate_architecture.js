@@ -282,12 +282,14 @@ const expectedDocs = [
   'quality-gates.md',
   'operations-guide.md',
   'MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md',
+  'MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md',
   'DECISIONS.md',
   'run-periodic-audit.ps1',
   'install-onograph-architecture.ps1',
   'rollback-architecture.ps1',
   'visuel-onograph-architecture-v1.html',
   'visuel-sop-model-to-real-product.html',
+  'visuel-mode-emploi-model-to-real-product.html',
 ];
 for (const dName of expectedDocs) {
   const dPath = path.join(rootDir, 'docs', 'agent-architecture', dName);
@@ -319,6 +321,13 @@ if (!fs.existsSync(sopPngPath)) {
   warnings.push('docs/agent-architecture/visuel-sop-model-to-real-product.png absent');
 } else {
   recordPass(`docs/agent-architecture/visuel-sop-model-to-real-product.png present (${fs.statSync(sopPngPath).size} octets)`);
+}
+
+const modeEmploiPngPath = path.join(rootDir, 'docs', 'agent-architecture', 'visuel-mode-emploi-model-to-real-product.png');
+if (!fs.existsSync(modeEmploiPngPath)) {
+  warnings.push('docs/agent-architecture/visuel-mode-emploi-model-to-real-product.png absent');
+} else {
+  recordPass(`docs/agent-architecture/visuel-mode-emploi-model-to-real-product.png present (${fs.statSync(modeEmploiPngPath).size} octets)`);
 }
 
 // 5b. Verification optionnelle de 00_FONDATIONS/ lorsque present (Workspace Maitre ONOGRAPH)

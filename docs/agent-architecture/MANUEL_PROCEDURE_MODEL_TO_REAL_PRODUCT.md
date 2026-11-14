@@ -6,6 +6,8 @@ Ce manuel constitue la **procédure opérationnelle standard unique (Runbook)** 
 3. **La gouvernance et les sondes déterministes `Bloc 06`** (`AGENTS.md`, `.agents/` et `docs/agent-architecture/`).
 
 > **Principe Directeur `MODEL -> REAL PRODUCT`** : un échange dans le chat, un prompt ou un cahier des charges Markdown (`SPEC_ONLY`) n'est **jamais** un produit. Un `Projet [X]` ne devient un **Produit Réel (`REAL PRODUCT`)** qu'après franchissement vérifié des **7 procédures séquentielles (`SOP-00` à `SOP-06`)**, remise des **3 Lots de Livrables** et signature des **3 Stop Gates Humains**.
+>
+> **Guide Opérateur Pas-à-Pas (Comment l'appliquer clic par clic dans Antigravity)** : consultez `docs/agent-architecture/MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md` (prompts prêts à copier-coller pour `CU-A` à `CU-E` et reprise `SPEC_ONLY`).
 
 ---
 

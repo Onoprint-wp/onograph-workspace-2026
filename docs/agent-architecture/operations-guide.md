@@ -1,7 +1,7 @@
 # Guide Pratique d'Exploitation pour les Projets ONOGRAPH
 
 Ce guide explique comment utiliser concrètement l'architecture agentique **ONOGRAPH v1.0** au quotidien dans Google Antigravity, comment démarrer un nouveau projet et comment revenir en arrière si nécessaire.
-Pour le déroulement séquentiel complet de bout en bout (**`SOP-00` à `SOP-06`**), consultez le runbook canonique : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` (ainsi que sa planche visuelle `docs/agent-architecture/visuel-sop-model-to-real-product.png`).
+Pour le déroulement séquentiel complet de bout en bout (**`SOP-00` à `SOP-06`**), consultez le runbook canonique : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` ainsi que son **mode d'emploi opérateur pas-à-pas** : `docs/agent-architecture/MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md`.
 
 ---
 
