@@ -26,6 +26,7 @@ Procédure opératoire non destructive à exécuter avant toute intervention sur
 2. **Analyse de la stack et des configurations** :
    - Identifier les manifestes techniques (`package.json`, `tsconfig.json`, `prisma/schema.prisma`, `requirements.txt`, `pyproject.toml`, `app.json`, `vercel.json`).
    - Vérifier la présence et la couverture de `.gitignore` (absence de secrets suivis par Git).
+   - Qualifier explicitement la fiche de cas d'usage cible (`CU-A` à `CU-E` du `MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md`), détecter la présence éventuelle du marqueur `.onograph-training-sample`, et établir le stade de maturité réel : `SPEC_ONLY` (`0` code exécutable), `PARTIAL_BUILD` ou `REAL PRODUCT`.
 3. **Analyse fonctionnelle et parcours utilisateurs (Agent 01)** :
    - Recenser les personas cibles, les parcours principaux, les règles de gestion et les cas limites.
    - Identifier les éléments validés à préserver absolument (chartes, contrats d'API, données de référence).

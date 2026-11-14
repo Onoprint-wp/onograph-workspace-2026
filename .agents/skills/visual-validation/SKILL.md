@@ -33,3 +33,6 @@ Procédure de vérification réelle dans le navigateur afin d'attester du bon fo
    - Relever toute erreur JavaScript non gérée en console et toute ressource locale/API en échec (`4xx` / `5xx`).
 5. **Preuves vérifiées** :
    - Croiser systématiquement le compte rendu du sous-agent `browser` avec le message système `BROWSER_HOST_FACTS` (origines visitées et chemin de capture certifiés par l'hôte).
+6. **Planches et posters statiques générés hors serveur web (Windows)** :
+   - En terminal sandboxé Windows, ne pas utiliser `msedge --headless --screenshot` ni `chrome --headless --screenshot` (sortie silencieuse sans fichier produit) ; générer les planches `.png` de manière déterministe via un script Python `Pillow` (`PIL`) placé dans `brain/<conversation-id>/scratch/`.
+   - Inspecter systématiquement chaque image `.png` produite avec `read_file` avant livraison pour vérifier l'absence de débordement, de chevauchement ou de texte coupé aux bordures.

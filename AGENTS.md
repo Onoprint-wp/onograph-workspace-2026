@@ -44,6 +44,8 @@ Chaque mission suit séquentiellement :
 
 ## 4. Références Opérationnelles du Workspace
 
+- **Langue d'interaction et de livrables internes** : rédiger systématiquement en **français** toutes les réponses, plans, Artefacts, rapports d'audit et documentations techniques, sauf demande explicite contraire du Human Architect (ou contenus bilingues `FR/EN` d'un produit client).
 - Règles modulaires actives : `.agents/rules/` (`architecture.md`, `security.md`, `collaboration.md`, `code-quality.md`, `design-system.md`, `testing.md`).
 - Skills d'ingénierie transversaux : `.agents/skills/` et déclaration `.agents/skills.json`.
+- Runbook & Mode d'emploi `MODEL -> REAL PRODUCT` (`SOP-00` à `SOP-06`, fiches `CU-A` à `CU-E`) : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` et `docs/agent-architecture/MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md`.
 - Documentation complète de l'architecture : `docs/agent-architecture/overview.md` et `docs/agent-architecture/operations-guide.md`.

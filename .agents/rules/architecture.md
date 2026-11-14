@@ -8,6 +8,8 @@ description: "Gouvernance architecturale ONOGRAPH : séparation des projets, pr�
 ## 1. Étanchéité et Préservation des Projets
 - Chaque sous-dossier de projet client (dans `01_SITES_WEB/`, `02_SEO_ANALYTICS/`, `03_DESIGN_CONTENUS/`, `04_AUTOMATISATION_DATA/`, `05_APPLICATIONS/`) constitue un périmètre isolé.
 - Ne jamais importer, copier ou mélanger les coordonnées, tarifs, identifiants ou actifs d'un client vers un autre projet.
+- **Universalité des socles transversaux** : dans `00_FONDATIONS/`, `06_ECOSYSTEME/`, `.agents/` et `docs/agent-architecture/`, proscrire tout nom de client, marque ou code métier sectoriel codé en dur ; employer uniquement des gabarits neutres `Projet [X]`.
+- **Isolation des cas d'école (`.onograph-training-sample`)** : tout dossier contenant un fichier `.onograph-training-sample` est un exercice pédagogique ; l'exclure par défaut des audits périodiques de production et des prompts d'automatisation planifiée.
 - Préserver systématiquement l'architecture, la stack et les conventions d'un projet existant : interdiction d'effectuer une réécriture globale ou un changement de framework sans justification documentée et accord du Human Architect.
 
 ## 2. Séparation des Rôles de Configuration

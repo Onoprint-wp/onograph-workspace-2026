@@ -8,6 +8,8 @@ description: "Activer lors de la planification des tests, de la vérification fo
 ## 1. Principe de Preuve Obligatoire
 - Ne jamais confondre **absence d'erreur observée** et **réussite des tests**.
 - Aucune tâche ne peut être déclarée terminée sur la seule base que des fichiers ont été générés ou modifiés ; chaque livrable doit s'appuyer sur des vérifications réellement exécutées et traçables.
+- **Verrou `MODEL -> REAL PRODUCT` (`SPEC_ONLY`)** : un dossier ne contenant que des cahiers des charges ou maquettes Markdown (`0` fichier exécutable) ne peut jamais recevoir le verdict `PASS` ; le classer obligatoirement en **`NOT VERIFIED` (`SPEC_ONLY`)**.
+- **Clôture complète d'un `Projet [X]` (`SOP-05`)** : exiger la réussite conjointe de `verify_production_gate_probe.js` (avec `--strict-prod` pour `CU-B` à `CU-E`) et de `verify_deliverables_probe.js` sur `07_LIVRABLES_CLIENT/`.
 
 ## 2. Contrôles Minimums selon la Nature du Changement
 - **Code applicatif / Scripts** : vérification syntaxique ou compilation (`tsc --noEmit`, `npm run build`, `node --check`, `python -m py_compile` ou exécution contrôlée PowerShell), exécution des tests unitaires/intégration pertinents et contrôle de non-régression.
