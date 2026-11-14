@@ -67,6 +67,7 @@ $filesToDeploy = @(
     "docs\agent-architecture\DECISIONS.md",
     "docs\agent-architecture\visuel-onograph-architecture-v1.png",
     "docs\agent-architecture\visuel-onograph-architecture-v1.html",
+    "docs\agent-architecture\run-periodic-audit.ps1",
     "docs\agent-architecture\install-onograph-architecture.ps1",
     "docs\agent-architecture\rollback-architecture.ps1"
 )

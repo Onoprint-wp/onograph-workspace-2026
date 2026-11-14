@@ -51,6 +51,15 @@ Vos commandes maîtres existantes restent 100 % compatibles et bénéficient dé
 
 ## 3. Commandes Utiles de Vérification & Maintenance
 
+### Lancer le bilan périodique complet en 1 clic (Hebdomadaire ou Mensuel, 100 % en français)
+```powershell
+# Rituel hebdomadaire (architecture, zéro-erreur, propreté Git, fraîcheur llms.txt et evals)
+pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Hebdomadaire
+
+# Rituel mensuel (MODEL -> REAL PRODUCT + Pré-Production Bloc 06 + ancienneté des Restore Drills)
+pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel
+```
+
 ### Vérifier la santé de l'architecture agentique à tout moment
 ```powershell
 node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."

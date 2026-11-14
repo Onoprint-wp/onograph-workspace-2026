@@ -282,6 +282,7 @@ const expectedDocs = [
   'quality-gates.md',
   'operations-guide.md',
   'DECISIONS.md',
+  'run-periodic-audit.ps1',
   'install-onograph-architecture.ps1',
   'rollback-architecture.ps1',
   'visuel-onograph-architecture-v1.html',
