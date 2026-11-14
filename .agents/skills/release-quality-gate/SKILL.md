@@ -31,6 +31,10 @@ Procédure obligatoire de clôture garantissant qu'aucune livraison ni mise en p
    ```powershell
    node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet>" --require-evals
    ```
+4. **Sur tout `Projet [X]` doté d'interfaces utilisateur, de dictionnaires `i18n` ou de notifications clients (`Profils A à D`)** :
+   ```powershell
+   node ".agents/skills/release-quality-gate/scripts/verify_editorial_probe.js" "<chemin_du_projet>"
+   ```
 
 ---
 

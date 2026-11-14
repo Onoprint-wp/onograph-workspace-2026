@@ -210,6 +210,22 @@ if (!fs.existsSync(prodProbePath) || !fs.existsSync(prodTplPath)) {
   recordPass('Sonde verify_production_gate_probe.js + template_production_readiness.md valides');
 }
 
+const editorialProbePath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'scripts', 'verify_editorial_probe.js');
+const glossaryTplPath = path.join(rootDir, '.agents', 'skills', 'ux-ui-review', 'resources', 'template_glossaire_editorial.json');
+if (!fs.existsSync(editorialProbePath) || !fs.existsSync(glossaryTplPath)) {
+  recordFail('Sonde verify_editorial_probe.js ou template_glossaire_editorial.json manquant');
+} else {
+  checkHygiene('.agents/skills/release-quality-gate/scripts/verify_editorial_probe.js', fs.readFileSync(editorialProbePath, 'utf8'));
+  const rawGlossary = fs.readFileSync(glossaryTplPath, 'utf8');
+  checkHygiene('.agents/skills/ux-ui-review/resources/template_glossaire_editorial.json', rawGlossary);
+  try {
+    JSON.parse(rawGlossary);
+    recordPass('Sonde verify_editorial_probe.js + template_glossaire_editorial.json valides');
+  } catch (err) {
+    recordFail(`template_glossaire_editorial.json invalide (${err.message})`);
+  }
+}
+
 // 4. Verification .agents/skills.json
 const skillsJsonPath = path.join(rootDir, '.agents', 'skills.json');
 if (!fs.existsSync(skillsJsonPath)) {

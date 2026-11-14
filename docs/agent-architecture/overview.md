@@ -67,7 +67,8 @@ FORMATION ANTIGRAVITY/
 │       │   ├── SKILL.md
 │       │   └── scripts/audit_workspace.ps1
 │       ├── ux-ui-review/
-│       │   └── SKILL.md
+│       │   ├── SKILL.md
+│       │   └── resources/template_glossaire_editorial.json
 │       ├── frontend-implementation/
 │       │   └── SKILL.md
 │       ├── backend-review/
@@ -83,6 +84,7 @@ FORMATION ANTIGRAVITY/
 │           ├── resources/template_production_readiness.md
 │           └── scripts/
 │               ├── validate_architecture.js
+│               ├── verify_editorial_probe.js
 │               └── verify_production_gate_probe.js
 └── docs/
     └── agent-architecture/

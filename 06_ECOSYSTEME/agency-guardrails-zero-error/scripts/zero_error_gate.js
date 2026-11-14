@@ -2,7 +2,7 @@
 /**
  * zero_error_gate.js - Sonde Constitutionnelle Universelle (Temps T0)
  * Vérifie les 8 Lois sur n'importe quel dossier projet :
- * 1. Zéro tiret cadratin U+2014 dans les fichiers .md, .html, .ts, .tsx, .js
+ * 1. Zéro tiret cadratin U+2014 ou demi-cadratin U+2013 dans les fichiers .md, .html, .ts, .tsx, .js
  * 2. Zéro placeholder interdit (Lorem ipsum, John Doe)
  * 3. Zéro exposition de SUPABASE_SERVICE_ROLE_KEY dans NEXT_PUBLIC_
  * 4. Plafond HANDOFF.md <= 150 lignes (si présent)
@@ -32,9 +32,9 @@ function scanDir(dir) {
       const relPath = path.relative(targetDir, fullPath);
       const content = fs.readFileSync(fullPath, 'utf8');
 
-      // Loi 1.1 : Zéro U+2014 littéral dans les fichiers .md et UI
-      if (content.includes('\u2014') && !relPath.includes('scripts' + path.sep)) {
-        violations.push(`[LOI 1 - U+2014 INTERDIT] ${relPath}`);
+      // Loi 1.1 : Zéro U+2014 ou U+2013 littéral dans les fichiers .md et UI
+      if ((content.includes('\u2014') || content.includes('\u2013')) && !relPath.includes('scripts' + path.sep)) {
+        violations.push(`[LOI 1 - U+2014/U+2013 INTERDIT] ${relPath}`);
       }
 
       // Loi 1.2 : Zéro Lorem Ipsum dans le code ou contenu client (hors documentation de règles)

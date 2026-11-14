@@ -212,6 +212,7 @@ if (-not $isMonthly) {
     }
     $prodProbe = Join-Path $root ".agents\skills\release-quality-gate\scripts\verify_production_gate_probe.js"
     $aiProbe   = Join-Path $root ".agents\skills\ai-production-engineering\scripts\verify_ai_engineering_probe.js"
+    $editProbe = Join-Path $root ".agents\skills\release-quality-gate\scripts\verify_editorial_probe.js"
 
     if ($projectDirs.Count -eq 0) {
         Write-Output "  [INFO] Aucun sous-projet client actif a auditer."
@@ -278,7 +279,24 @@ if (-not $isMonthly) {
             $globalFailures.Add("${relName} : echec sonde AI Production Engineering")
         }
 
-        $projVerdict = if ($prodStatus -eq "FAIL" -or $aiStatus -eq "FAIL") {
+        # Execution sonde Clarte Editoriale & Gouvernance i18n
+        $editStatus = "N/A"
+        if (Test-Path -LiteralPath $editProbe) {
+            $editOut = & node $editProbe $proj.FullName 2>&1
+            $editExit = $LASTEXITCODE
+            $editText = ($editOut -join "`n")
+            if ($editExit -ne 0) {
+                $editStatus = "FAIL"
+                $globalFailures.Add("${relName} : echec sonde Clarte Editoriale & i18n")
+            } elseif ($editText -match "PASS WITH WARNINGS") {
+                $editStatus = "WARN"
+                $globalWarnings.Add("${relName} : avertissements ergonomiques detectes par verify_editorial_probe.js")
+            } else {
+                $editStatus = "PASS"
+            }
+        }
+
+        $projVerdict = if ($prodStatus -eq "FAIL" -or $aiStatus -eq "FAIL" -or $editStatus -eq "FAIL") {
             "FAIL"
         } elseif ($prodStatus -like "NOT VERIFIED*") {
             "NOT VERIFIED"
@@ -286,7 +304,7 @@ if (-not $isMonthly) {
             "PASS"
         }
 
-        Write-Output ("  - {0} [{1}] => Pre-Prod: {2} | IA: {3} | Restore Drill: {4} | Verdict: {5}" -f $relName, $profil, $prodStatus, $aiStatus, $drillInfo, $projVerdict)
+        Write-Output ("  - {0} [{1}] => Pre-Prod: {2} | IA: {3} | Editorial: {4} | Restore Drill: {5} | Verdict: {6}" -f $relName, $profil, $prodStatus, $aiStatus, $editStatus, $drillInfo, $projVerdict)
     }
 }
 

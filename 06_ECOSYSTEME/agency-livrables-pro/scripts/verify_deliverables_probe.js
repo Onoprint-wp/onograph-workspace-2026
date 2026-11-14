@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * verify_deliverables_probe.js — Vérifie que le dossier 07_LIVRABLES_CLIENT/
- * respecte la politique Zero-Fluff (Fiches Métiers <= 80 lignes) et Zéro Tiret IA (U+2014 === 0).
+ * verify_deliverables_probe.js - Vérifie que le dossier 07_LIVRABLES_CLIENT/
+ * respecte la politique Zero-Fluff (Fiches Métiers <= 80 lignes) et Zéro Tiret IA (U+2014 / U+2013 === 0).
  */
 const fs = require('fs');
 const path = require('path');
@@ -62,11 +62,11 @@ function runDeliverablesProbe() {
       const content = fs.readFileSync(file, 'utf8');
       const rel = path.relative(targetDir, file);
       const lines = content.split(/\r?\n/).length;
-      const emCount = (content.match(/\u2014/g) || []).length;
+      const emCount = (content.match(/[\u2014\u2013]/g) || []).length;
 
       if (emCount > 0) {
         report.checks.emDashU2014Count += emCount;
-        report.failures.push(`${rel} contient ${emCount} tiret(s) cadratin(s) IA interdit(s) (U+2014).`);
+        report.failures.push(`${rel} contient ${emCount} tiret(s) long(s) IA interdit(s) (U+2014 / U+2013).`);
       }
 
       if (rel.includes('02_FICHES_METIERS') && lines > 80) {

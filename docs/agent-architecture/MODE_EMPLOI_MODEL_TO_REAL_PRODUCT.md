@@ -14,7 +14,7 @@ Ce document est le **guide opérateur pas-à-pas** destiné au *Human Architect*
 | :--- | :--- |
 | **1. Nouveau `Projet [X]` client qui démarre de zéro** | Suivez dans l'ordre l'**Étape 1** (boîte étanche) puis copiez le prompt correspondant à votre cas (`CU-A` à `CU-E`) à l'**Étape 2**. |
 | **2. Dossier `SPEC_ONLY` existant** *(brief ou cahier des charges Markdown déjà présent, mais `0` code exécutable / statut `NOT VERIFIED`)* | Vérifiez l'isolation à l'**Étape 1.3**, puis utilisez directement le **Prompt Spécial de Reprise `SPEC_ONLY -> REAL PRODUCT` (§2.6)**. |
-| **3. Produit déjà codé à auditer ou faire évoluer sans régression** | Lancez d'abord un audit en lecture seule (`/plan` + `project-audit`) avant toute modification applicative. |
+| **3. Produit déjà codé à auditer ou faire évoluer sans régression** | Lancez d'abord un audit en lecture seule (`/plan` + `project-audit`), ou utilisez directement la **Recette Spéciale Clarté Éditoriale & `i18n` (§2.7)** pour assainir les textes sans casser le code. |
 
 ### 0.2 Mémo des Commandes Rapides Antigravity (`Slash Commands`)
 
@@ -133,6 +133,19 @@ En suivant MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md :
 3. Soumets-moi le plan de construction exécutable (SOP-03) pour validation avant de générer le code source.
 ```
 
+### 2.7 Recette Spéciale : Refonte « Clarté Éditoriale & Gouvernance Durable » sur Produit Existant (Zéro Régression)
+Utilisez ce prompt en **Mode `BUILD_TIME`** pour assainir tous les textes visibles d'une application déjà codée (dictionnaires `i18n`, erreurs API/UI, e-mails/SMS/WhatsApp, fiches métiers) sans toucher à la logique métier :
+```text
+/plan
+Exécute une refonte "Clarté Éditoriale & Gouvernance Durable" (Mode BUILD_TIME, 0 régression) sur @[chemin_du_projet_x] en 6 phases strictes :
+1. Cartographie en lecture seule : recense les dictionnaires i18n, textes UI en dur, erreurs 4xx/5xx, e-mails/SMS/WhatsApp et métadonnées SEO, en excluant routes, clés JSON, colonnes SQL, enums techniques et docs d'architecture (ADR, CONTRAT_DONNEES, llms.txt BLUF).
+2. Filet de sécurité : inventorie toutes les variables dynamiques ({var}, {{var}}, %s, <0>), sanctuarise 100 % des montants/dates/contacts/URLs, repère les tests E2E couplés au texte (getByText) et vérifie les zones courtes (boutons <= 15 car., SMS <= 160 car.).
+3. Glossaire unique : crée 01_CADRAGE_ET_STACK/GLOSSAIRE_EDITORIAL.json depuis .agents/skills/ux-ui-review/resources/template_glossaire_editorial.json (registre tu/vous par surface + 10-30 termes Jargon technique -> Mot simple niveau 12 ans sans ton enfantin) et attends ma validation avant réécriture.
+4. Réécriture incrémentale en 4 lots atomiques (Lot 1 i18n -> Lot 2 Parcours critiques -> Lot 3 Erreurs & SMS/Emails/WhatsApp -> Lot 4 Écrans secondaires & SEO), avec build + git diff après chaque lot (0 tiret U+2014/U+2013, 0 cliché IA).
+5. Garde-fou CI : exécute node ".agents/skills/release-quality-gate/scripts/verify_editorial_probe.js" "<chemin_du_projet_x>" --strict-glossary (encodage UTF-8, parité exacte des placeholders entre langues, anti-slop).
+6. Recette finale : build + tests unitaires/E2E + contrôle visuel Desktop 1440x900 & Mobile 390x844 + audit git diff confirmant 0 % de dérive sur les chiffres, prix, dates et variables dynamiques.
+```
+
 ---
 
 ## Étape 3 : Piloter les 3 Stop Gates Humains (Vos Interventions Décisives)
@@ -153,7 +166,7 @@ Ouvrez `<projet>/01_CADRAGE_ET_STACK/ADR_00_STACK_DECISION.md` et vérifiez 3 po
 ### 3.2 Au `STOP GATE #2` (Fin `SOP-02` : Design, Copy/GEO & Contrat de Données)
 Vérifiez 3 points avant d'autoriser l'écriture du code :
 1. **Identité visuelle (`tokens.json`)** : la charte du client est respectée, le contraste `--text-muted >= 4.5:1` et la Bascule Optique `20px` sont actifs.
-2. **Vérité métier (`00_ENTITY_TRUTH.json`)** : l'accroche Hero (`<= 12 mots` avec point final), les preuves et les prix sont exacts.
+2. **Vérité métier & Clarté éditoriale (`00_ENTITY_TRUTH.json` + `GLOSSAIRE_EDITORIAL.json`)** : l'accroche Hero (`<= 12 mots` avec point final), les preuves, les prix, le pronom d'adresse (`tu`/`vous`) et les remplacements simples sans jargon serveur sont exacts.
 3. **Contrat de données (`CONTRAT_DONNEES_FRONT_BACK.md`, si `CU-B` à `CU-E`)** : tous les montants sont en entiers `*_int`, les politiques `RLS` et `AuditLog` sont définies.
 
 - **Pour lancer la construction et la recette complète (`SOP-03` -> `SOP-04`)**, répondez :
@@ -238,7 +251,9 @@ node "06_ECOSYSTEME/agency-livrables-pro/scripts/verify_deliverables_probe.js" "
 | :--- | :--- | :--- |
 | `NOT VERIFIED : Dossier au stade SPEC_ONLY (0 fichier executable)` | Le dossier ne contient encore que du Markdown, sans code applicatif. | Lancez le **Prompt Spécial §2.6** puis exécutez `SOP-03` (`/web`, `/saas` ou `/mobile-builder-pro`). |
 | `NOT VERIFIED : Statut Restore Drill non valide` *(ou `> 90 jours`)* | `PRODUCTION_READINESS.md` absent, encore à `NON TESTE`, ou test de restauration trimestriel expiré. | Réalisez un test de restauration sur instance isolée et mettez à jour la date + `Statut Restore Drill : VALIDE` (§4.1). |
-| `FAIL : Caractere U+2014 ou U+2013 interdit` | Un tiret cadratin ou demi-cadratin s'est glissé dans un texte ou livrable. | Remplacez-le par un tiret standard `-` (`U+002D`) puis relancez `zero_error_gate.js`. |
+| `FAIL : Caractere U+2014 ou U+2013 interdit` | Un tiret cadratin ou demi-cadratin s'est glissé dans un texte ou livrable. | Remplacez-le par un tiret standard `-` (`U+002D`) ou `:` puis relancez `zero_error_gate.js` et `verify_editorial_probe.js`. |
+| `FAIL : Placeholders dynamiques desalignes` | Une traduction `i18n` a omis ou renommé une variable dynamique (`{amount}`, `{{count}}`, `%s`). | Alignez exactement les variables de la clé signalée sur le fichier de langue de référence puis relancez `verify_editorial_probe.js`. |
+| `FAIL : Encodage UTF-8 corrompu (mojibake)` | Un fichier de langue ou d'interface a été ré-encodé en Latin-1/Windows-1252 (`Ã©` au lieu de `é`). | Ré-enregistrez le fichier en `UTF-8 sans BOM`, restaurez les accents français et relancez `verify_editorial_probe.js`. |
 | `FAIL : Fiche metier depasse 80 lignes` | Une fiche dans `02_FICHES_METIERS_PAR_ROLE/` est trop verbeuse. | Demandez à `/agency-livrables-pro` de condenser la fiche en format strict "1 Page Recto" (`<= 80` lignes). |
 | `FAIL : jwt.decode sans verification cryptographique` | Un jeton est décodé sans contrôle de signature côté serveur. | Remplacez par `jwt.verify(...)` / `jose.jwtVerify(...)` et relancez `verify_production_gate_probe.js`. |
 | Erreur lors de l'utilisation de `workspace: "share"` ou `"branch"` | Le dépôt Git vient d'être créé sans premier commit ou sans rechargement de l'IDE. | Faites un premier commit (`git add` ciblé + `git commit`) puis relancez la fenêtre Antigravity (`Reload Window`). |

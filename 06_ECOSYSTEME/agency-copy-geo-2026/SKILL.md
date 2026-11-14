@@ -35,6 +35,7 @@ Dès le lancement (en lisant `.agents/teamwork/HANDOFF.md` ou en posant max 3 qu
 2. **Skills Combinés** : `/teamwork`, `senior-architect`, `writing-plans`, `project-skill-audit`.
 3. **Périmètre d'Écriture Exclusif** :
    - `[x]-geo-2026/context/00_entity_truth_[x].json` (basé sur [`resources/template_00_entity_truth.json`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/agency-copy-geo-2026/resources/template_00_entity_truth.json)).
+   - `01_CADRAGE_ET_STACK/GLOSSAIRE_EDITORIAL.json` (basé sur `.agents/skills/ux-ui-review/resources/template_glossaire_editorial.json` : fige le registre `tu`/`vous` par surface et la table `10-30` termes *Jargon technique banni -> Mot simple* pour harmoniser vitrine, erreurs UI/API et SMS/WhatsApp, sans altérer les blocs SEO/GEO BLUF de `40-55 mots`).
    - `[x]-geo-2026/00_RAPPORT_MAITRE_SEO_GEO_[X].md` (Synthèse Direction).
 4. **Protocole d'Exécution** :
    - Figer `00_entity_truth_[x].json` en Phase 0.

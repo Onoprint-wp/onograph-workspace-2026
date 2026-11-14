@@ -108,10 +108,10 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      Exécute /agency-design-system sur @[chemin_du_projet_x] :
      Génère tokens.json (règle 60-30-10, tabular-nums sur tous les montants, contraste --text-muted >= 4.5:1), sélectionne l'Archétype A à E adapté au secteur sans écraser une charte cliente validée, et applique l'échelle optique au seuil de 20px.
      ```
-   - **Volet `T2B` - Copywriting Persuasif en 7 Temps & Référencement IA (`GEO 2026`)** :
+   - **Volet `T2B` - Copywriting Persuasif en 7 Temps, Clarté Éditoriale & Référencement IA (`GEO 2026`)** :
      ```text
      Exécute /agency-copy-geo-2026 sur @[chemin_du_projet_x] :
-     Produis 00_ENTITY_TRUTH.json, public/llms.txt, le balisage JSON-LD @graph et la copie structurée selon l'entonnoir en 7 temps (cadrage prix inversé, accroche <= 12 mots ponctuée d'un point, tandem Double CTA Pilule + Chevron, preuves BLUF logées en SSR dans les tiroirs Bento '+').
+     Produis 00_ENTITY_TRUTH.json, 01_CADRAGE_ET_STACK/GLOSSAIRE_EDITORIAL.json (registre tu/vous par surface + table Jargon banni -> Mot simple), public/llms.txt, le balisage JSON-LD @graph et la copie structurée selon l'entonnoir en 7 temps (cadrage prix inversé, accroche <= 12 mots ponctuée d'un point, tandem Double CTA Pilule + Chevron, preuves BLUF logées en SSR dans les tiroirs Bento '+').
      ```
    - **Volet `T2C` - Schéma de Données, `RLS` & Contrat Front/Back** *(obligatoire pour `Profils B, C, D, E`)* :
      ```text
@@ -119,7 +119,7 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      Fige CONTRAT_DONNEES_FRONT_BACK.md (montants en entiers *_int, zéro flottant financier), le schéma SQL/Prisma avec Row Level Security (RLS) actif par tenant_id et la table immuable AuditLog.
      ```
 3. **Preuves physiques produites sur disque** :
-   - `tokens.json`, fichiers de copie et `public/llms.txt`, `CONTRAT_DONNEES_FRONT_BACK.md`, `prisma/schema.prisma` ou migrations SQL `RLS` (selon profil).
+   - `tokens.json`, `GLOSSAIRE_EDITORIAL.json`, fichiers de copie et `public/llms.txt`, `CONTRAT_DONNEES_FRONT_BACK.md`, `prisma/schema.prisma` ou migrations SQL `RLS` (selon profil).
 4. **Sondes de contrôle déterministes** :
    ```powershell
    node "06_ECOSYSTEME/agency-design-system/scripts/verify_design_system_probe.js" "<chemin_du_projet_x>"
@@ -127,8 +127,8 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
    # Pour Profils B à E :
    node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
    ```
-5. **STOP GATE HUMAIN #2 (Validation Créative & Contrat de Données)** :
-   - **Le *Human Architect* valide** : le respect de l'identité visuelle client, l'exactitude des tarifs/promesses dans `00_ENTITY_TRUTH.json` et le contrat JSON Front/Back avant le lancement du chantier de code.
+5. **STOP GATE HUMAIN #2 (Validation Créative, Clarté Éditoriale & Contrat de Données)** :
+   - **Le *Human Architect* valide** : le respect de l'identité visuelle client, l'exactitude des tarifs/promesses dans `00_ENTITY_TRUTH.json`, le registre `tu`/`vous` et les termes simples de `GLOSSAIRE_EDITORIAL.json`, ainsi que le contrat JSON Front/Back avant le lancement du chantier de code.
 
 ---
 
@@ -144,7 +144,7 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      - `Profil C` : `/saas-builder-pro` (+ `frontend-implementation` & `backend-review` en mode `workspace: "share"` sur périmètres disjoints)
      - `Profil D` : `/mobile-builder-pro`
    - **Exigences obligatoires de construction** :
-     - **Garde-fous UX/UI** : `<input>` / `<select>` / `<textarea>` à **`>= 16px`** sur mobile (zéro zoom forcé iOS), cibles tactiles **`>= 48x48px`**, séparation stricte Vitrine Marketing vs Interfaces Métier `/dashboard` ou `/pos` (pas de Hero `80px` ni de *Cross-sell* dans un outil de gestion).
+     - **Garde-fous UX/UI & Clarté Éditoriale** : `<input>` / `<select>` / `<textarea>` à **`>= 16px`** sur mobile (zéro zoom forcé iOS), cibles tactiles **`>= 48x48px`**, séparation stricte Vitrine Marketing vs Interfaces Métier `/dashboard` ou `/pos` (pas de Hero `80px` ni de *Cross-sell* dans un outil de gestion), et respect de `GLOSSAIRE_EDITORIAL.json` sur toute la micro-copie applicative (erreurs `4xx/5xx` lisibles sans jargon serveur, boutons courts `<= 15 car.`, SMS `<= 160 car.` et parité stricte des variables `{var}` entre langues `i18n`).
      - **Garde-fous IA en Production (`ai-production-engineering`, si `Critère n°7 >= 1`)** :
        1. Passer 100 % des appels modèles par une **AI Gateway serveur** (timeout, budget mensuel dur, cache, *fallback* modèle secondaire).
        2. Injecter `{ user_id, tenant_id, role }` **côté serveur hors du prompt** dans les filtres `SQL/pgvector` et les outils (anti-*Confused Deputy*).
@@ -175,8 +175,9 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      - Vérifier l'absence de débordement horizontal, l'absence d'erreur console/réseau (`HTTP 4xx/5xx`), le fonctionnement des tiroirs progressifs `+` et la présence des preuves factuelles (`BROWSER_HOST_FACTS` + captures).
    - **Exécution des sondes déterministes** :
      ```powershell
-     # 1. Hygiène constitutionnelle + sonde QA universelle du profil :
+     # 1. Hygiène constitutionnelle, clarté éditoriale/i18n + sonde QA universelle du profil :
      node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
+     node ".agents/skills/release-quality-gate/scripts/verify_editorial_probe.js" "<chemin_du_projet_x>"
      node "06_ECOSYSTEME/web-qa-auditor/scripts/universal_web_probe.js" "<chemin_du_projet_x>"
      # (ou universal_saas_probe.js / universal_mobile_probe.js selon le profil)
 
@@ -226,7 +227,7 @@ Une fois le produit en service, la fiabilité dans le temps repose sur **2 ritue
 | Fréquence | Commande Exécutable (ou Automatisation Antigravity) | Ce qui est contrôlé automatiquement |
 | :--- | :--- | :--- |
 | **Chaque Semaine** *(Lundi 09h00)* | `pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Hebdomadaire` | Intégrité `.agents/`, zéro violation `zero_error_gate.js`, propreté Git, fraîcheur de `/llms.txt` (`<= 30 j`) et validité JSON de `evals/golden_cases.json`. |
-| **Chaque Mois** *(1er du mois 09h00)* | `pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel` | Audit complet `MODEL -> REAL PRODUCT` et `Bloc 06` sur chaque projet actif + contrôle d'expiration du dernier *Restore Drill* (`<= 90 j`). |
+| **Chaque Mois** *(1er du mois 09h00)* | `pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel` | Audit complet `MODEL -> REAL PRODUCT`, `Bloc 06` et non-dérive éditoriale/`i18n` (`verify_editorial_probe.js`) sur chaque projet actif + contrôle d'expiration du dernier *Restore Drill* (`<= 90 j`). |
 | **À chaque cas limite en production** | Ajout d'une entrée dans `<projet>/evals/golden_cases.json` puis `verify_ai_engineering_probe.js --require-evals` | Empêche toute régression future lors d'un changement de prompt ou de version de modèle LLM. |
 
 ---

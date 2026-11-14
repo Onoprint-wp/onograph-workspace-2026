@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project": "[NOM_PROJET_X]",
+  "validated_at_stop_gate_2": false,
+  "register_by_surface": {
+    "public_front": "vous",
+    "client_portal": "vous",
+    "internal_admin": "vous"
+  },
+  "space_constraints": {
+    "button_or_tab_max_chars": 15,
+    "sms_segment_max_chars": 160,
+    "seo_title_max_chars": 60,
+    "ui_sentence_warn_words": 35
+  },
+  "banned_technical_jargon": [
+    {
+      "term": "Payload invalide",
+      "simple_replacement": "Certaines informations sont manquantes ou incorrectes."
+    },
+    {
+      "term": "Bad Gateway",
+      "simple_replacement": "Le service est momentanement indisponible. Reessayez dans un instant."
+    },
+    {
+      "term": "Gateway Timeout",
+      "simple_replacement": "La connexion a pris trop de temps. Verifiez votre reseau et reessayez."
+    },
+    {
+      "term": "Internal Server Error",
+      "simple_replacement": "Une erreur technique est survenue. Votre saisie n'a pas ete perdue."
+    },
+    {
+      "term": "Unauthorized",
+      "simple_replacement": "Connectez-vous pour acceder a cet espace."
+    },
+    {
+      "term": "RBAC",
+      "simple_replacement": "Acces reserve selon votre profil"
+    }
+  ],
+  "protected_domain_terms": [
+    {
+      "term": "acompte",
+      "first_mention_explanation": "avance payee pour confirmer la commande"
+    },
+    {
+      "term": "avoir",
+      "first_mention_explanation": "remboursement ou credit valable sur une prochaine facture"
+    }
+  ]
+}

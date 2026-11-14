@@ -32,8 +32,9 @@ Procédure de conception et d'audit ergonomique pour garantir la cohérence visu
    - Présence explicite des états `loading`, `empty` (avec message et action utile, jamais un écran cassé), `error` et `success`, ainsi que `:hover`, `:focus-visible` et `:disabled`.
 5. **Accessibilité (WCAG 2.2 AA)** :
    - Contraste `--text-muted >= 4.5:1` (`>= 7:1` en `Sun Mode`), attributs `aria-expanded` sur les cartes Bento à divulgation progressive (`+`), labels associés à chaque champ, attributs `alt` pertinents, navigation clavier et respect de `prefers-reduced-motion`.
-6. **Bilinguisme (`FR/EN`) le cas échéant** :
-   - Tolérance à `+30 %` d'expansion textuelle sans troncature des boutons ni chevauchement dans la barre de navigation.
+6. **Bilinguisme (`FR/EN`) & Clarté Éditoriale (`GLOSSAIRE_EDITORIAL.json`)** :
+   - Tolérance à `+30 %` d'expansion textuelle sans troncature des boutons ni chevauchement dans la barre de navigation ; parité exacte des variables dynamiques (`{var}`, `{{var}}`, `%s`) entre toutes les langues.
+   - Respect du gabarit `resources/template_glossaire_editorial.json` sur toute la micro-copie applicative (messages d'erreur `4xx/5xx`, états vides, toasts, SMS `<= 160 car.`, boutons courts `<= 15 car.`) : zéro jargon serveur brut exposé à l'utilisateur, maintien cohérent du pronom (`tu` ou `vous`) par surface et zéro tiret `U+2014` / `U+2013`.
 
 ## 3. Validation
 Consigner chaque écart avec sa gravité (**Bloquant**, **Majeur**, **Mineur**), le fichier/sélecteur précis concerné et le correctif exact recommandé.
