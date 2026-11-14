@@ -281,11 +281,13 @@ const expectedDocs = [
   'delegation-protocol.md',
   'quality-gates.md',
   'operations-guide.md',
+  'MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md',
   'DECISIONS.md',
   'run-periodic-audit.ps1',
   'install-onograph-architecture.ps1',
   'rollback-architecture.ps1',
   'visuel-onograph-architecture-v1.html',
+  'visuel-sop-model-to-real-product.html',
 ];
 for (const dName of expectedDocs) {
   const dPath = path.join(rootDir, 'docs', 'agent-architecture', dName);
@@ -310,6 +312,13 @@ if (!fs.existsSync(visualPngPath)) {
   warnings.push('docs/agent-architecture/visuel-onograph-architecture-v1.png absent');
 } else {
   recordPass(`docs/agent-architecture/visuel-onograph-architecture-v1.png present (${fs.statSync(visualPngPath).size} octets)`);
+}
+
+const sopPngPath = path.join(rootDir, 'docs', 'agent-architecture', 'visuel-sop-model-to-real-product.png');
+if (!fs.existsSync(sopPngPath)) {
+  warnings.push('docs/agent-architecture/visuel-sop-model-to-real-product.png absent');
+} else {
+  recordPass(`docs/agent-architecture/visuel-sop-model-to-real-product.png present (${fs.statSync(sopPngPath).size} octets)`);
 }
 
 // 5b. Verification optionnelle de 00_FONDATIONS/ lorsque present (Workspace Maitre ONOGRAPH)

@@ -1,19 +1,19 @@
-# 🚀 GUIDE DE DÉMARRAGE RAPIDE : LES 16 SKILLS (`3 SKILL MASTERS A-À-Z` + `13 MODULAIRES T0 ➔ T5`)
-*Fiche réflexe opérationnelle de conception de A à Z (Site Web, SaaS/ERP/POS & Application Mobile)*
+# 🚀 GUIDE DE DÉMARRAGE RAPIDE : LES 16 SKILLS (`3 SKILL MASTERS A-À-Z` + `13 MODULAIRES T0 -> T5`)
+*Fiche réflexe opérationnelle de conception de A à Z (Site Web, SaaS/ERP/POS & Application Mobile) - Manuel complet : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md`*
 
 ---
 
 ## 👑 MODE 1 : PILOTE AUTOMATIQUE DE A À Z (`LES 3 SKILL MASTERS`)
 
-Une seule commande par typologie de projet pour orchestrer automatiquement les 5 Vagues (`T0 ➔ T1 ➔ T1.5 ➔ T2A‖T2B‖T2C ➔ T3 ➔ T4 ➔ T5`) avec 3 STOP GATES humains :
+Une seule commande par typologie de projet pour orchestrer automatiquement les 5 Vagues (`T0 -> T1 -> T1.5 -> T2A||T2B||T2C -> T3 -> T4 -> T5`) avec **3 STOP GATES humains** :
 
 ### 🌐 CAS 1 : Conception de A à Z d'un Site Vitrine / Landing Page (`01_SITES_WEB/`)
 ```text
 /master-web-az /teamwork /plan
 Exécute /master-web-az de A à Z pour :
-- Projet & Client : [Nom du projet]
-- Domaine & Zone : [Ex: onoprint.online - Cameroun / CEMAC]
-- Dossier cible : d:\BUREAU 2026\FORMATION ANTIGRAVITY\01_SITES_WEB\[nom-projet]
+- Projet & Client : [Nom du Projet X]
+- Domaine & Zone : [Domaine cible - Zone géographique / juridique]
+- Dossier cible : [chemin_du_projet_x]
 ```
 
 ### 💻 CAS 2 : Conception de A à Z d'un SaaS Web / ERP / POS (`05_APPLICATIONS/`)
@@ -21,8 +21,8 @@ Exécute /master-web-az de A à Z pour :
 /master-saas-az /teamwork /plan
 Exécute /master-saas-az de A à Z pour :
 - Projet & Client : [Nom du SaaS / ERP / POS]
-- Devise & Modèle : [Ex: XAF - Multi-boutiques Offline/Supabase]
-- Dossier cible : d:\BUREAU 2026\FORMATION ANTIGRAVITY\05_APPLICATIONS\[nom-projet]
+- Devise & Modèle : [Devise entière *_int - Multi-entités RLS / Offline]
+- Dossier cible : [chemin_du_projet_x]
 ```
 
 ### 📱 CAS 3 : Conception de A à Z d'une Application Mobile (`Expo / React Native / PWA`)
@@ -30,22 +30,23 @@ Exécute /master-saas-az de A à Z pour :
 /master-mobile-az /teamwork /plan
 Exécute /master-mobile-az de A à Z pour :
 - Projet & Client : [Nom de l'App Mobile]
-- Cible : [Expo Android/iOS + PWA Offline-First + Mobile Money]
-- Dossier cible : d:\BUREAU 2026\FORMATION ANTIGRAVITY\05_APPLICATIONS\[nom-mobile]
+- Cible : [Expo Android/iOS + PWA Offline-First + Paiement local/carte]
+- Dossier cible : [chemin_du_projet_x]
 ```
 
 ---
 
-## 🧩 MODE 2 : EXÉCUTION CHIRURGICALE PAR ÉTAPE (`LES 13 SKILLS MODULAIRES`)
+## 🧩 MODE 2 : EXÉCUTION CHIRURGICALE PAR ÉTAPE (`SOP-00 À SOP-06`)
 
-| Temps | Commande Skill | Action Exécutée |
+| Procédure / Temps | Commande Skill ou Sonde | Action Exécutée (`MODEL -> REAL PRODUCT`) |
 | :--- | :--- | :--- |
-| **🛡️ `T0` (Constitution)** | `/agency-guardrails-zero-error` | Applique les 8 Lois Anti-Erreurs, exécute `zero_error_gate.js` et met à jour `LESSONS_LEARNED.md` |
-| **⏱️ `T1` (Cadrage 360°)** | `/agency-cadrage-360 /teamwork` | Recherche `NotebookLM`, 6 CDC (Grille `40/25/20/15`, Clause PI OHADA) & `.agents/teamwork/HANDOFF.md` |
-| **🧭 `T1.5` (Langages & Stack)** | `/agency-tech-radar` | Évalue les 6 critères et verrouille le langage & la stack (**Profils A à E**) dans `ADR_00_STACK_DECISION.md` |
-| **🎨 `T2A` (Design & Motion)** | `/agency-design-system /teamwork` | Génère `tokens.json` (`60-30-10`, `tabular-nums`, Light/OLED/Sun, `60fps`), `.stitch/designs/` & Print `FOGRA39` |
-| **✍️ `T2B` (Copy & GEO 2026)** | `/agency-copy-geo-2026 /teamwork` | Génère `[x]-geo-2026/` (`00_ENTITY_TRUTH.json`, `llms.txt`, JSON-LD `@graph`, BLUF/AEO, Copy 3 Cerveaux `FR/EN`, Plan Schwartz) |
-| **🗄️ `T2C` (DB & Cloud)** | `/agency-data-devops /teamwork` | Déploie `Stitch ➔ Prisma + SQLite local ➔ Supabase RLS ➔ SyncQueue ➔ GitHub CI ➔ Vercel / EAS` |
-| **🏗️ `T3` (Build Code)** | `/web-builder-pro` \| `/saas-builder-pro` \| `/mobile-builder-pro` | Construit le code de A à Z sans collision de fichiers (`workspace: "share"`) |
-| **🛡️ `T4` (Recette QA)** | `/web-qa-auditor` \| `/saas-qa-auditor` \| `/mobile-qa-auditor` | Audit 6 Piliers, Auto-Fix, Jumeau Numérique `browser`, Sonde Node.js 100 % & Purge `git status === 0` |
-| **📦 `T5` (Livrables Client)** | `/agency-livrables-pro /teamwork` | Génère `07_LIVRABLES_CLIENT/` (Fiches 1 page, Workflows, Audio/Quiz `NotebookLM`, Print `FOGRA39`, PV Recette OHADA) |
+| **🛡️ `SOP-00 / T0` (Constitution)** | `/agency-guardrails-zero-error` | Applique les 8 Lois Anti-Erreurs, isole `_COFFRE_ACCES_HORS_GIT/` et exécute `zero_error_gate.js` |
+| **⏱️ `SOP-01 / T1` (Cadrage 360°)** | `/agency-cadrage-360 /teamwork` | Recherche `NotebookLM`, 6 CDC (Grille `40/25/20/15`, Clause PI) & `.agents/teamwork/HANDOFF.md` (`<= 150` lignes) |
+| **🧭 `SOP-01 / T1.5` (Stack & IA)** | `/agency-tech-radar` | Évalue les **7 critères** (dont le **Critère n°7 Mode IA**) et verrouille **Profils A à E** dans `ADR_00_STACK_DECISION.md` (**STOP GATE #1**) |
+| **🎨 `SOP-02 / T2A` (Design Optique)** | `/agency-design-system /teamwork` | Génère `tokens.json` (`60-30-10`, `tabular-nums`, Bascule Optique `20px`, Archétypes `A-E`) & Print `FOGRA39` |
+| **✍️ `SOP-02 / T2B` (Copy & GEO 2026)** | `/agency-copy-geo-2026 /teamwork` | Génère `00_ENTITY_TRUTH.json`, `llms.txt`, JSON-LD `@graph`, Entonnoir 7 temps & BLUF SSR dans Bento `+` |
+| **🗄️ `SOP-02 / T2C` (DB & RLS)** | `/agency-data-devops /teamwork` | Déploie `CONTRAT_DONNEES (*_int) -> Prisma/SQL + RLS + AuditLog -> SyncQueue -> CI/CD` (**STOP GATE #2**) |
+| **🏗️ `SOP-03 / T3` (Build Code & IA)** | `/web-builder-pro` \| `/saas-builder-pro` \| `/mobile-builder-pro` | Passe de `SPEC_ONLY` au code exécutable (`share`) + **AI Gateway**, identité hors prompt, `trace_id` & `golden_cases.json` |
+| **🛡️ `SOP-04 / T4` (Recette & Evals)** | `/web-qa-auditor` \| `/saas-qa-auditor` \| `/mobile-qa-auditor` | Rendu réel `1440x900` / `390x844` (`visual-validation`), `zero_error_gate.js` & `verify_ai_engineering_probe.js --require-evals` |
+| **🔒 `SOP-05 / Bloc 06` (Pré-Prod & T5)** | `verify_production_gate_probe.js --strict-prod` + `/agency-livrables-pro` | Vérifie `PRODUCTION_READINESS.md` + *Restore Drill* réel (`VALIDE`), génère `07_LIVRABLES_CLIENT/` (**STOP GATE #3**) |
+| **🔄 `SOP-06` (Exploitation Continue)** | `run-periodic-audit.ps1 -Mode Hebdomadaire \| Mensuel` | Surveillance en lecture seule de l'architecture, de `llms.txt` (`<= 30 j`) et des *Restore Drills* (`<= 90 j`) |

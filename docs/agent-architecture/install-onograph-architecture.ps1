@@ -7,8 +7,8 @@
     dossier projet existant ou nouveau, sans jamais ecraser de fichier metier existant.
     Par defaut, s'execute en mode simulation (-DryRun).
 .EXAMPLE
-    pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_PROJET" -DryRun
-    pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_PROJET" -Apply
+    pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\MES_WORKSPACES\MON_PROJET_X" -DryRun
+    pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\MES_WORKSPACES\MON_PROJET_X" -Apply
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -64,9 +64,12 @@ $filesToDeploy = @(
     "docs\agent-architecture\delegation-protocol.md",
     "docs\agent-architecture\quality-gates.md",
     "docs\agent-architecture\operations-guide.md",
+    "docs\agent-architecture\MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md",
     "docs\agent-architecture\DECISIONS.md",
     "docs\agent-architecture\visuel-onograph-architecture-v1.png",
     "docs\agent-architecture\visuel-onograph-architecture-v1.html",
+    "docs\agent-architecture\visuel-sop-model-to-real-product.png",
+    "docs\agent-architecture\visuel-sop-model-to-real-product.html",
     "docs\agent-architecture\run-periodic-audit.ps1",
     "docs\agent-architecture\install-onograph-architecture.ps1",
     "docs\agent-architecture\rollback-architecture.ps1"
