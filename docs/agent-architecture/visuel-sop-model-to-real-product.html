@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manuel de Procedure Operationnelle (SOP) : MODEL -> REAL PRODUCT</title>
+  <title>Manuel de Procedure Operationnelle (SOP) : MODEL -> REAL PRODUCT & Livrables</title>
   <style>
     :root {
       --bg-dark: #0a0f1d;
@@ -17,7 +17,6 @@
       --rose-soft: #fda4af;
       --emerald: #10b981;
       --emerald-soft: #a7f3d0;
-      --amber: #f59e0b;
       --slate: #94a3b8;
       --text: #f8fafc;
       --sub: #cbd5e1;
@@ -36,22 +35,22 @@
         linear-gradient(to bottom, rgba(231, 192, 47, 0.04) 1px, transparent 1px);
       background-size: 48px 48px;
       color: var(--text);
-      padding: 26px;
+      padding: 24px;
       line-height: 1.45;
       width: 1560px;
     }
-    .container { max-width: 1508px; margin: 0 auto; }
+    .container { max-width: 1512px; margin: 0 auto; }
 
     header {
       background: var(--panel);
       border: 2px solid var(--yellow);
       border-radius: 18px;
-      padding: 20px 26px;
+      padding: 18px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .eyebrow {
       display: inline-block;
@@ -64,54 +63,49 @@
       background: rgba(231, 192, 47, 0.16);
       color: var(--yellow-soft);
       border: 1.5px solid var(--yellow);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     h1 {
       font-family: var(--font-display);
-      font-size: 27px;
+      font-size: 26px;
       letter-spacing: -0.012em;
       line-height: 1.15;
-      color: var(--text);
     }
-    .subtitle {
-      font-size: 14.5px;
-      color: var(--sub);
-      margin-top: 6px;
-    }
+    .subtitle { font-size: 14px; color: var(--sub); margin-top: 5px; }
     .rule-box {
       background: var(--gray);
       border: 1.5px solid var(--bordeaux-light);
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 10px 16px;
       min-width: 390px;
     }
     .rule-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--rose-soft);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .rule-chain {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--yellow-soft);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .tracks-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .track-card {
       background: var(--panel);
       border: 1.5px solid rgba(148, 163, 184, 0.28);
       border-top: 4px solid var(--yellow);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 11px 15px;
     }
     .track-card.t-std { border-top-color: var(--emerald); }
     .track-card.t-crit { border-top-color: var(--bordeaux-light); }
@@ -119,13 +113,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .track-head h2 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      letter-spacing: 0.004em;
-    }
+    .track-head h2 { font-family: var(--font-display); font-size: 15.5px; }
     .badge {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -138,26 +128,28 @@
     }
     .badge-em { color: var(--emerald-soft); border-color: var(--emerald); }
     .badge-bx { color: var(--rose-soft); border-color: var(--bordeaux-light); }
-    .track-card p { font-size: 12.8px; color: var(--sub); }
+    .track-card p { font-size: 12.5px; color: var(--sub); }
 
     .section-box {
       background: var(--panel);
       border: 2px solid var(--yellow);
       border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .section-box.deliv-box {
+      border-color: var(--emerald);
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: 20px;
-      letter-spacing: 0.004em;
-      margin-bottom: 14px;
+      font-size: 19px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .section-title span {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--sub);
     }
@@ -165,42 +157,31 @@
     .sop-grid-top {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 11px;
+      margin-bottom: 11px;
     }
     .sop-grid-bottom {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
     .sop-card {
       background: var(--card);
       border: 1.5px solid rgba(148, 163, 184, 0.24);
       border-left: 5px solid var(--yellow);
-      border-radius: 13px;
-      padding: 13px 14px;
+      border-radius: 12px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
-    .sop-card.gate {
-      border-left-color: var(--bordeaux-light);
-      border-color: rgba(145, 45, 66, 0.65);
-    }
-    .sop-card.prod {
-      border-left-color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-    .sop-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
+    .sop-card.gate { border-left-color: var(--bordeaux-light); border-color: rgba(145, 45, 66, 0.65); }
+    .sop-card.prod { border-left-color: var(--emerald); border-color: rgba(16, 185, 129, 0.5); }
+    .sop-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .sop-id {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -208,30 +189,10 @@
       color: var(--yellow-soft);
       border: 1px solid var(--yellow);
     }
-    .sop-phase {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--slate);
-      text-transform: uppercase;
-    }
-    .sop-card h3 {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      color: var(--text);
-      margin-top: 4px;
-      line-height: 1.22;
-    }
-    .sop-list {
-      list-style: none;
-      font-size: 12.5px;
-      color: var(--sub);
-      margin-top: 4px;
-    }
-    .sop-list li {
-      padding-left: 13px;
-      position: relative;
-      margin-bottom: 4px;
-    }
+    .sop-phase { font-size: 10.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; }
+    .sop-card h3 { font-family: var(--font-display); font-size: 15px; margin-top: 3px; line-height: 1.2; }
+    .sop-list { list-style: none; font-size: 12px; color: var(--sub); margin-top: 3px; }
+    .sop-list li { padding-left: 12px; position: relative; margin-bottom: 3px; }
     .sop-list li::before {
       content: ">";
       position: absolute;
@@ -242,18 +203,17 @@
     }
     .cmd {
       font-family: var(--font-mono);
-      font-size: 11.2px;
+      font-size: 10.8px;
       background: #0d1322;
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 7px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       color: var(--emerald-soft);
-      word-break: break-all;
     }
     .stop-banner {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 7px;
       background: rgba(90, 24, 48, 0.72);
       border: 1px solid var(--bordeaux-light);
@@ -261,9 +221,9 @@
       text-align: center;
     }
     .pass-banner {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 7px;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid var(--emerald);
@@ -271,40 +231,43 @@
       text-align: center;
     }
 
+    .lots-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr 1.45fr;
+      gap: 12px;
+    }
+    .lot-card {
+      background: var(--card);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-top: 4px solid var(--yellow);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .lot-card.lot-b { border-top-color: var(--bordeaux-light); }
+    .lot-card.lot-c { border-top-color: var(--emerald); }
+    .lot-card h3 { font-family: var(--font-display); font-size: 15px; margin-bottom: 6px; color: var(--text); }
+
     .footer-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
     .verdict-box {
       background: var(--panel);
-      border: 1.5px solid var(--emerald);
+      border: 1.5px solid var(--yellow);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 12px 16px;
     }
-    .verdict-box h3, .guard-box h3 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .v-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+    .verdict-box h3, .guard-box h3 { font-family: var(--font-display); font-size: 15.5px; margin-bottom: 8px; }
+    .v-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
     .v-pill {
       background: var(--card);
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 8px 9px;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
-    .v-pill strong {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      margin-bottom: 3px;
-    }
-    .v-pill p { font-size: 11.5px; color: var(--sub); line-height: 1.35; }
+    .v-pill strong { display: block; font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 2px; }
+    .v-pill p { font-size: 11px; color: var(--sub); line-height: 1.32; }
     .c-pass strong { color: var(--emerald-soft); }
     .c-warn strong { color: var(--yellow-soft); }
     .c-nv strong { color: #fcd34d; }
@@ -314,18 +277,10 @@
       background: var(--panel);
       border: 1.5px solid var(--bordeaux-light);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 12px 16px;
     }
-    .guard-box ul {
-      list-style: none;
-      font-size: 12.4px;
-      color: var(--sub);
-    }
-    .guard-box li {
-      padding-left: 14px;
-      position: relative;
-      margin-bottom: 5px;
-    }
+    .guard-box ul { list-style: none; font-size: 12px; color: var(--sub); }
+    .guard-box li { padding-left: 14px; position: relative; margin-bottom: 4px; }
     .guard-box li::before {
       content: "!";
       position: absolute;
@@ -341,162 +296,181 @@
     <header>
       <div>
         <span class="eyebrow">ONOGRAPH Agent Architecture v1.0 - Runbook Universel Projet [X]</span>
-        <h1>Manuel de Procédure Opérationnelle : MODEL -&gt; REAL PRODUCT</h1>
-        <p class="subtitle">Du brief brut client à l'exploitation certifiée en production : 7 procédures séquentielles, 4 sondes déterministes et 3 Stop Gates humains.</p>
+        <h1>Manuel de Procédure Opérationnelle : MODEL -&gt; REAL PRODUCT &amp; Livrables</h1>
+        <p class="subtitle">5 Familles de Produits (Profils A à E) • 7 Procédures Séquentielles (SOP-00 à SOP-06) • 3 Lots de Livrables Audités • 3 Stop Gates Humains.</p>
       </div>
       <div class="rule-box">
         <div class="rule-title">Règle Invariable des 5 Éléments par Étape</div>
-        <div class="rule-chain">1. Entrant -&gt; 2. Commande / Skill -&gt; 3. Preuve Disque<br/>-&gt; 4. Sonde Node/PS1 -&gt; 5. Décision Humaine</div>
+        <div class="rule-chain">1. Entrant -&gt; 2. Commande / Skill -&gt; 3. Preuve Disque<br/>-&gt; 4. Sonde Déterministe -&gt; 5. Décision Humaine</div>
       </div>
     </header>
 
     <div class="tracks-bar">
       <div class="track-card">
         <div class="track-head">
-          <h2>Parcours 1 - Court (Vitrine)</h2>
+          <h2>Parcours 1 - Sites Vitrines &amp; Landing Pages</h2>
           <span class="badge">PROFIL A</span>
         </div>
-        <p>Landing page / site statique haute conversion (Mode IA : NONE ou BUILD_TIME). Pas de base SQL : versionnement Git + sondes T0 &amp; Pré-Prod.</p>
+        <p>Acquisition rapide (&lt; 500 ms), bascule optique 20px, entonnoir 7 temps (IA : NONE ou BUILD_TIME). Git taggé + sondes T0/Pré-Prod + Livrables T5.</p>
       </div>
       <div class="track-card t-std">
         <div class="track-head">
-          <h2>Parcours 2 - Standard (Dynamique)</h2>
+          <h2>Parcours 2 - Web Dynamique &amp; E-Commerce</h2>
           <span class="badge badge-em">PROFIL B</span>
         </div>
-        <p>Site Next.js/Astro, catalogue connecté ou FAQ IA publique (PUBLIC_READONLY). Exige AI Gateway + PRODUCTION_READINESS.md + Restore Drill.</p>
+        <p>Next.js/Astro connecté, boutique, réservation ou FAQ IA publique (PUBLIC_READONLY). AI Gateway + PRODUCTION_READINESS.md + Restore Drill.</p>
       </div>
       <div class="track-card t-crit">
         <div class="track-head">
-          <h2>Parcours 3 - Critique (Métier &amp; IA)</h2>
+          <h2>Parcours 3 - SaaS, ERP/POS, Mobile &amp; Data IA</h2>
           <span class="badge badge-bx">PROFILS C / D / E</span>
         </div>
-        <p>SaaS RBAC, ERP/POS, App Mobile Offline Expo, Pipeline RAG/HITL. Exige RLS, AuditLog immuable, golden_cases.json (&gt;= 20 cas) &amp; Restore Drill.</p>
+        <p>Portail RBAC (C), App Expo Offline SyncQueue (D), Pipeline Batch/RAG HITL (E). SQL RLS, AuditLog, golden_cases.json (&gt;= 20) &amp; Restore Drill.</p>
       </div>
     </div>
 
     <div class="section-box">
       <div class="section-title">
-        <div>Chaîne d'Exécution Séquentielle : SOP-00 à SOP-06</div>
+        <div>1. Chaîne d'Exécution Séquentielle : SOP-00 à SOP-06</div>
         <span>Zéro faux PASS : un cahier des charges sans code reste bloqué en SPEC_ONLY (NOT VERIFIED)</span>
       </div>
 
       <div class="sop-grid-top">
         <div class="sop-card">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-00</span>
-              <span class="sop-phase">J0 - Amorçage (5 min)</span>
-            </div>
+            <div class="sop-top"><span class="sop-id">SOP-00</span><span class="sop-phase">J0 - Amorçage</span></div>
             <h3>Isolation &amp; Coffre Hors-Git</h3>
             <ul class="sop-list">
-              <li>Créer le périmètre isolé du Projet [X]</li>
-              <li>Placer les accès dans _COFFRE_ACCES_HORS_GIT/</li>
-              <li>Commit Git initial + Reload Window (share/branch)</li>
+              <li>Créer le périmètre isolé Projet [X]</li>
+              <li>Accès dans _COFFRE_ACCES_HORS_GIT/</li>
+              <li>Git init + commit + Reload Window</li>
             </ul>
           </div>
-          <div>
-            <div class="cmd">validate_architecture.js + zero_error_gate.js</div>
-          </div>
+          <div class="cmd">validate_architecture + zero_error_gate</div>
         </div>
 
         <div class="sop-card gate">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-01</span>
-              <span class="sop-phase">T1 -&gt; T1.5 Cadrage</span>
-            </div>
+            <div class="sop-top"><span class="sop-id">SOP-01</span><span class="sop-phase">T1 -&gt; T1.5 Cadrage</span></div>
             <h3>6 CDC &amp; 7 Critères Tech + IA</h3>
             <ul class="sop-list">
-              <li>/agency-cadrage-360 -&gt; 6 CDC + HANDOFF (&lt;=150 l.)</li>
-              <li>/agency-tech-radar -&gt; Profil A-E + Mode IA (n°7)</li>
-              <li>Refus formel de tout fine-tuning prématuré</li>
+              <li>/agency-cadrage-360 -&gt; 6 CDC + HANDOFF</li>
+              <li>/agency-tech-radar -&gt; Profil A-E + Mode IA</li>
+              <li>Zéro fine-tuning prématuré</li>
             </ul>
           </div>
-          <div class="stop-banner">STOP GATE HUMAIN #1 : Périmètre, Stack &amp; Budget IA</div>
+          <div>
+            <div class="cmd">init_cadrage + verify_tech_radar_probe</div>
+            <div class="stop-banner" style="margin-top:5px;">STOP GATE #1 : Périmètre, Stack &amp; Budget IA</div>
+          </div>
         </div>
 
         <div class="sop-card gate">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-02</span>
-              <span class="sop-phase">T2A || T2B || T2C</span>
-            </div>
+            <div class="sop-top"><span class="sop-id">SOP-02</span><span class="sop-phase">T2A || T2B || T2C</span></div>
             <h3>Design Optique, Copy/GEO &amp; Data</h3>
             <ul class="sop-list">
               <li>T2A : tokens.json, Seuil 20px, Archétype A-E</li>
               <li>T2B : Entonnoir 7 temps, BLUF SSR, llms.txt</li>
-              <li>T2C : Contrat JSON (*_int), SQL RLS &amp; AuditLog</li>
+              <li>T2C : Contrat (*_int), SQL RLS &amp; AuditLog</li>
             </ul>
           </div>
-          <div class="stop-banner">STOP GATE HUMAIN #2 : Charte, Copy &amp; Contrat JSON</div>
+          <div>
+            <div class="cmd">verify_design_system + geo + data_devops</div>
+            <div class="stop-banner" style="margin-top:5px;">STOP GATE #2 : Charte, Copy &amp; Contrat JSON</div>
+          </div>
         </div>
 
         <div class="sop-card">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-03</span>
-              <span class="sop-phase">T3 Construction</span>
-            </div>
+            <div class="sop-top"><span class="sop-id">SOP-03</span><span class="sop-phase">T3 Construction</span></div>
             <h3>SPEC_ONLY -&gt; Code &amp; AI Gateway</h3>
             <ul class="sop-list">
-              <li>/web, /saas ou /mobile-builder-pro (mode share)</li>
-              <li>Inputs &gt;= 16px, cibles &gt;= 48px, scission Vitrine/ERP</li>
-              <li>AI Gateway, identité hors prompt, trace_id &amp; Evals</li>
+              <li>/web, /saas ou /mobile-builder-pro (share)</li>
+              <li>Inputs &gt;= 16px, cibles &gt;= 48px, Vitrine != ERP</li>
+              <li>AI Gateway, identité hors prompt, Evals &gt;= 20</li>
             </ul>
           </div>
-          <div>
-            <div class="cmd">npm run build / tsc --noEmit (code retour 0)</div>
-          </div>
+          <div class="cmd">npm run build + verify_*_build_probe.js</div>
         </div>
       </div>
 
       <div class="sop-grid-bottom">
         <div class="sop-card">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-04</span>
-              <span class="sop-phase">T4 Recette &amp; Evals</span>
-            </div>
-            <h3>Validation Navigateur Réel &amp; Sonde IA</h3>
+            <div class="sop-top"><span class="sop-id">SOP-04</span><span class="sop-phase">T4 Recette &amp; Evals</span></div>
+            <h3>Navigateur Réel &amp; Sonde Ingénierie IA</h3>
             <ul class="sop-list">
-              <li>Rendu réel Desktop 1440x900 &amp; Mobile 390x844 certifié</li>
-              <li>Zéro erreur console/réseau, zéro débordement horizontal</li>
-              <li>Exécution des &gt;= 20 cas de evals/golden_cases.json</li>
+              <li>Rendu réel Desktop 1440x900 &amp; Mobile 390x844</li>
+              <li>Zéro erreur console/réseau (BROWSER_HOST_FACTS)</li>
+              <li>Validation des &gt;= 20 cas golden_cases.json</li>
             </ul>
           </div>
-          <div class="cmd">verify_ai_engineering_probe.js --require-evals</div>
+          <div class="cmd">universal_*_probe + verify_ai_engineering_probe</div>
         </div>
 
         <div class="sop-card gate">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-05</span>
-              <span class="sop-phase">T5 Verrou Bloc 06 &amp; Live</span>
-            </div>
-            <h3>PRODUCTION_READINESS &amp; Restore Drill</h3>
+            <div class="sop-top"><span class="sop-id">SOP-05</span><span class="sop-phase">T5 Bloc 06 &amp; Remise</span></div>
+            <h3>Restore Drill &amp; 07_LIVRABLES_CLIENT/</h3>
             <ul class="sop-list">
-              <li>4 actifs sauvegardés (SQL, RAG, Git Evals, SyncQueue)</li>
-              <li>Test réel de restauration daté (Restore Drill = VALIDE)</li>
-              <li>Remise de 07_LIVRABLES_CLIENT/ + Supports QR FOGRA39</li>
+              <li>PRODUCTION_READINESS (4 actifs) + Restore Drill</li>
+              <li>/agency-livrables-pro : 6 packs clé-en-main client</li>
+              <li>Coupe-circuits Pré-Prod + Livrables à 100 % PASS</li>
             </ul>
           </div>
-          <div class="stop-banner">STOP GATE HUMAIN #3 : verify_production_gate_probe --strict-prod</div>
+          <div>
+            <div class="cmd">verify_production_gate --strict-prod + deliverables</div>
+            <div class="stop-banner" style="margin-top:5px;">STOP GATE #3 : Mise en Ligne &amp; Handover Client</div>
+          </div>
         </div>
 
         <div class="sop-card prod">
           <div>
-            <div class="sop-top">
-              <span class="sop-id">SOP-06</span>
-              <span class="sop-phase">Post-Live Continu</span>
-            </div>
+            <div class="sop-top"><span class="sop-id">SOP-06</span><span class="sop-phase">Post-Live Continu</span></div>
             <h3>Rituels Lecture Seule &amp; Anti-Dérive</h3>
             <ul class="sop-list">
-              <li>Hebdo (Lundi 09h) : santé .agents, Git, llms.txt &lt;= 30 j</li>
-              <li>Mensuel (1er du mois) : Bloc 06 &amp; Restore Drill &lt;= 90 j</li>
-              <li>Chaque cas limite réel est ajouté à golden_cases.json</li>
+              <li>Hebdo (Lundi 09h) : .agents, Git, llms.txt &lt;= 30 j</li>
+              <li>Mensuel (1er du mois) : Bloc 06 &amp; Drill &lt;= 90 j</li>
+              <li>Tout cas limite prod rejoint golden_cases.json</li>
             </ul>
           </div>
           <div class="pass-banner">run-periodic-audit.ps1 -Mode Hebdomadaire | Mensuel</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box deliv-box">
+      <div class="section-title">
+        <div>2. Référentiel des 3 Lots de Livrables Remis par Projet [X] (Clôture SOP-05)</div>
+        <span>Principe Code-First Truth : 100 % aligné sur le code réel compilé (diff === 0, 0 tiret U+2014)</span>
+      </div>
+      <div class="lots-grid">
+        <div class="lot-card">
+          <h3>Lot A - Produit Exécutable, Design &amp; GEO/IA</h3>
+          <ul class="sop-list">
+            <li>Code compilé Front/Back + migrations SQL RLS + AuditLog</li>
+            <li>Design System tokens.json + captures 1440x900 / 390x844</li>
+            <li>GEO IA : 00_ENTITY_TRUTH.json, public/llms.txt, JSON-LD</li>
+            <li>Si IA : AI Gateway + trace_id + evals/golden_cases.json</li>
+          </ul>
+        </div>
+        <div class="lot-card lot-b">
+          <h3>Lot B - Dossier de Sûreté Pré-Prod (Bloc 06)</h3>
+          <ul class="sop-list">
+            <li>PRODUCTION_READINESS.md (RPO / RTO définis)</li>
+            <li>Sauvegarde des 4 actifs : SQL, RAG, Git Evals, SyncQueue</li>
+            <li>Preuve datée du Restore Drill réel (Statut : VALIDE)</li>
+            <li>Audit JWT, zéro secret git log, logs masqués (PASS)</li>
+          </ul>
+        </div>
+        <div class="lot-card lot-c">
+          <h3>Lot C - Les 6 Packs Clé-en-Main Client (07_LIVRABLES_CLIENT/)</h3>
+          <ul class="sop-list">
+            <li><strong>01</strong> Dossier Stratégique, Matrice AMDEC &amp; Plaquette B2B | <strong>02</strong> Fiches Métiers 1p (&lt;= 80 lignes/rôle)</li>
+            <li><strong>03</strong> Workflows /admin &amp; Basculement Cutover J-0 | <strong>04</strong> Kit Terrain A5, Audio 3 min &amp; Quiz 10 questions</li>
+            <li><strong>05</strong> Dossier Technique, Print FOGRA39 &amp; Phygital QR (Bleed 3mm) | <strong>06</strong> PV Recette OHADA (Réserve PI) &amp; TMA</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -505,31 +479,18 @@
       <div class="verdict-box">
         <h3>Classification Officielle du Quality Gate (Niveau 5)</h3>
         <div class="v-row">
-          <div class="v-pill c-pass">
-            <strong>PASS</strong>
-            <p>Code compilé, visuel certifié, sécurité Bloc 06 et Restore Drill validés.</p>
-          </div>
-          <div class="v-pill c-warn">
-            <strong>PASS WITH WARNINGS</strong>
-            <p>Critères vitaux OK ; réserve mineure documentée (ex. llms.txt &gt; 30 j).</p>
-          </div>
-          <div class="v-pill c-nv">
-            <strong>NOT VERIFIED</strong>
-            <p>Stade SPEC_ONLY (0 code) ou Restore Drill non exécuté : mise en ligne bloquée.</p>
-          </div>
-          <div class="v-pill c-fail">
-            <strong>FAIL</strong>
-            <p>Erreur build, secret exposé, JWT non vérifié ou U+2014 : arrêt immédiat.</p>
-          </div>
+          <div class="v-pill c-pass"><strong>PASS</strong><p>Code, visuel, Bloc 06, Restore Drill &amp; 6 packs validés.</p></div>
+          <div class="v-pill c-warn"><strong>PASS WITH WARNINGS</strong><p>Critères vitaux OK ; réserve mineure tracée.</p></div>
+          <div class="v-pill c-nv"><strong>NOT VERIFIED</strong><p>SPEC_ONLY (0 code) ou Drill absent : prod bloquée.</p></div>
+          <div class="v-pill c-fail"><strong>FAIL</strong><p>Faille build, secret, JWT, U+2014 ou fiche &gt; 80 l.</p></div>
         </div>
       </div>
-
       <div class="guard-box">
-        <h3>Coupe-Circuits Absolus d'Exécution</h3>
+        <h3>Coupe-Circuits Absolus de Sécurité (AGENTS.md)</h3>
         <ul>
-          <li><strong>Boucle max 3 essais</strong> : arrêt et escalade au Human Architect après 3 échecs sur un même bug.</li>
-          <li><strong>Zéro mélange inter-projets</strong> : chaque Projet [X] est un périmètre étanche (0 actif copié d'un autre client).</li>
-          <li><strong>Zéro action destructive autonome</strong> : ni suppression de fichier, ni DROP SQL, ni paiement, ni prod sans accord.</li>
+          <li><strong>Max 3 essais</strong> : arrêt et diagnostic au Human Architect après 3 échecs sur un même bug.</li>
+          <li><strong>Étanchéité totale</strong> : 0 actif, tarif ou secret copié entre deux Projets [X] distincts.</li>
+          <li><strong>Zéro action destructive autonome</strong> : ni suppression, ni DROP SQL, ni paiement, ni prod sans accord.</li>
         </ul>
       </div>
     </div>

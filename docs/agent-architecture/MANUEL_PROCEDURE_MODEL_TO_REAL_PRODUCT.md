@@ -5,19 +5,29 @@ Ce manuel constitue la **procédure opérationnelle standard unique (Runbook)** 
 2. **L'usine de production multi-agents `T0 -> T5`** (`06_ECOSYSTEME/`),
 3. **La gouvernance et les sondes déterministes `Bloc 06`** (`AGENTS.md`, `.agents/` et `docs/agent-architecture/`).
 
-> **Principe Directeur `MODEL -> REAL PRODUCT`** : un échange dans le chat, un prompt ou un cahier des charges Markdown (`SPEC_ONLY`) n'est **jamais** un produit. Un `Projet [X]` ne devient un **Produit Réel (`REAL PRODUCT`)** qu'après franchissement vérifié des **7 procédures séquentielles (`SOP-00` à `SOP-06`)** et signature des **3 Stop Gates Humains**.
+> **Principe Directeur `MODEL -> REAL PRODUCT`** : un échange dans le chat, un prompt ou un cahier des charges Markdown (`SPEC_ONLY`) n'est **jamais** un produit. Un `Projet [X]` ne devient un **Produit Réel (`REAL PRODUCT`)** qu'après franchissement vérifié des **7 procédures séquentielles (`SOP-00` à `SOP-06`)**, remise des **3 Lots de Livrables** et signature des **3 Stop Gates Humains**.
 
 ---
 
-## 0. Table d'Orientation Rapide : Quel Parcours pour Votre `Projet [X]` ?
+## 0. Familles de Produits Finaux (`Profils A à E`) & Orientation par Parcours
 
-Avant de démarrer, identifiez la trajectoire proportionnée au besoin réel afin d'éviter à la fois la sous-sécurisation et la sur-ingénierie :
+### 0.1 Les 5 Familles de Produits Finaux Couvertes par ce Manuel
 
-| Parcours | Profils Cibles | Cas d'Usage Typiques (`Projet [X]`) | Étapes Obligatoires | Exigence Pré-Prod (`SOP-05`) |
-| :--- | :---: | :--- | :--- | :--- |
-| **1. Parcours Court** | **`Profil A`** | Site vitrine haute conversion, Landing Page, One-Page événementielle sans base SQL ni IA temps réel (`Mode IA : NONE` ou `BUILD_TIME`). | `SOP-00` -> `SOP-01` -> `SOP-02 (T2A+T2B)` -> `SOP-03` -> `SOP-04` -> `SOP-05 (Git/CDN)` -> `SOP-06` | Code exécutable présent + `zero_error_gate.js` + `verify_production_gate_probe.js => PASS` |
-| **2. Parcours Standard** | **`Profil B`** | Site dynamique Next.js/Astro, E-commerce léger, Catalogue connecté ou Assistant FAQ public en lecture seule (`PUBLIC_READONLY`). | Cycle complet `SOP-00` à `SOP-06` avec **AI Gateway** si IA active. | `PRODUCTION_READINESS.md` + *Restore Drill* daté + `--strict-prod => PASS` |
-| **3. Parcours Critique** | **`Profils C, D, E`** | SaaS Multi-Rôles (`RBAC`), Portail Client/Métier, ERP/POS, App Mobile Offline-First (`Expo`), Pipeline d'automatisation ou RAG privé (`TENANT_RAG_HITL`, `OFFLINE_ASYNC_QUEUE`, `BATCH_WORKFLOW`). | Cycle intégral `SOP-00` à `SOP-06` incluant `RLS`, `AuditLog` immuable, `evals/golden_cases.json` (`>= 20` cas) et validation *HITL*. | `PRODUCTION_READINESS.md` (4 actifs) + *Restore Drill* validé + `--strict-prod => PASS` |
+| Profil | Famille de Produit Final | Cas d'Usage Concrets (`Projet [X]`) | Parcours Associé |
+| :---: | :--- | :--- | :--- |
+| **`Profil A`** | **Sites Vitrines & Landing Pages Haute Conversion** | Landing page d'acquisition, site institutionnel, page d'offre événementielle ultra-rapide (`< 500 ms`, bascule optique `20px`, entonnoir 7 temps, `Mode IA : NONE` ou `BUILD_TIME`). | **Parcours 1 (Court)** |
+| **`Profil B`** | **Plateformes Web Dynamiques & E-Commerce** | Site Next.js/Astro administrable, boutique en ligne, réservation, catalogue connecté ou assistant FAQ public encadré par **AI Gateway** (`PUBLIC_READONLY`). | **Parcours 2 (Standard)** |
+| **`Profil C`** | **Logiciels Métiers SaaS, ERP, POS & Portails Multi-Rôles** | Portail client/prestataire `RBAC`, caisse/stock multi-boutiques, CRM/facturation entière `*_int`, base SQL `RLS`, `AuditLog` immuable et RAG privé (*HITL*). | **Parcours 3 (Critique)** |
+| **`Profil D`** | **Applications Mobiles Natives & PWA *Offline-First*** | App iOS / Android (`Expo / React Native`) opérant même sans réseau (`SQLite local` + `SyncQueue`), stockage chiffré `expo-secure-store` et paiement mobile/carte. | **Parcours 3 (Critique)** |
+| **`Profil E`** | **Pipelines d'Automatisation, Data & Agents IA Batch** | Extraction documentaire structurée, connecteurs API/webhooks vérifiés HMAC, traitements batch (`BATCH_WORKFLOW`) et tableaux de bord décisionnels. | **Parcours 3 (Critique)** |
+
+### 0.2 Les 3 Parcours Opérationnels Proportionnés
+
+| Parcours | Profils | Séquence Obligatoire | Exigence Clé de Mise en Production (`SOP-05`) |
+| :--- | :---: | :--- | :--- |
+| **1. Parcours Court** | **`A`** | `SOP-00` -> `SOP-01` -> `SOP-02 (T2A+T2B)` -> `SOP-03` -> `SOP-04` -> `SOP-05` -> `SOP-06` | Fichiers exécutables présents + `zero_error_gate.js` + `verify_production_gate_probe.js => PASS` + `07_LIVRABLES_CLIENT/` |
+| **2. Parcours Standard** | **`B`** | Cycle complet `SOP-00` à `SOP-06` (+ **AI Gateway** si IA active) | `PRODUCTION_READINESS.md` + *Restore Drill* daté + `--strict-prod => PASS` + `07_LIVRABLES_CLIENT/` |
+| **3. Parcours Critique** | **`C, D, E`** | Cycle intégral incluant `RLS`, `AuditLog` immuable, `evals/golden_cases.json` (`>= 20` cas) et *HITL* | `PRODUCTION_READINESS.md` (4 actifs) + *Restore Drill* validé + `--strict-prod => PASS` + `07_LIVRABLES_CLIENT/` |
 
 ---
 
@@ -30,7 +40,7 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
 ### `SOP-00` : Amorçage, Coffre Hors-Git & Isolation du `Projet [X]` (`J0 - 5 min`)
 
 1. **Entrants requis** :
-   - Nom normalisé du projet (sans espaces ni accents pour le web : `mon-projet-x`) et documents bruts transmis par le client (notes, grille tarifaire, logos, accès).
+   - Nom normalisé du projet (`mon-projet-x`, sans espaces ni accents) et documents bruts transmis par le client (notes, tarifs, logos, accès).
 2. **Actions & Commandes exactes** :
    - **Cas A (Sous-projet dans ce workspace maître)** : créer le sous-dossier dédié dans `01_SITES_WEB/<nom-projet-x>` ou `05_APPLICATIONS/<nom-projet-x>`, puis initialiser l'arborescence `T0 -> T5` :
      ```powershell
@@ -44,7 +54,7 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
    - Placer immédiatement tout secret ou identifiant reçu dans `00_BRIEF_ET_INTRANTS/_COFFRE_ACCES_HORS_GIT/` (jamais dans un fichier versionné).
 3. **Preuves physiques produites sur disque** :
    - Dossiers `00_BRIEF_ET_INTRANTS/_COFFRE_ACCES_HORS_GIT/`, `01_CADRAGE_ET_STACK/`, `07_LIVRABLES_CLIENT/`, `.agents/teamwork/LESSONS_LEARNED.md` et `.gitignore` durci.
-4. **Sonde de contrôle déterministe** :
+4. **Sondes de contrôle déterministes** :
    ```powershell
    node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
    node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
@@ -75,8 +85,10 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
    - `01_CADRAGE_ET_STACK/` complet, `.agents/teamwork/HANDOFF.md` (`<= 150` lignes) et `ADR_00_STACK_DECISION.md` mentionnant explicitement :
      - `PROFIL A`, `PROFIL B`, `PROFIL C`, `PROFIL D` ou `PROFIL E`,
      - `Mode IA` : `NONE` (`0/5`), `BUILD_TIME` (`1/5`), `PUBLIC_READONLY` (`2/5`), `TENANT_RAG_HITL` (`3/5`), `OFFLINE_ASYNC_QUEUE` (`4/5`) ou `BATCH_WORKFLOW` (`5/5`).
-4. **Sonde de contrôle déterministe** :
+4. **Sondes de contrôle déterministes** :
    ```powershell
+   node "06_ECOSYSTEME/agency-cadrage-360/scripts/init_cadrage_probe.js" "<chemin_du_projet_x>"
+   node "06_ECOSYSTEME/agency-tech-radar/scripts/verify_tech_radar_probe.js" "<chemin_du_projet_x>"
    node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
    ```
 5. **STOP GATE HUMAIN #1 (Validation Stratégique & Stack)** :
@@ -106,9 +118,12 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      ```
 3. **Preuves physiques produites sur disque** :
    - `tokens.json`, fichiers de copie et `public/llms.txt`, `CONTRAT_DONNEES_FRONT_BACK.md`, `prisma/schema.prisma` ou migrations SQL `RLS` (selon profil).
-4. **Sonde de contrôle déterministe** :
+4. **Sondes de contrôle déterministes** :
    ```powershell
-   node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
+   node "06_ECOSYSTEME/agency-design-system/scripts/verify_design_system_probe.js" "<chemin_du_projet_x>"
+   node "06_ECOSYSTEME/agency-copy-geo-2026/scripts/verify_geo_deliverables.js" "<chemin_du_projet_x>"
+   # Pour Profils B à E :
+   node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
    ```
 5. **STOP GATE HUMAIN #2 (Validation Créative & Contrat de Données)** :
    - **Le *Human Architect* valide** : le respect de l'identité visuelle client, l'exactitude des tarifs/promesses dans `00_ENTITY_TRUTH.json` et le contrat JSON Front/Back avant le lancement du chantier de code.
@@ -136,10 +151,12 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
    - **Coupe-circuit d'auto-correction (`AGENTS.md` §2)** : après **3 tentatives infructueuses** sur un même blocage technique, arrêter immédiatement les essais, exposer un diagnostic factuel et demander l'arbitrage du *Human Architect*.
 3. **Preuves physiques produites sur disque** :
    - Code source applicatif complet et compilable (`src/`, `app/`, `index.html`, routes serveur, tests, et `evals/golden_cases.json` si IA active).
-4. **Sonde de contrôle déterministe** :
+4. **Sondes de contrôle déterministes** :
    ```powershell
-   # Vérification syntaxique / compilation selon la stack du projet :
-   npm run build   # (ou tsc --noEmit / node --check pour Profil A)
+   # Compilation / build selon la stack + sonde de build du profil :
+   npm run build   # (ou tsc --noEmit)
+   node "06_ECOSYSTEME/web-builder-pro/scripts/verify_web_build_probe.js" "<chemin_du_projet_x>"
+   # (ou verify_saas_build_probe.js / verify_mobile_build_probe.js selon le profil)
    ```
 5. **Décision de passage** : build compilé avec `code retour 0` -> passage immédiat à la recette `SOP-04`.
 
@@ -156,45 +173,47 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      - Vérifier l'absence de débordement horizontal, l'absence d'erreur console/réseau (`HTTP 4xx/5xx`), le fonctionnement des tiroirs progressifs `+` et la présence des preuves factuelles (`BROWSER_HOST_FACTS` + captures).
    - **Exécution des sondes déterministes** :
      ```powershell
-     # 1. Hygiène constitutionnelle (0 tiret U+2014, 0 Lorem Ipsum, 0 fuite NEXT_PUBLIC_*SERVICE_ROLE)
+     # 1. Hygiène constitutionnelle + sonde QA universelle du profil :
      node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
+     node "06_ECOSYSTEME/web-qa-auditor/scripts/universal_web_probe.js" "<chemin_du_projet_x>"
+     # (ou universal_saas_probe.js / universal_mobile_probe.js selon le profil)
 
-     # 2. Sonde d'ingénierie IA (obligatoire avec --require-evals dès que Critère n°7 >= 1)
+     # 2. Sonde d'ingénierie IA (obligatoire avec --require-evals dès que Critère n°7 >= 1) :
      node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
      ```
 3. **Preuves physiques produites sur disque** :
    - Captures d'écran Desktop & Mobile vérifiées, suites de tests unitaires/E2E et rapport d'évaluation IA au vert.
 4. **Sonde de contrôle déterministe** :
-   - Code retour `0` sur le build, les tests et les deux sondes ci-dessus.
-5. **Décision de passage** : zéro anomalie bloquante (`FAIL`) -> ouverture du verrou de pré-production `SOP-05`.
+   - Code retour `0` sur le build, les tests et l'ensemble des sondes ci-dessus.
+5. **Décision de passage** : zéro anomalie bloquante (`FAIL`) -> ouverture du verrou de pré-production et des livrables `SOP-05`.
 
 ---
 
-### `SOP-05` : Verrou Pré-Production `Bloc 06`, *Restore Drill* & Livraison (`T5`)
+### `SOP-05` : Verrou Pré-Production `Bloc 06`, *Restore Drill* & Remise Client (`T5`)
 
 1. **Entrants requis** :
    - Produit validé en `SOP-04` et environnement cible préparé.
 2. **Actions & Commandes exactes** :
-   - **Pour les `Profils B, C, D, E`** :
-     1. Copier le gabarit `.agents/skills/release-quality-gate/resources/template_production_readiness.md` vers `<chemin_du_projet_x>/PRODUCTION_READINESS.md`.
-     2. Définir `RPO` et `RTO`, documenter la sauvegarde des **4 actifs vitaux** (`1. Base SQL`, `2. Buckets fichiers sources RAG`, `3. Prompts/Schémas/Evals Git`, `4. Export local SyncQueue Offline`).
-     3. **Exécuter un véritable test de restauration (*Restore Drill*)** sur une instance isolée et renseigner la date réelle (`YYYY-MM-DD`) ainsi que `Statut Restore Drill : VALIDE` dans `PRODUCTION_READINESS.md`.
-   - **Lancer le coupe-circuit strict de Pré-Production (`Bloc 06`)** :
-     ```powershell
-     node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js" "<chemin_du_projet_x>" --strict-prod
-     ```
-     *Contrôle simultanément : Pilier 0 (existence d'un vrai produit exécutable), Pilier A (JWT vérifiés cryptographiquement, zéro stockage clair), Pilier B (zéro secret dans le code ni dans les 30 derniers commits `git log`), Pilier C (zéro fuite dans `console.*` ou `error.stack`, présence `AuditLog`) et Pilier D (`Restore Drill = VALIDE`).*
-   - **Générer le dossier de remise client (`T5`)** :
+   - **1. Dossier de Sûreté Pré-Production (`Profils B, C, D, E`)** :
+     - Copier `.agents/skills/release-quality-gate/resources/template_production_readiness.md` vers `<chemin_du_projet_x>/PRODUCTION_READINESS.md`.
+     - Définir `RPO` et `RTO`, documenter la sauvegarde des **4 actifs vitaux** (`1. Base SQL`, `2. Buckets fichiers sources RAG`, `3. Prompts/Schémas/Evals Git`, `4. Export local SyncQueue Offline`).
+     - **Exécuter un véritable test de restauration (*Restore Drill*)** sur une instance isolée et renseigner la date réelle (`YYYY-MM-DD`) ainsi que `Statut Restore Drill : VALIDE`.
+   - **2. Génération des 6 Packs Clé-en-Main Client (`07_LIVRABLES_CLIENT/` via `/agency-livrables-pro`)** :
      ```text
      Exécute /agency-livrables-pro sur @[chemin_du_projet_x] :
-     Génère 07_LIVRABLES_CLIENT/ (fiches pratiques 1 page par rôle, supports phygitaux QR ?utm_source=phygital_qr en FOGRA39 si applicable, guide d'exploitation et PV de Recette).
+     Génère dans 07_LIVRABLES_CLIENT/ les 6 packs de remise client conformes au code réel (zéro tiret U+2014, fiches métiers <= 80 lignes).
+     ```
+   - **3. Exécution des deux coupe-circuits finaux** :
+     ```powershell
+     node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js" "<chemin_du_projet_x>" --strict-prod
+     node "06_ECOSYSTEME/agency-livrables-pro/scripts/verify_deliverables_probe.js" "<chemin_du_projet_x>"
      ```
 3. **Preuves physiques produites sur disque** :
-   - `PRODUCTION_READINESS.md` complété et daté, `07_LIVRABLES_CLIENT/` complet et arbre Git propre (`git status --short` vide après commit ciblé fichier par fichier).
-4. **Sonde de contrôle déterministe** :
-   - `verify_production_gate_probe.js "<chemin_du_projet_x>" --strict-prod` doit afficher **`VERDICT PRE-PROD : PASS`** (`code 0`).
-5. **STOP GATE HUMAIN #3 (Autorisation Finale de Mise en Production)** :
-   - **Seul le *Human Architect* autorise la mise en ligne effective** au vu du rapport `release-quality-gate` complet. Tant qu'un *Restore Drill* réel n'a pas été exécuté sur un `Profil B à E`, le statut demeure obligatoirement `NOT VERIFIED` (jamais `PASS`).
+   - `PRODUCTION_READINESS.md` validé (`Profils B-E`), `07_LIVRABLES_CLIENT/` complet (6 packs vérifiés) et arbre Git propre (`git status --short` vide après commit ciblé fichier par fichier).
+4. **Sondes de contrôle déterministes** :
+   - `verify_production_gate_probe.js --strict-prod` (`VERDICT PRE-PROD : PASS`) **et** `verify_deliverables_probe.js` (`"status": "PASS"`).
+5. **STOP GATE HUMAIN #3 (Autorisation Finale de Mise en Production & Handover)** :
+   - **Seul le *Human Architect* autorise la mise en ligne et la remise finale** au vu du rapport `release-quality-gate`.
 
 ---
 
@@ -210,14 +229,50 @@ Une fois le produit en service, la fiabilité dans le temps repose sur **2 ritue
 
 ---
 
-## 2. Grille de Décision Officielle & Gestion des Incidents
+## 2. Référentiel Complet des Livrables Remis par `Projet [X]` (Les 3 Lots)
+
+Chaque projet mené jusqu'au **Stop Gate #3 (`SOP-05`)** livre exactement **3 lots tangibles et audités** :
+
+### Lot A : Produit Logiciel Exécutable, Design & Socle GEO/IA (`SOP-02` à `SOP-04`)
+
+| Livrable Technique | Contenu & Preuve Attendue | Profils Concernés |
+| :--- | :--- | :---: |
+| **Code Applicatif Compilé** | Front-end (`>= 16px` sur inputs mobiles, cibles `>= 48px`), API/Back-end, tests automatisés et captures certifiées `1440x900` / `390x844`. | **`A, B, C, D, E`** |
+| **Design System Sémantique** | `tokens.json` (`60-30-10`, entiers `tabular-nums`, contraste `--text-muted >= 4.5:1`, Bascule Optique `20px`). | **`A, B, C, D`** |
+| **Pack Référencement & GEO IA** | `00_ENTITY_TRUTH.json`, `public/llms.txt` et balisage structuré `JSON-LD @graph` + blocs BLUF rendus en SSR. | **`A, B, C`** *(volet public)* |
+| **Données, `RLS` & Auditabilité** | `CONTRAT_DONNEES_FRONT_BACK.md` (montants entiers `*_int`), schéma `SQL/Prisma` avec `RLS` par `tenant_id` et table immuable `AuditLog` (`+ SQLite/SyncQueue` en `Profil D`). | **`B, C, D, E`** |
+| **Socle Ingénierie IA en Production** | **AI Gateway** serveur (plafond coût + cache + *fallback*), propagation `{ user_id, tenant_id, role }` hors prompt, `trace_id` masqué et `evals/golden_cases.json` (`>= 20` cas). | Tout projet avec **`Critère n°7 >= 1`** |
+
+### Lot B : Dossier de Sûreté Pré-Production (`Bloc 06`)
+
+| Livrable de Sûreté | Contenu & Preuve Attendue | Profils Concernés |
+| :--- | :--- | :---: |
+| **`PRODUCTION_READINESS.md`** | Objectifs `RPO` / `RTO`, sauvegarde coordonnée des **4 actifs vitaux** (`SQL`, `Buckets RAG`, `Git Prompts/Evals`, `SyncQueue`) et date réelle du dernier **test de restauration (*Restore Drill : VALIDE*)**. | **`B, C, D, E`** *(Git taggé suffisant en `Profil A`)* |
+| **Certificat `verify_production_gate_probe.js`** | Preuve exécutable `PASS` sur les Piliers `0` (produit réel), `A` (JWT vérifiés), `B` (zéro secret working tree + `git log`), `C` (logs masqués) et `D` (*Restore Drill*). | **`A, B, C, D, E`** |
+
+### Lot C : Les 6 Packs de Remise Clé-en-Main Client (`07_LIVRABLES_CLIENT/`)
+
+Générés à partir du code réel par `/agency-livrables-pro` et contrôlés par `verify_deliverables_probe.js` :
+
+| N° | Fichier / Dossier dans `07_LIVRABLES_CLIENT/` | Contenu Opérationnel Remis au Client | Règle de Contrôle |
+| :---: | :--- | :--- | :--- |
+| **1** | `01_DOSSIER_STRATEGIQUE_AMDEC_ET_PLAQUETTE.md` | Synthèse stratégique, matrice de maîtrise des risques (**AMDEC**) reliée aux garde-fous du code et **plaquette commerciale B2B** prête à diffuser. | Obligatoire (`0` tiret `U+2014`) |
+| **2** | `02_FICHES_METIERS_PAR_ROLE/*.md` | **1 Fiche "1 Page Recto" par rôle réel** (Gérant, Caissier, Opérateur, Responsable `/admin`) : 5 actions clés, 3 interdits bloqués et arbre d'urgence. | Strictement **`<= 80` lignes** par fiche |
+| **3** | `03_WORKFLOWS_ONBOARDING_ET_BASCULEMENT_J0.md` | Mode d'emploi autonome `/admin` (`tarifs_phares`, `disponibilite_active`), protocole de reprise sans coupure (**Cutover J-0**) et scripts d'avis clients. | Obligatoire (`0` tiret `U+2014`) |
+| **4** | `04_KIT_TERRAIN_A5_AUDIO_ET_QUIZ.md` | Affichettes de poste **`A5`** en 5 étapes visuelles + QR code, script audio de prise en main (`3 min`) et **quiz de validation (10 questions)** avant remise des accès. | Obligatoire (`0` tiret `U+2014`) |
+| **5** | `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` | Dossier d'architecture *Code-First*, passerelle **Print `FOGRA39`** (`HEX <-> CMJN <-> Pantone`), supports phygitaux QR `?utm_source=phygital_qr` (`Bleed 3 mm`, `300 DPI`), gabarits facture `A4` / ticket `80 mm` (ou kit App Store / Google Play en `Profil D`). | Obligatoire (`0` tiret `U+2014`) |
+| **6** | `06_PV_RECETTE_OHADA_ET_CONTRAT_TMA.md` | **PV de Recette Définitive** avec **clause de réserve de propriété intellectuelle** jusqu'à paiement intégral, contrats-types récurrents et grille SLA/TMA. | Obligatoire (`0` tiret `U+2014`) |
+
+---
+
+## 3. Grille de Décision Officielle & Gestion des Incidents
 
 | Statut Officiel | Signification Opérationnelle | Action Requise |
 | :---: | :--- | :--- |
-| **`PASS`** | 100 % des preuves techniques, visuelles, sécurité et *Restore Drill* sont vérifiées. | Prêt pour signature du *Human Architect* et mise en production. |
+| **`PASS`** | 100 % des preuves techniques, visuelles, sécurité `Bloc 06`, *Restore Drill* et `07_LIVRABLES_CLIENT/` sont vérifiées. | Prêt pour signature du *Human Architect* et mise en production. |
 | **`PASS WITH WARNINGS`** | Contrôles critiques validés ; réserves mineures non bloquantes (ex. `llms.txt > 30 j` ou fichiers Git en attente). | Livraison possible après revue explicite des avertissements. |
 | **`NOT VERIFIED`** | Produit encore au stade `SPEC_ONLY` (`0` code exécutable) **ou** preuve d'exploitation manquante (`Restore Drill` non testé/expiré, navigateur non vérifié). | **Mise en production interdite** : compléter la construction ou exécuter la preuve manquante. |
-| **`FAIL`** | Au moins une faille bloquante détectée (erreur de build, secret exposé, `jwt.decode` sans `verify`, `U+2014`, régression fonctionnelle). | **Arrêt immédiat** : corriger l'anomalie et ré-exécuter les sondes `SOP-04` et `SOP-05`. |
+| **`FAIL`** | Au moins une faille bloquante détectée (erreur de build, secret exposé, `jwt.decode` sans `verify`, `U+2014`, fiche métier `> 80` lignes, régression fonctionnelle). | **Arrêt immédiat** : corriger l'anomalie et ré-exécuter les sondes `SOP-04` et `SOP-05`. |
 
 ### Procédure d'Urgence en Cas d'Incident ou Besoin de Retour Arrière
 - **Code applicatif** : identifier le dernier commit sain via `git log --oneline -n 10` et effectuer un `git revert <hash>` ciblé (jamais de `git reset --hard` destructif).
