@@ -155,5 +155,5 @@ Dès le lancement (en lisant `.agents/teamwork/HANDOFF.md` ou en posant max 3 qu
      - *Angle 2 (Preuve & Vitesse)* : Démonstration terrain en 15 secondes (*Avant / Après*, SLA 2h, pièce scellée).
      - *Angle 3 (Statut & Tranquillité Dirigeant)* : Le Flash WhatsApp de 20h00 et le contrôle à distance.
    - **Calendrier Éditorial Omnicanal sur 30 Jours** : Posts LinkedIn (décideurs B2B), Facebook/Instagram/TikTok (preuves visuelles), Statuts WhatsApp Business et Google Business Profile.
-   - **Boucle Virale Phygital & Protocole A/B Testing** : Exploitation du **Sticker SAV QR Code** collé chez les clients + hypothèses de tests A/B sur le Hero et l'offre centrale.
+   - **Boucle Virale Phygital & Protocole A/B Testing** : Exploitation du **Point de Contact Phygital QR** adapté au métier (`?utm_source=phygital_qr`) + hypothèses de tests A/B sur le Hero et l'offre centrale.
 5. **Critères d'Acceptation (*DoD*)** : Plan 360° actionnable, 3 angles publicitaires rédigés, calendrier 30 jours complet, `0` caractère `U+2014`.

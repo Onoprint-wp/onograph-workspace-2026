@@ -18,7 +18,7 @@ Dès l'ouverture du workspace `d:\BUREAU 2026\FORMATION ANTIGRAVITY` dans Antigr
 ### Cas A - Auditer ou reprendre un projet existant sans rien casser
 ```text
 /plan
-Utilise le skill project-audit sur @01_SITES_WEB/01_ricoh-maintenance :
+Utilise le skill project-audit sur @[dossier-projet-x] :
 1. Dresse l'état technique et fonctionnel actuel sans modifier aucun fichier.
 2. Identifie les risques et propose un plan d'évolution vérifiable.
 ```
@@ -52,13 +52,29 @@ Vos commandes maîtres existantes restent 100 % compatibles et bénéficient dé
 ## 3. Commandes Utiles de Vérification & Maintenance
 
 ### Lancer le bilan périodique complet en 1 clic (Hebdomadaire ou Mensuel, 100 % en français)
+Par défaut, ce script ignore automatiquement les exercices pédagogiques marqués `.onograph-training-sample` afin de n'auditer que vos `Projets [X]` réels :
 ```powershell
 # Rituel hebdomadaire (architecture, zéro-erreur, propreté Git, fraîcheur llms.txt et evals)
 pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Hebdomadaire
 
 # Rituel mensuel (MODEL -> REAL PRODUCT + Pré-Production Bloc 06 + ancienneté des Restore Drills)
 pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel
+
+# Optionnel : inclure aussi les exercices pédagogiques historiques (.onograph-training-sample)
+pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel -IncludeTrainingSamples
 ```
+
+### Configurer les Automatisations Planifiées Antigravity (`Automations -> Create with Prompt`)
+Pour éviter que l'assistant `Create with Prompt` n'inspecte d'anciens exercices de formation lors de la création de la tâche planifiée, déléguez directement l'exécution à `run-periodic-audit.ps1` sans citer aucun sous-dossier client :
+
+- **Automatisation n°1 (Hebdomadaire - chaque lundi à 09h00)** :
+  ```text
+  Chaque lundi à 09h00 dans ce workspace, exécute uniquement en lecture seule la commande `pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Hebdomadaire` sans ouvrir ni lire les dossiers marqués `.onograph-training-sample` et sans modifier aucun fichier. Rédige intégralement en français un bilan synthétique de 10 lignes maximum avec le verdict officiel (`PASS`, `PASS WITH WARNINGS`, `FAIL` ou `NOT VERIFIED`).
+  ```
+- **Automatisation n°2 (Mensuelle - le 1er de chaque mois à 09h00)** :
+  ```text
+  Le 1er de chaque mois à 09h00 dans ce workspace, exécute uniquement en lecture seule la commande `pwsh -NoProfile -File "docs/agent-architecture/run-periodic-audit.ps1" -Mode Mensuel` sans ouvrir ni lire les dossiers marqués `.onograph-training-sample` et sans modifier aucun fichier. Rédige intégralement en français un bilan synthétique de pré-production (`MODEL -> REAL PRODUCT` et `Bloc 06`) avec le verdict officiel par projet actif (`PASS`, `PASS WITH WARNINGS`, `FAIL` ou `NOT VERIFIED`).
+  ```
 
 ### Vérifier la santé de l'architecture agentique à tout moment
 ```powershell
@@ -67,7 +83,7 @@ node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
 
 ### Auditer rapidement un sous-dossier projet en lecture seule
 ```powershell
-pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1" -TargetPath "01_SITES_WEB/01_ricoh-maintenance"
+pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1" -TargetPath "<chemin_du_projet_x>"
 ```
 
 ### Vérifier la conformité typographique T0 (`zero_error_gate.js`)
@@ -88,10 +104,10 @@ node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.j
 Le script réutilisable `install-onograph-architecture.ps1` copie `AGENTS.md`, `.agents/` (`rules`, `skills`, `hooks.json`, `skills.json`), `docs/agent-architecture/` et durcit `.gitignore` sans jamais écraser un fichier métier existant :
 ```powershell
 # 1. Simulation sans écriture (-DryRun par défaut)
-pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_NOUVEAU_PROJET" -DryRun
+pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\MES_WORKSPACES\MON_PROJET_X" -DryRun
 
 # 2. Déploiement réel (+ initialisation Git optionnelle si absent)
-pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\BUREAU 2026\PROJETS ENCOURS\MON_NOUVEAU_PROJET" -Apply -InitGitIfMissing
+pwsh -NoProfile -File "docs/agent-architecture/install-onograph-architecture.ps1" -TargetWorkspace "D:\MES_WORKSPACES\MON_PROJET_X" -Apply -InitGitIfMissing
 ```
 
 ### Activer le verrou déterministe `PreToolUse` (`.agents/hooks.json`)

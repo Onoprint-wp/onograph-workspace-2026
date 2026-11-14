@@ -11,7 +11,7 @@
 * **Benchmark Concurrentiel** :
   - Concurrent 1 : [Points forts / Failles critiques identifiées]
   - Concurrent 2 : [Points forts / Failles critiques identifiées]
-  - Les dépanneurs informels : [Prix bas mais absence de garantie et de professionnalisme]
+  - Alternatives informelles ou substituts manuels : [Prix bas ou habitude existante, mais absence de garantie, de traçabilité et de SLA]
 
 ---
 
@@ -55,7 +55,7 @@
 ---
 
 ## 6. MATRICE COMPLÈTE DES LIVRABLES ATTENDUS
-* [ ] **Livrables Digitaux** : Landing page + Back-office + SEO Schema.org
-* [ ] **Livrables Print** : Stickers SAV indélébiles QR Code + Fiches d'intervention
-* [ ] **Livrables Graphiques** : Logo vectoriel HD + Pack de visuels IA
+* [ ] **Livrables Digitaux** : Landing page / Application + Back-office + SEO/GEO Schema.org
+* [ ] **Livrables Print & Phygitaux** : Supports QR adaptés au secteur (étiquette produit/équipement, carte client, chevalet comptoir ou bon A4)
+* [ ] **Livrables Graphiques** : Logo vectoriel HD + Pack de visuels authentiques
 * [ ] **Livrables Stratégiques** : Contrats-types signables + Plaquette commerciale

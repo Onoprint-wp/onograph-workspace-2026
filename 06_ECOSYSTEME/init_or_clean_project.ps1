@@ -4,7 +4,7 @@
 # =============================================================================
 param(
     [string]$ProjectPath = "",
-    [switch]$CleanAllProjetsEncours
+    [string]$ProjectsRootPath = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -70,7 +70,7 @@ function Initialize-Or-Clean-Project([string]$targetDir) {
     # 2. Initialisation de LESSONS_LEARNED.md (T0) si absent
     $lessonsPath = Join-Path $teamworkDir "LESSONS_LEARNED.md"
     if (-not (Test-Path -LiteralPath $lessonsPath)) {
-        $templateLessons = "d:\BUREAU 2026\FORMATION ANTIGRAVITY\06_ECOSYSTEME\agency-guardrails-zero-error\resources\template_lessons_learned.md"
+        $templateLessons = Join-Path $PSScriptRoot "agency-guardrails-zero-error\resources\template_lessons_learned.md"
         if (Test-Path -LiteralPath $templateLessons) {
             Copy-Item -LiteralPath $templateLessons -Destination $lessonsPath -Force
         }
@@ -126,70 +126,22 @@ function Initialize-Or-Clean-Project([string]$targetDir) {
     Write-Host ("[OK] {0,-32} | Coffre:{1,2} | Briefs:{2,2} | Debug archivés:{3,2}" -f $projName, $movedVault, $movedBriefs, $movedDebug) -ForegroundColor Green
 }
 
-if ($CleanAllProjetsEncours) {
-    $encoursRoot = "D:\BUREAU 2026\PROJETS ENCOURS"
-    Write-Host "`n=== 1. NETTOYAGE DE LA RACINE DE PROJETS ENCOURS ===" -ForegroundColor Cyan
-
-    # Suppression des 2 dossiers strictement vides
-    foreach ($emptyDir in @("BINAC", "Nouveau dossier")) {
-        $ep = Join-Path $encoursRoot $emptyDir
-        if ((Test-Path -LiteralPath $ep) -and ((Get-ChildItem -LiteralPath $ep -Force).Count -eq 0)) {
-            Remove-Item -LiteralPath $ep -Force
-            Write-Host "  [SUPPRIMÉ - DOSSIER VIDE] $emptyDir" -ForegroundColor Yellow
-        }
+if ($ProjectsRootPath -ne "") {
+    if (-not (Test-Path -LiteralPath $ProjectsRootPath)) {
+        Write-Error "Dossier racine introuvable : $ProjectsRootPath"
+        exit 1
     }
-
-    # Fusion de "Nouveau dossier (2)" dans TONTINE ZEN\00_BRIEF_ET_INTRANTS
-    $nd2 = Join-Path $encoursRoot "Nouveau dossier (2)"
-    $tzBrief = Join-Path $encoursRoot "TONTINE ZEN\00_BRIEF_ET_INTRANTS"
-    if (Test-Path -LiteralPath $nd2) {
-        Ensure-Dir $tzBrief
-        Get-ChildItem -LiteralPath $nd2 -File | ForEach-Object {
-            Move-Item -LiteralPath $_.FullName -Destination (Join-Path $tzBrief $_.Name) -Force
-        }
-        if ((Get-ChildItem -LiteralPath $nd2 -Force).Count -eq 0) {
-            Remove-Item -LiteralPath $nd2 -Force
-            Write-Host "  [FUSIONNÉ] 'Nouveau dossier (2)' -> TONTINE ZEN\00_BRIEF_ET_INTRANTS" -ForegroundColor Yellow
-        }
+    Write-Host "`n=== ASSAINISSEMENT NON-DESTRUCTIF T0->T5 DES PROJETS SOUS $ProjectsRootPath ===" -ForegroundColor Cyan
+    Get-ChildItem -LiteralPath $ProjectsRootPath -Directory | Where-Object {
+        -not $_.Name.StartsWith("_") -and -not $_.Name.StartsWith(".")
+    } | ForEach-Object {
+        Initialize-Or-Clean-Project $_.FullName
     }
-
-    # Rangement des fichiers comptables/admin orphelins de la racine de PROJETS ENCOURS
-    $adminDir = Join-Path $encoursRoot "_ADMIN_ET_COMPTABILITE_2026"
-    Ensure-Dir $adminDir
-    Get-ChildItem -LiteralPath $encoursRoot -File | Where-Object { $_.Name -ne "00_INDEX_PROJETS_ET_SKILLS.md" } | ForEach-Object {
-        Move-Item -LiteralPath $_.FullName -Destination (Join-Path $adminDir $_.Name) -Force
-        Write-Host "  [RANGÉ ADMIN] $($_.Name) -> _ADMIN_ET_COMPTABILITE_2026\" -ForegroundColor Yellow
-    }
-
-    Write-Host "`n=== 2. ASSAINISSEMENT INTERNE T0->T5 DES PROJETS PRIORITAIRES ===" -ForegroundColor Cyan
-    $priorityProjects = @(
-        "AUTHENTICV",
-        "BIZFLOW TEST",
-        "ECO-PARK",
-        "expomobile",
-        "hotspot-web",
-        "KIOSQUE",
-        "MBOLO",
-        "MON WORKFLOW 2026",
-        "onographcrm",
-        "ONOPRINT-COMPTABILITÉ_files",
-        "open-tacos",
-        "PHASE",
-        "PROJET SANKOFA",
-        "TONTINE ZEN",
-        "ULRICH-TECH"
-    )
-    foreach ($p in $priorityProjects) {
-        $pPath = Join-Path $encoursRoot $p
-        if (Test-Path -LiteralPath $pPath) {
-            Initialize-Or-Clean-Project $pPath
-        }
-    }
-    Write-Host "=== ASSAINISSEMENT TERMINÉ AVEC SUCCÈS ===`n" -ForegroundColor Cyan
+    Write-Host "=== ASSAINISSEMENT TERMINE AVEC SUCCES (0 suppression de fichier) ===`n" -ForegroundColor Cyan
 } elseif ($ProjectPath -ne "") {
     Initialize-Or-Clean-Project $ProjectPath
 } else {
     Write-Host "Usage :" -ForegroundColor Yellow
-    Write-Host '  Nouveau ou Ancien Projet : & "...\init_or_clean_project.ps1" -ProjectPath "D:\...\MonProjet"'
-    Write-Host '  Tous les Projets Encours : & "...\init_or_clean_project.ps1" -CleanAllProjetsEncours'
+    Write-Host '  Projet unique [X]        : pwsh -NoProfile -File "06_ECOSYSTEME/init_or_clean_project.ps1" -ProjectPath "<chemin_du_projet_x>"'
+    Write-Host '  Lot de sous-projets      : pwsh -NoProfile -File "06_ECOSYSTEME/init_or_clean_project.ps1" -ProjectsRootPath "<dossier_parent>"'
 }

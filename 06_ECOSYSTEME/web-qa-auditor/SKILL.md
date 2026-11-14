@@ -38,17 +38,17 @@ Ce skill constitue le **Temps 4A (`T4A`)** de la chaîne chronologique et déplo
 
 ---
 
-### 🔍 Sous-Agent 2 (SA2) - Spécialiste SEO, Schema.org, GEO IA (`agents.txt`), Sticker SAV QR & Passerelle JSON Bidirectionnelle (`/admin`)
+### 🔍 Sous-Agent 2 (SA2) - Spécialiste SEO, Schema.org, GEO IA (`agents.txt`), Support Phygital QR & Passerelle JSON Bidirectionnelle (`/admin`)
 
 1. **Objectif Métier** : Valider l'indexation Google/IA et le couplage bidirectionnel entre la vitrine et l'Atelier du Patron (`/admin`).
 2. **Skills Combinés** : `/browser`, `seo-audit`, `schema-markup`, `geo-fundamentals`, `playwright-skill`.
 3. **Périmètre d'Inspection** : `<head>`, `agents.txt`, `llms.txt`, `assets/qr/`, `script.js` et `/admin` ([`CONTRAT_DONNEES_FRONT_BACK.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/CONTRAT_DONNEES_FRONT_BACK.md)).
 4. **Protocole de Vérification Détaillé** :
-   - **SEO, `hreflang` & GEO IA** : Unicité `<h1>`, `<title>`, `<meta description>`, `hreflang="fr"` / `"en"`, OpenGraph WhatsApp, JSON-LD (`LocalBusiness` + `FAQPage`) et présence de **`agents.txt`** / **`llms.txt`**.
+   - **SEO, `hreflang` & GEO IA** : Unicité `<h1>`, `<title>`, `<meta description>`, `hreflang="fr"` / `"en"`, OpenGraph WhatsApp, JSON-LD (`LocalBusiness` / `Organization` + `FAQPage`) et présence de **`agents.txt`** / **`llms.txt`**.
    - **Test E2E de la Passerelle JSON Bidirectionnelle** :
      1. *Flux Montant* : Soumettre un pré-diagnostic `[TEST_QA]` $\rightarrow$ vérifier sa réception dans l'Inbox `/admin`.
-     2. *Flux Descendant (CMS Léger)* : Modifier `tarifs_phares`, `technicien_de_garde` ou `bandeau_alerte` dans `/admin` $\rightarrow$ vérifier la mise à jour immédiate sur la vitrine publique sans toucher au HTML.
-   - **Verrou Physique (Sticker SAV QR Code)** : Vérifier la présence des QR SVG monochromes (`?utm_source=sticker_sav_qr`).
+     2. *Flux Descendant (CMS Léger)* : Modifier `tarifs_phares`, `disponibilite_active` ou `bandeau_alerte` dans `/admin` $\rightarrow$ vérifier la mise à jour immédiate sur la vitrine publique sans toucher au HTML.
+   - **Point de Contact Phygital QR** : Vérifier la présence des QR SVG monochromes (`?utm_source=phygital_qr`) lorsque prévus au cahier des charges.
 5. **Critères d'Acceptation (*DoD*)** : Flux Montant + Flux Descendant validés, `agents.txt` présent.
 
 ---
@@ -69,8 +69,8 @@ Ce skill constitue le **Temps 4A (`T4A`)** de la chaîne chronologique et déplo
 ### ⚡ Sous-Agent 4 (SA4) - Socle Vitesse (`< 500 ms`), Santé Technique & Anti-XSS
 - Chargement `< 500 ms`, `0` erreur console JS, `0` ressource `404`, neutralisation XSS sur le pré-diagnostic et `0` secret exposé.
 
-### 📊 Sous-Agent 5 (SA5) - Socle Analytics, Plan de Marquage & Attribution Sticker SAV QR
-- Événements `click_whatsapp`, `click_call`, `submit_diagnostic` sans doublon + conservation de `?utm_source=sticker_sav_qr`.
+### 📊 Sous-Agent 5 (SA5) - Socle Analytics, Plan de Marquage & Attribution Phygital QR
+- Événements `click_whatsapp`, `click_call`, `submit_diagnostic` sans doublon + conservation de `?utm_source=phygital_qr`.
 
 ### ⚖️ Sous-Agent 6 (SA6) - Socle Conformité 6 CDC (`CCTP`, `CCAG`, `CCSE`, `CCÉditorial`, `CCGraphique`, `CCTMA`) & `0` Tiret IA (`U+2014`)
 - Vérification de `0` caractère `U+2014`, `0` mot banni, affichage du SLA/GTI (`< 2h / < 4h`), Mentions Légales, Politique de Confidentialité et consentement RGPD / Loi 2024/017.

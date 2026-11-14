@@ -18,7 +18,9 @@ param(
 
     [int]$MaxLlmsTxtAgeDays = 30,
 
-    [int]$MaxRestoreDrillAgeDays = 90
+    [int]$MaxRestoreDrillAgeDays = 90,
+
+    [switch]$IncludeTrainingSamples = $false
 )
 
 $ErrorActionPreference = "Stop"
@@ -131,26 +133,42 @@ if (Test-Path -LiteralPath (Join-Path $root ".git")) {
 # Decouverte automatique des dossiers de projets metiers
 # ------------------------------------------------------------------------------
 $projectDirs = New-Object System.Collections.Generic.List[System.IO.DirectoryInfo]
+$skippedTrainingSamples = 0
 foreach ($container in @("01_SITES_WEB", "05_APPLICATIONS")) {
     $cPath = Join-Path $root $container
     if (Test-Path -LiteralPath $cPath) {
         Get-ChildItem -LiteralPath $cPath -Directory | Where-Object {
             (Get-ChildItem -LiteralPath $_.FullName -Force | Where-Object { $_.Name -ne ".gitkeep" } | Measure-Object).Count -gt 0
-        } | ForEach-Object { $projectDirs.Add($_) }
+        } | ForEach-Object {
+            $sampleMarker = Join-Path $_.FullName ".onograph-training-sample"
+            if ((Test-Path -LiteralPath $sampleMarker) -and (-not $IncludeTrainingSamples)) {
+                $skippedTrainingSamples++
+            } else {
+                $projectDirs.Add($_)
+            }
+        }
     }
 }
 # Si le workspace est lui-meme un projet autonome (sans 01_SITES_WEB ni 05_APPLICATIONS)
-if ($projectDirs.Count -eq 0 -and -not (Test-Path -LiteralPath (Join-Path $root "00_FONDATIONS"))) {
-    $projectDirs.Add((Get-Item -LiteralPath $root))
+# et contient au moins un fichier ou dossier metier hors gouvernance ONOGRAPH
+if ($projectDirs.Count -eq 0 -and $skippedTrainingSamples -eq 0 -and -not (Test-Path -LiteralPath (Join-Path $root "00_FONDATIONS"))) {
+    $govEntries = @(".git", ".agents", "docs", "AGENTS.md", "README.md", ".gitignore", ".onograph-training-sample")
+    $hasProductEntries = @(Get-ChildItem -LiteralPath $root -Force | Where-Object { $_.Name -notin $govEntries }).Count -gt 0
+    if ($hasProductEntries) {
+        $projectDirs.Add((Get-Item -LiteralPath $root))
+    }
 }
 
 # ------------------------------------------------------------------------------
 # 4. Controles par Projet (Fraicheur Hebdo OU Audit Complet Mensuel Bloc 06 + IA)
 # ------------------------------------------------------------------------------
 if (-not $isMonthly) {
-    Write-Output "`n[4/4] Fraicheur GEO (/llms.txt) et suites d'evaluation IA sur $($projectDirs.Count) projet(s)..."
+    Write-Output "`n[4/4] Fraicheur GEO (/llms.txt) et suites d'evaluation IA sur $($projectDirs.Count) projet(s) actif(s)..."
+    if ($skippedTrainingSamples -gt 0) {
+        Write-Output "  [INFO] $skippedTrainingSamples cas d'ecole de formation ignore(s) (.onograph-training-sample). Ajoutez -IncludeTrainingSamples pour les auditer."
+    }
     if ($projectDirs.Count -eq 0) {
-        Write-Output "  [INFO] Aucun sous-projet actif detecte."
+        Write-Output "  [INFO] Aucun sous-projet client actif a auditer."
     }
     foreach ($proj in $projectDirs) {
         $relName = $proj.FullName.Replace($root, "").TrimStart('\', '/')
@@ -188,12 +206,15 @@ if (-not $isMonthly) {
         Write-Output ("  - Projet : {0} | llms.txt : {1} | Evals IA : {2}" -f $relName, $llmsInfo, $evalInfo)
     }
 } else {
-    Write-Output "`n[4/4] Audit Mensuel MODEL -> REAL PRODUCT & Pre-Production Bloc 06 sur $($projectDirs.Count) projet(s)..."
+    Write-Output "`n[4/4] Audit Mensuel MODEL -> REAL PRODUCT & Pre-Production Bloc 06 sur $($projectDirs.Count) projet(s) actif(s)..."
+    if ($skippedTrainingSamples -gt 0) {
+        Write-Output "  [INFO] $skippedTrainingSamples cas d'ecole de formation ignore(s) (.onograph-training-sample). Ajoutez -IncludeTrainingSamples pour les auditer."
+    }
     $prodProbe = Join-Path $root ".agents\skills\release-quality-gate\scripts\verify_production_gate_probe.js"
     $aiProbe   = Join-Path $root ".agents\skills\ai-production-engineering\scripts\verify_ai_engineering_probe.js"
 
     if ($projectDirs.Count -eq 0) {
-        Write-Output "  [INFO] Aucun sous-projet actif detecte."
+        Write-Output "  [INFO] Aucun sous-projet client actif a auditer."
     }
 
     foreach ($proj in $projectDirs) {
@@ -211,16 +232,20 @@ if (-not $isMonthly) {
         }
 
         $prodStatus = "PASS"
+        $isSpecOnly = $prodText -match "\[PRODUIT\] Stade SPECIFICATION uniquement"
         if ($prodExit -ne 0 -or $prodText -match "VERDICT PRE-PROD\s*:\s*FAIL") {
             $prodStatus = "FAIL"
-            $globalFailures.Add("${relName} : echec sonde Pre-Production Bloc 06")
+            $globalFailures.Add("${relName} [${profil}] : echec sonde Pre-Production Bloc 06")
+        } elseif ($isSpecOnly) {
+            $prodStatus = "NOT VERIFIED (SPEC_ONLY)"
+            $globalNotVerified.Add("${relName} [${profil}] : stade SPECIFICATION uniquement (0 fichier executable construit -> pas encore un REAL PRODUCT)")
         } elseif ($prodText -match "VERDICT PRE-PROD\s*:\s*NOT VERIFIED") {
             $prodStatus = "NOT VERIFIED"
-            $globalNotVerified.Add("${relName} : prerequis Pre-Production en attente (PRODUCTION_READINESS / Restore Drill)")
+            $globalNotVerified.Add("${relName} [${profil}] : prerequis Pre-Production en attente (PRODUCTION_READINESS / Restore Drill)")
         }
 
         # Verification de l'anciennete du dernier Restore Drill si renseigne
-        $drillInfo = if ($profil -eq "PROFIL A") { "Git statique (OK)" } else { "Non atteste" }
+        $drillInfo = if ($isSpecOnly) { "Produit non construit (SPEC)" } elseif ($profil -eq "PROFIL A") { "Git statique (OK)" } else { "Non atteste" }
         foreach ($manRel in @("PRODUCTION_READINESS.md", "docs\PRODUCTION_READINESS.md")) {
             $manFull = Join-Path $proj.FullName $manRel
             if (Test-Path -LiteralPath $manFull) {
@@ -255,7 +280,7 @@ if (-not $isMonthly) {
 
         $projVerdict = if ($prodStatus -eq "FAIL" -or $aiStatus -eq "FAIL") {
             "FAIL"
-        } elseif ($prodStatus -eq "NOT VERIFIED") {
+        } elseif ($prodStatus -like "NOT VERIFIED*") {
             "NOT VERIFIED"
         } else {
             "PASS"

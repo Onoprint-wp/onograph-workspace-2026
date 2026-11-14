@@ -3,20 +3,20 @@
 
 ---
 
-## 1. TOKENS DE COULEURS (Palette Sémantique)
+## 1. TOKENS DE COULEURS (Palette Sémantique Universelle `Projet [X]`)
 
 ```json
 {
   "color": {
     "brand": {
-      "primary": { "hex": "#D32F2F", "pantone": "186 C", "cmyk": "0, 100, 81, 4" },
-      "primary_dark": { "hex": "#B71C1C", "cmyk": "0, 100, 81, 28" },
-      "navy_depth": { "hex": "#0F172A", "cmyk": "64, 45, 0, 84" }
+      "primary": { "hex": "[HEX_PRIMAIRE_CLIENT]", "pantone": "[REF_PANTONE_CLIENT]", "cmyk": "[C, M, Y, K_FOGRA39]" },
+      "primary_dark": { "hex": "[HEX_PRIMAIRE_FONCE]", "cmyk": "[C, M, Y, K_FOGRA39]" },
+      "structure_depth": { "hex": "#0F172A", "cmyk": "64, 45, 0, 84" }
     },
     "status": {
-      "urgent": { "hex": "#EF4444", "usage": "Panne bloquante N1" },
-      "warning": { "hex": "#F59E0B", "usage": "Maintenance préventive due" },
-      "operational": { "hex": "#10B981", "usage": "Copieur révisé, technicien dispo" }
+      "urgent": { "hex": "#DC2626", "usage": "Alerte critique ou action bloquante" },
+      "warning": { "hex": "#D97706", "usage": "Échéance proche ou synchronisation en attente" },
+      "operational": { "hex": "#10B981", "usage": "Service opérationnel, créneau disponible" }
     },
     "surface": {
       "light": "#F8FAFC",
@@ -54,7 +54,7 @@
 ---
 
 ## 3. RÈGLES DE CONTRAINTE SÉRIGRAPHIE & PRINT
-* **Débord de coupe (Bleed)** : Toujours 3 mm sur les 4 côtés pour les stickers vinyle.
+* **Débord de coupe (Bleed)** : Toujours 3 mm sur les 4 côtés pour tous les supports imprimés et étiquettes phygitales QR.
 * **Zone de sécurité intérieure** : Tous les textes et QR Codes doivent être à au moins 4 mm du bord de découpe.
 * **Résolution minimale des assets** : 300 DPI à l'échelle 1:1.
 * **Vectorisation obligatoire** : Tous les logos et textes doivent être vectorisés (Courbes / Outlines) avant envoi au traceur.

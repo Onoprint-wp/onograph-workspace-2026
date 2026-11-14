@@ -16,8 +16,8 @@ Ce skill constitue le **Temps 3A (`T3A`)** de la chaîne chronologique et peut a
 3. **Phase 0 - Autonomie Sprint (3 Questions Flash) & Verrouillage du Contrat JSON Bidirectionnel** :
    - Si `.agents/teamwork/HANDOFF.md` existe, le lire immédiatement. S'il n'existe pas (*Mode Sprint*), poser au maximum **3 questions fermées avec `(Recommandé)`** et démarrer.
    - Verrouiller les **2 Contrats JSON Bidirectionnels ([`CONTRAT_DONNEES_FRONT_BACK.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/CONTRAT_DONNEES_FRONT_BACK.md))** :
-     1. **Flux Montant (`Front ➔ /admin` : Capture de Lead & Pré-Diagnostic)** : `{ event: "NOUVELLE_DEMANDE_LEAD", horodatage, client: { nom_ou_entreprise, telephone_whatsapp, quartier }, besoin: { type_service, modele_ou_option, code_ou_symptome, montant_estime, message }, utm_source, status }`.
-     2. **Flux Descendant (`/admin ➔ Front` : CMS Léger sans toucher au HTML)** : `{ site_settings: { nom_commercial, telephone_urgence, whatsapp_urgence, technicien_de_garde, delai_intervention_garanti }, tarifs_phares: {...}, bandeau_alerte: { actif, texte } }`.
+     1. **Flux Montant (`Front -> /admin` : Capture de Lead & Simulateur)** : `{ event: "NOUVELLE_DEMANDE_LEAD", horodatage, client: { nom_ou_entreprise, telephone_whatsapp, localite }, besoin: { type_offre, option_ou_reference, contexte_declare, montant_estime_int, message }, utm_source, status }`.
+     2. **Flux Descendant (`/admin -> Front` : CMS Léger sans toucher au HTML)** : `{ site_settings: { nom_commercial, telephone_principal, whatsapp_direct, disponibilite_active, delai_engagement_sla }, tarifs_phares: {...}, bandeau_alerte: { actif, texte } }`.
 4. **Phase 1 - Lancement Parallèle des 4 Sous-Agents Constructeurs (B1 à B4)** :
    - Chaque constructeur opère sur ses fichiers exclusifs et commite via `git add <fichier_1> <fichier_2>` (interdiction de `git add .`).
 5. **Phase 2 - Contrôle de Build (`verify_web_build_probe.js`)** : Vérifier le build avant `/web-qa-auditor`.
@@ -68,20 +68,20 @@ Ce skill constitue le **Temps 3A (`T3A`)** de la chaîne chronologique et peut a
 4. **Protocole de Construction** :
    - **Outil de Pré-Diagnostic & *Number Ticker*** : Mise à jour dynamique de l'estimation tarifaire à chaque option choisie, validation anti-XSS et envoi du JSON `NOUVELLE_DEMANDE_LEAD` vers `/admin` + redirection WhatsApp pré-remplie + déclencheur d'avis Google au pic de soulagement.
    - **Back-Office `/admin` à 3 Modules (Chapitre 5 du Livre Blanc)** :
-     1. *CMS Léger (Flux Descendant)* : Édition en direct de `site_settings` (`technicien_de_garde`, `delai_intervention_garanti`), `tarifs_phares` et `bandeau_alerte` mettant immédiatement à jour `index.html`.
-     2. *Inbox Commerciale (Flux Montant)* : Suivi des demandes (`NOUVEAU ➔ EN_COURS ➔ TRAITÉ`), export CSV et fonction `purgeTest` isolée pour supprimer les `[TEST_QA]`.
-     3. *Mini-Analytics* : Compteurs de clics WhatsApp, appels et provenance QR Code (`?utm_source=sticker_sav_qr`).
+     1. *CMS Léger (Flux Descendant)* : Édition en direct de `site_settings` (`disponibilite_active`, `delai_engagement_sla`), `tarifs_phares` et `bandeau_alerte` mettant immédiatement à jour `index.html`.
+     2. *Inbox Commerciale (Flux Montant)* : Suivi des demandes (`NOUVEAU -> EN_COURS -> TRAITE`), export CSV et fonction `purgeTest` isolée pour supprimer les `[TEST_QA]`.
+     3. *Mini-Analytics* : Compteurs de clics WhatsApp, appels et provenance QR Code (`?utm_source=phygital_qr`).
    - **Bascule Instantanée `FR | EN` et `☀️ | 🌙`** persistée dans `localStorage`.
 5. **Critères d'Acceptation (*DoD*)** : Flux Montant ET Flux Descendant 100 % fonctionnels, switch `FR/EN` et `Dark/Light` sans rechargement.
 
 ---
 
-### 🌍 Constructeur B4 - Spécialiste Indexation GEO IA (`agents.txt`) & Kit Sticker SAV QR Vectoriel
+### 🌍 Constructeur B4 - Spécialiste Indexation GEO IA (`agents.txt`) & Kit Phygital QR Vectoriel
 
-1. **Objectif Métier** : Assurer la visibilité sur ChatGPT/Perplexity/Gemini et préparer le verrou physique (Sticker SAV QR Code).
+1. **Objectif Métier** : Assurer la visibilité sur ChatGPT/Perplexity/Gemini et générer le support Phygital QR Code adapté au secteur.
 2. **Skills Combinés** : `geo-fundamentals`, `seo-audit`, `favicon`.
 3. **Périmètre d'Écriture Exclusif** : `agents.txt`, `llms.txt`, `sitemap.xml`, `robots.txt` et `assets/qr/`.
 4. **Protocole de Construction** :
-   - Générer `agents.txt` et `llms.txt` (identité, offres, tarifs phares, SLA 2h, quartiers desservis, contacts).
-   - Générer les QR Codes vectoriels SVG monochromes (`#000000`, `Bleed 3mm`, `Safe Zone 4mm`) reliés à `?utm_source=sticker_sav_qr`.
+   - Générer `agents.txt` et `llms.txt` (identité, offres, tarifs phares, engagements SLA, zone desservie, contacts).
+   - Générer les QR Codes vectoriels SVG monochromes (`#000000`, `Bleed 3mm`, `Safe Zone 4mm`) reliés à `?utm_source=phygital_qr`.
 5. **Critères d'Acceptation (*DoD*)** : `agents.txt`, `llms.txt` et QR SVG présents, `0` caractère `U+2014`.

@@ -12,7 +12,7 @@ En refusant les raccourcis de surface et le code généré à la hâte, nous avo
 
 ```mermaid
 flowchart LR
-    A["Niveau 0 : L'Exécutant de code<br/>(Génération immédiate d'une page HTML/CSS sans modèle économique)"] --> B["Niveau 1 : L'Architecte Métier<br/>(Cadrage terrain, pannes réelles Ricoh, SLA 2h, modèle récurrent)"]
+    A["Niveau 0 : L'Exécutant de code<br/>(Génération immédiate d'une page HTML/CSS sans modèle économique)"] --> B["Niveau 1 : L'Architecte Métier<br/>(Cadrage terrain, douleurs sectorielles réelles, SLA garanti, modèle récurrent)"]
     B --> C["Niveau 2 : Le Directeur de Projet 360°<br/>(PESTEL, Neurosciences, 6 Cahiers des Charges, Back-Office)"]
     C --> D["Niveau 3 : Le Maître d'Orchestration<br/>(Usine de 7 sous-agents parallèles sur Antigravity)"]
 ```
@@ -28,22 +28,22 @@ Aucun système digital performant ne s'élabore dans le vide. La valeur d'un éc
 ```mermaid
 flowchart TD
     subgraph PESTEL["1. Analyse de l'Environnement Opérationnel"]
-        P1["Contraintes Physiques & Climat : Humidité tropicale (bourrage papier), poussière (miroirs voilés)"]
-        P2["Contraintes Électriques : Variations de tension ➔ Vente obligatoire de régulateurs/onduleurs"]
-        P3["Contraintes Monétaires : Prédominance du Mobile Money et du paiement comptant à la livraison"]
+        P1["Contraintes Physiques & Climat : Chaleur, humidité, mobilité terrain -> ergonomie et supports durables"]
+        P2["Contraintes Réseau & Énergie : Coupures 3G/électriques -> architecture Offline-First et continuité locale"]
+        P3["Contraintes Monétaires : Prédominance du Mobile Money et des paiements fractionnés ou comptants"]
     end
 
     subgraph SOCIAL["2. Social Listening des Frustrations Réelles"]
-        S1["Extraction des avis négatifs Google Maps / Groupes Facebook des concurrents"]
-        S2["Identification des verbatims de colère : faux devis, techniciens injoignables, pièces usagées"]
-        S3["Contre-attaque de marque : Pièce scellée déballée devant le client, devis écrit, garantie 30 jours"]
+        S1["Extraction des avis négatifs Google Maps / Réseaux sociaux des concurrents du secteur"]
+        S2["Identification des verbatims de colère : opacité tarifaire, délais non tenus, absence de suivi"]
+        S3["Contre-attaque de marque : Preuve tangible vérifiable, devis scellé écrit, garantie explicite"]
     end
 
     subgraph ECO["3. Ingénierie Financière & Grille Tarifaire"]
-        E1["40% Chiffre d'Affaires Récurrent : Abonnements mensuels (Pack Sérénité)"]
-        E2["25% Dépannages d'Urgence : Main d'œuvre ponctuelle sur incident bloquant"]
-        E3["20% Marges Pièces & Toners : Achat de gros et revente certifiée (35% à 50% de marge)"]
-        E4["15% Reconditionnement : Rachat, remise à neuf et revente avec garantie 6 mois"]
+        E1["40% Chiffre d'Affaires Récurrent : Abonnements mensuels ou contrats de fidélité"]
+        E2["25% Prestation Cœur / Urgence : Offre principale à forte valeur perçue"]
+        E3["20% Marges Produits, Options & Consommables : Ventes complémentaires certifiées"]
+        E4["15% Upsell / Seconde Vie / Premium : Montée en gamme ou renouvellement garanti"]
     end
 
     PESTEL --> SOCIAL --> ECO
@@ -70,12 +70,12 @@ flowchart TD
 
 ### Les 7 Déclencheurs Neurocognitifs Appliqués :
 1. **L'Aversion à la Perte (*Loss Aversion*)** : Une douleur de perte est ressentie 2x plus fort qu'un gain.  
-   *« Chaque heure d'arrêt machine vous coûte 45 000 FCFA et fait fuir vos clients chez le concurrent. »*
-2. **L'Ancrage Mental (*Anchoring*)** : Présenter le coût d'un copieur neuf (**2 500 000 FCFA**) avant le forfait de maintenance (**30 000 FCFA/mois**) pour faire percevoir le contrat comme une aubaine.
+   *« Chaque jour d'inaction ou d'erreur manuelle vous fait perdre [MONTANT] et détourne vos clients. »*
+2. **L'Ancrage Mental (*Anchoring*)** : Présenter le coût complet d'une alternative lourde (**[COUT_REMPLACEMENT]**) ou l'échéance périodique réelle avant l'offre principale (**[ECHEANCE]/mois**) pour ancrer la valeur.
 3. **La Loi de Hick** : Réduire le nombre de choix à 1 seule action majeure évidente par écran pour éliminer la paralysie décisionnelle.
 4. **Le Balayage Visuel en F (*F-Pattern*)** : Positionner les preuves et les boutons d'appel sur la trajectoire rétinienne naturelle.
 5. **Le Soulagement Dopaminergique Post-Stress** : Le message immédiat après soumission apaise instantanément le cortisol et ancre la confiance.
-6. **La Preuve Mimétique Locale** : Citer des entreprises et quartiers réels (*« Imprimerie Akwa, Douala »*).
+6. **La Preuve Mimétique Locale** : Citer des clients, entreprises et quartiers réels vérifiables.
 7. **La Fluidité Cognitive (*Fluency Heuristic*)** : Phrases courtes de 12 mots maximum et contrastes élevés.
 
 ---
@@ -155,11 +155,11 @@ Le design moderne est un système unifié qui gouverne à la fois les pixels sur
 
 1. **Design Tokens Sémantiques (Norme W3C)** :
    Une variable unique gouverne tout l'écosystème :
-   $$\text{color.status.urgent} \longrightarrow \text{Web (\#D32F2F)} \longleftrightarrow \text{Sérigraphie (Pantone 186 C / CMJN 0-100-81-4)}$$
+   $$\text{color.brand.primary} \longrightarrow \text{Web ([HEX\_CLIENT])} \longleftrightarrow \text{Print FOGRA39 (Pantone / CMJN exact)}$$
 2. **Ergonomie Radicale de la « Thumb Zone »** :
-   Les actions majeures (bouton d'urgence, formulaires express) sont concentrées dans le tiers inférieur de l'écran mobile, directement accessible par le pouce.
-3. **Le Verrou Physique (L'Effet Sticker SAV)** :
-   L'agence imprime des stickers vinyle indélébiles haute température avec QR Code collés directement sur les machines réparées. Le client ne cherche plus jamais de concurrent : il flashe la machine et revient directement dans le système.
+   Les actions majeures (bouton d'action primaire, formulaires express) sont concentrées dans le tiers inférieur de l'écran mobile, directement accessible par le pouce.
+3. **Le Verrou Physique (Point de Contact Phygital QR)** :
+   Selon le secteur du `Projet [X]`, l'agence associe à l'interface un point de contact physique durable muni d'un QR Code traçable (`?utm_source=phygital_qr`) : étiquette équipement, carte client, packaging, chevalet comptoir ou document A4. Le client revient en 1 seconde sans repasser par les concurrents.
 
 ---
 

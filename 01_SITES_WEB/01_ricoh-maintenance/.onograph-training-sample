@@ -1,0 +1,4 @@
+type: training_sample
+isolated_scope: true
+status: historical_course_exercise
+note: Exercice pedagogique historique conserve intact conformement a AGENTS.md (Contrainte n°1) et .agents/rules/architecture.md. Ne jamais utiliser ce dossier comme gabarit universel pour un autre Projet [X].

@@ -1,0 +1,4 @@
+type: training_sample
+isolated_scope: true
+status: historical_course_spec_only
+note: Cahier des charges pedagogique historique (stade SPECIFICATION sans code applicatif) conserve intact conformement a AGENTS.md (Contrainte n°1). Ne jamais utiliser ce dossier comme gabarit universel ni le declarer REAL PRODUCT tant qu'aucune implementation n'est construite.

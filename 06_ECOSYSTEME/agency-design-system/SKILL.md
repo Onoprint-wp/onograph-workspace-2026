@@ -1,6 +1,6 @@
 ---
 name: agency-design-system
-description: Orchestrateur Design System, Charte Graphique 360°, Filtre Anti-Cliché unslop, Chorégraphie MotionSites 60fps, Bilinguisme UI i18n (+30%), Thème Zero-FOUC (Light / Dark OLED / Sun Mode), Prototypage StitchMCP et Print Sérigraphie FOGRA39 (Sticker SAV Bleed 3mm) (Temps 2). Déploie 7 Fiches de Mission (1 Directeur Artistique + 6 Sous-Agents) pour tout Projet X (Site Vitrine, SaaS/ERP/POS, App Mobile).
+description: Orchestrateur Design System, Charte Graphique 360°, Filtre Anti-Cliché unslop, Chorégraphie MotionSites 60fps, Bilinguisme UI i18n (+30%), Thème Zero-FOUC (Light / Dark OLED / Sun Mode), Prototypage StitchMCP et Print FOGRA39 / Support Phygital QR (Bleed 3mm) (Temps 2). Déploie 7 Fiches de Mission (1 Directeur Artistique + 6 Sous-Agents) pour tout Projet X (Site Vitrine, SaaS/ERP/POS, App Mobile).
 ---
 
 # 🎨 `/agency-design-system` - Direction Artistique 2026 (`unslop` + `MotionSites`), Tokens W3C, `Zero-FOUC Dark/Light`, `StitchMCP` & Sérigraphie `FOGRA39`
@@ -11,7 +11,7 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
 
 ## 👑 Agent Principal - Directeur Artistique Exécutif & Architecte Design System
 
-1. **Objectif Métier** : Éradiquer tout rendu « IA générique » (*AI Slop*), concevoir un système visuel et interactif de classe mondiale en moins de 12 minutes, et unifier les pixels d'écran (`Light / Dark OLED / Sun Mode`) avec l'encre d'imprimerie (`CMJN FOGRA39` & **Stickers SAV QR `Bleed 3mm`**).
+1. **Objectif Métier** : Éradiquer tout rendu « IA générique » (*AI Slop*), concevoir un système visuel et interactif de classe mondiale en moins de 12 minutes, et unifier les pixels d'écran (`Light / Dark OLED / Sun Mode`) avec l'encre d'imprimerie (`CMJN FOGRA39` & **Supports Phygitaux QR `Bleed 3mm`**).
 2. **Skills Combinés** : `/teamwork`, `frontend-design`, `design-md`, `ui-tokens`, `ui-skills`, `design-spells`, `visual-emotion-engineer`, MCP `StitchMCP`.
 3. **Phase 0 - Sélection de l'Archétype 2026 & Liste Noire `unslop`** :
    - Lire `.agents/teamwork/HANDOFF.md` et sélectionner l'archétype adapté :
@@ -102,18 +102,18 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
 
 ---
 
-### 🖨️ Sous-Agent 6 (SA6) - Ingénieur `CCGraphique` Print `FOGRA39`, Sérigraphie (`Bleed 3mm`) & Verrou Physique « Sticker SAV QR »
+### 🖨️ Sous-Agent 6 (SA6) - Ingénieur `CCGraphique` Print `FOGRA39`, Découpe (`Bleed 3mm`) & Point de Contact Phygital QR
 
-1. **Objectif Métier** : Assurer la convergence parfaite entre les pixels d'écran et l'impression industrielle (tickets 80mm, factures A4, sérigraphie et **Stickers SAV indélébiles**).
+1. **Objectif Métier** : Assurer la convergence parfaite entre les pixels d'écran et l'impression professionnelle (tickets 80mm, factures A4 et **supports phygitaux QR adaptés au métier**).
 2. **Skills Combinés** : `favicon`, `documentation`.
-3. **Périmètre d'Écriture Exclusif** : Section Print & Sérigraphie de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
-4. **Protocole Imprimerie & Sérigraphie (Chapitre 6 & [`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md))** :
-   - **Correspondance Chromatique Exacte** : `HEX / RGB` $\leftrightarrow$ `CMJN Coated FOGRA39 (TAC <= 300 %)` $\leftrightarrow$ `Pantone (ex. 186 C)` $\leftrightarrow$ `RAL`.
-   - **Le Verrou Physique : Gabarit du « Sticker SAV Vinyle Indélébile QR Code »** :
-     - Conçu pour être collé directement sur chaque machine réparée ou équipement livré afin que le client flashe l'appareil en 1 seconde en cas de besoin (`?utm_source=sticker_sav_qr`).
-   - **Les 4 Contraintes Techniques de Sérigraphie & Traceur Obligatoires** :
+3. **Périmètre d'Écriture Exclusif** : Section Print & Phygital de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md`.
+4. **Protocole Imprimerie & Phygital (Chapitre 6 & [`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md))** :
+   - **Correspondance Chromatique Exacte** : `HEX / RGB` $\leftrightarrow$ `CMJN Coated FOGRA39 (TAC <= 300 %)` $\leftrightarrow$ `Référence Pantone client` $\leftrightarrow$ `RAL`.
+   - **Point de Contact Phygital QR (Adapté au Secteur du `Projet [X]`)** :
+     - Étiquette produit/équipement, carte fidélité/client, packaging ou chevalet comptoir permettant de revenir vers l'interface en 1 seconde (`?utm_source=phygital_qr`).
+   - **Les 4 Contraintes Techniques d'Imprimerie & Traceur Obligatoires** :
      1. **Débord de coupe (*Bleed*)** : Toujours **`3 mm`** sur les 4 côtés.
      2. **Zone de sécurité intérieure (*Quiet/Safe Zone*)** : Tous les textes et QR Codes à au moins **`4 mm`** du bord de découpe.
      3. **Résolution minimale** : **`300 DPI`** à l'échelle `1:1`.
      4. **Vectorisation obligatoire** : Tous les logos et textes convertis en courbes (*Outlines*) avant envoi au traceur, et `0` caractère `> U+25FF` dans les flux thermiques `80mm` / PDF `A4`.
-5. **Critères d'Acceptation (*DoD*)** : Table CMJN/Pantone complète, 4 règles de sérigraphie (`3mm`/`4mm`/`300 DPI`/Outlines) et gabarit Sticker SAV verrouillés.
+5. **Critères d'Acceptation (*DoD*)** : Table CMJN/Pantone complète, 4 règles print (`3mm`/`4mm`/`300 DPI`/Outlines) et gabarit Phygital QR verrouillés.

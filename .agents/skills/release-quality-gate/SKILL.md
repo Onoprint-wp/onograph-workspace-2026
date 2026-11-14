@@ -34,7 +34,11 @@ Procédure obligatoire de clôture garantissant qu'aucune livraison ni mise en p
 
 ---
 
-## 2. Grille Pré-Production `Bloc 06 : Infra x IA` (4 Piliers Obligatoires)
+## 2. Grille Pré-Production `Bloc 06 : Infra x IA` (Pilier 0 + 4 Piliers Obligatoires)
+
+### Pilier 0 - Maturité `MODEL -> REAL PRODUCT` & Profil Réel (`A` à `E`)
+- **Une spécification n'est jamais un produit livré** : tout dossier ne contenant que des fichiers `.md` de cadrage (`0` fichier applicatif exécutable `.html`, `.js/.ts/.tsx`, `.py`, `.sql`, `.prisma`) retourne obligatoirement **`NOT VERIFIED` (`Stade SPECIFICATION uniquement`)** et ne peut jamais recevoir un faux `PASS`.
+- Tout dossier situé sous `05_APPLICATIONS/` ou mentionnant `SaaS / RBAC / Multi-Rôles / ERP / POS` est évalué au minimum en **`Profil C`** (jamais rétrogradé par défaut en `Profil A` faute de `package.json`).
 
 ### Pilier A - `JWT` & Propagation d'Identité
 - Zéro `jwt.decode()` sans vérification cryptographique `jwt.verify()` / `jwtVerify()` ; zéro `auth.getSession()` serveur seul sans `auth.getUser()`.

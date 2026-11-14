@@ -59,13 +59,13 @@ Ce skill constitue le **Temps 3C (`T3C`)** de la chaîne chronologique et peut a
 
 ---
 
-### 🔌 Constructeur B4 - Intégrateur Périphériques (Caméra QR Sticker SAV, Bluetooth 80mm, GPS) & Compression 3G (`0.65`)
+### 🔌 Constructeur B4 - Intégrateur Périphériques (Caméra Scanner QR, Bluetooth 80mm, GPS) & Compression 3G (`0.65`)
 
-1. **Objectif Métier** : Connecter l'application au monde physique (scan des **Stickers SAV QR Code**, impression thermique Bluetooth 80mm, photos terrain compressées).
+1. **Objectif Métier** : Connecter l'application au monde physique (scan des **QR Codes produits/dossiers/clients**, impression thermique Bluetooth 80mm, photos terrain compressées).
 2. **Skills Combinés** : `mobile-design`, `performance-engineer`.
 3. **Périmètre d'Écriture Exclusif** : `src/modules/hardware/`, `src/utils/media.ts`.
 4. **Protocole de Construction** :
-   - Écrans de pré-permission *Just-in-Time* (avec saisie manuelle de repli si refus), scanner QR pour lire les Stickers SAV collés sur les machines, impression Bluetooth ESC/POS 80mm, compression photo locale (`0.65`, $\le 300\text{ Ko}$) et libération mémoire (`cleanup`).
+   - Écrans de pré-permission *Just-in-Time* (avec saisie manuelle de repli si refus), scanner QR polyvalent, impression Bluetooth ESC/POS 80mm, compression photo locale (`0.65`, $\le 300\text{ Ko}$) et libération mémoire (`cleanup`).
 5. **Critères d'Acceptation (*DoD*)** : Repli manuel actif, compression `0.65` opérationnelle, `0` fuite capteur.
 
 ---

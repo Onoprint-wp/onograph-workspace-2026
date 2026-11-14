@@ -36,7 +36,49 @@ const IGNORED_DIRS = new Set([
 ]);
 
 const RUNTIME_CODE_EXTS = new Set(['.js', '.ts', '.tsx', '.jsx', '.mjs', '.cjs', '.py']);
-const ALL_SCAN_EXTS = new Set([...RUNTIME_CODE_EXTS, '.json', '.env', '.yaml', '.yml', '.toml', '.md']);
+const EXEC_PRODUCT_EXTS = new Set([
+  ...RUNTIME_CODE_EXTS,
+  '.html',
+  '.htm',
+  '.sql',
+  '.prisma',
+  '.php',
+  '.go',
+  '.rs',
+  '.dart',
+  '.swift',
+  '.kt',
+  '.vue',
+  '.svelte',
+  '.astro',
+]);
+const ALL_SCAN_EXTS = new Set([
+  ...RUNTIME_CODE_EXTS,
+  '.html',
+  '.htm',
+  '.sql',
+  '.prisma',
+  '.json',
+  '.env',
+  '.yaml',
+  '.yml',
+  '.toml',
+  '.md',
+]);
+
+const INTERNAL_ARCH_PREFIXES = [
+  '.agents/',
+  'docs/agent-architecture/',
+  '00_FONDATIONS/',
+  '06_ECOSYSTEME/',
+  '_RESSOURCES/',
+];
+
+function isInternalArchPath(relPath) {
+  const norm = relPath.replace(/\\/g, '/');
+  if (norm === 'AGENTS.md' || norm === '.onograph-training-sample') return true;
+  return INTERNAL_ARCH_PREFIXES.some((prefix) => norm.startsWith(prefix));
+}
 
 function walkFiles(dir, list = []) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -87,17 +129,73 @@ if (!detectedProfile && prodManifestPath) {
   const m = manTxt.match(/\bPROFIL\s+([A-E])\b/i);
   if (m) detectedProfile = `PROFIL ${m[1].toUpperCase()}`;
 }
+const allFiles = walkFiles(targetDir);
+const projectFiles = allFiles.filter((f) => {
+  const rel = path.relative(targetDir, f);
+  return !isSelfProbeScript(rel) && !isInternalArchPath(rel);
+});
+const projectExecFiles = projectFiles.filter((f) => EXEC_PRODUCT_EXTS.has(path.extname(f).toLowerCase()));
+const projectSpecFiles = projectFiles.filter((f) => {
+  const base = path.basename(f).toLowerCase();
+  return path.extname(f).toLowerCase() === '.md' && base !== 'readme.md';
+});
+
 if (!detectedProfile) {
+  const normTarget = targetDir.replace(/\\/g, '/');
+  const hasExpo =
+    fs.existsSync(path.join(targetDir, 'app.json')) ||
+    fs.existsSync(path.join(targetDir, 'eas.json'));
   const hasPrismaOrSupabase =
     fs.existsSync(path.join(targetDir, 'prisma', 'schema.prisma')) ||
     fs.existsSync(path.join(targetDir, 'supabase'));
   const hasPkg = fs.existsSync(path.join(targetDir, 'package.json'));
-  detectedProfile = hasPrismaOrSupabase ? 'PROFIL C' : hasPkg ? 'PROFIL B' : 'PROFIL A';
+
+  // Si aucun fichier executable n'est encore construit (SPEC_ONLY) ou si package.json est present,
+  // inspecter les cahiers des charges .md pour ne jamais sous-classer un SaaS/Mobile en Profil A
+  let specProfileHint = null;
+  if (projectExecFiles.length === 0 || hasPkg) {
+    for (const sf of projectSpecFiles) {
+      const sfTxt = fs.readFileSync(sf, 'utf8');
+      if (/\b(Expo|React\s+Native|AsyncStorage|SQLite\s+Offline)\b/i.test(sfTxt)) {
+        specProfileHint = 'PROFIL D';
+        break;
+      }
+      if (/\b(SaaS|RBAC|Multi-R[ôo]les|ERP|POS|Portail\s+Client|Portail\s+Maintenance|Multi-Tenant)\b/i.test(sfTxt)) {
+        specProfileHint = 'PROFIL C';
+        break;
+      }
+    }
+  }
+
+  if (hasExpo || specProfileHint === 'PROFIL D') {
+    detectedProfile = 'PROFIL D';
+  } else if (hasPrismaOrSupabase || normTarget.includes('/05_APPLICATIONS/') || specProfileHint === 'PROFIL C') {
+    detectedProfile = 'PROFIL C';
+  } else if (normTarget.includes('/04_AUTOMATISATION_DATA/')) {
+    detectedProfile = 'PROFIL E';
+  } else if (hasPkg) {
+    detectedProfile = 'PROFIL B';
+  } else {
+    detectedProfile = 'PROFIL A';
+  }
 }
 
 checks.push(`[INFO] Profil technologique evalue : ${detectedProfile} (mode ${strictProd ? 'STRICT-PROD' : 'AUDIT'})`);
 
-const allFiles = walkFiles(targetDir);
+// Volet 0 : Verification d'existence d'un produit executable (principe MODEL -> REAL PRODUCT)
+if (projectExecFiles.length === 0) {
+  if (projectSpecFiles.length > 0) {
+    notVerified.push(
+      `[PRODUIT] Stade SPECIFICATION uniquement (0 fichier applicatif executable construit face a ${projectSpecFiles.length} document(s) de cadrage pour ${detectedProfile}) : conformement au principe MODEL -> REAL PRODUCT, une specification n'est pas un produit livrable`
+    );
+  } else {
+    notVerified.push(
+      `[PRODUIT] Aucun fichier applicatif executable detecte dans ce dossier pour ${detectedProfile} : produit non encore construit`
+    );
+  }
+} else {
+  checks.push(`[PASS] Produit executable detecte (${projectExecFiles.length} fichier(s) d'implementation applicative)`);
+}
 
 // Motifs critiques
 const jwtFallbackRe = /\b(JWT_SECRET|AUTH_SECRET|NEXTAUTH_SECRET|SUPABASE_JWT_SECRET|SESSION_SECRET)\b[^\n;]{0,40}(\|\||\?\?)\s*['"`][^'"`]+['"`]/;
@@ -221,7 +319,9 @@ if (detectedProfile === 'PROFIL C') {
 
 // Volet 4 : Sauvegardes des 4 actifs & Restore Drill (proportionne au Profil)
 if (detectedProfile === 'PROFIL A') {
-  checks.push('[PASS] Profil A statique : aucun backup SQL serveur requis (versionnement Git suffisant)');
+  if (projectExecFiles.length > 0) {
+    checks.push('[PASS] Profil A statique : aucun backup SQL serveur requis (versionnement Git suffisant)');
+  }
 } else {
   if (!prodManifestPath) {
     notVerified.push(

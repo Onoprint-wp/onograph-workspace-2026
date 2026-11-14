@@ -340,6 +340,54 @@ if (fs.existsSync(fondationsDir)) {
   }
 }
 
+// 5c. Verification optionnelle de l'universalite de 06_ECOSYSTEME/ lorsque present
+const ecosystemeDir = path.join(rootDir, '06_ECOSYSTEME');
+if (fs.existsSync(ecosystemeDir)) {
+  const ecoTextExts = new Set(['.md', '.json', '.ps1', '.js']);
+  const clientLeakRe = new RegExp(
+    [
+      'Ulri' + 'Tech',
+      'ULRICH' + '-TECH',
+      'Ric' + 'oh',
+      'SC' + '542',
+      'afro' + 'salon',
+      'AUTHENTI' + 'CV',
+      'BIZ' + 'FLOW',
+      'SANK' + 'OFA',
+      'PROJETS(%20|\\s+)ENCOURS',
+    ].join('|'),
+    'i'
+  );
+  let ecoFilesChecked = 0;
+  let ecoLeaks = 0;
+
+  function scanEcosysteme(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === 'node_modules' || ent.name === '.git') continue;
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        scanEcosysteme(full);
+      } else if (ecoTextExts.has(path.extname(ent.name).toLowerCase())) {
+        const rel = path.relative(rootDir, full).replace(/\\/g, '/');
+        const txt = fs.readFileSync(full, 'utf8');
+        ecoFilesChecked++;
+        if (!rel.includes('/scripts/')) {
+          checkHygiene(rel, txt);
+        }
+        if (clientLeakRe.test(txt)) {
+          ecoLeaks++;
+          recordFail(`Fuite sectorielle ou reference client specifique detectee dans le socle universel : ${rel}`);
+        }
+      }
+    }
+  }
+
+  scanEcosysteme(ecosystemeDir);
+  if (ecoLeaks === 0) {
+    recordPass(`06_ECOSYSTEME/ verifie (${ecoFilesChecked} fichiers : 100 % universel Projet [X], 0 fuite sectorielle)`);
+  }
+}
+
 console.log('=== VALIDATION ONOGRAPH AGENT ARCHITECTURE v1.0 ===');
 checks.forEach((c) => console.log('  ' + c));
 if (warnings.length > 0) {

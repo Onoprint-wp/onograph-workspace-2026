@@ -43,7 +43,7 @@ Ce skill constitue le **Temps 1 (`T1`)** de la chaîne chronologique de l'agence
      - *Climat & Physique* : Humidité tropicale, poussière, chaleur/UV $\rightarrow$ protection matérielle et plastification Print.
      - *Électricité & Réseau* : Variations de tension ENEO et coupures 3G $\rightarrow$ vente croisée obligatoire de régulateurs/onduleurs et architecture *Offline-First*.
      - *Monétaire & Fiscal* : Prédominance du Mobile Money (Orange/MTN) et du paiement comptant, fiscalité DGI/CEMAC (`TVA 19,25 %`, `AIR 5,5 %`), Droit OHADA et Loi n° 2024/017.
-   - **5 Forces de Porter & Grille Océan Bleu (ERRC)** : Analyser les concurrents formels et les dépanneurs/acteurs informels ; définir quoi *Éliminer*, *Réduire*, *Renforcer* et *Créer* + **Matrice d'Ansoff**.
+   - **5 Forces de Porter & Grille Océan Bleu (ERRC)** : Analyser les concurrents formels et les alternatives informelles ou manuelles du marché ; définir quoi *Éliminer*, *Réduire*, *Renforcer* et *Créer* + **Matrice d'Ansoff**.
 5. **Critères d'Acceptation (*DoD*)** : PESTEL physique/électrique complet, 5 concurrents analysés, grille ERRC actionnable.
 6. **Livrable au Coordinateur** : Section 1 de `00_INTELLIGENCE_360.md` + Note NotebookLM.
 
@@ -116,13 +116,13 @@ Ce skill constitue le **Temps 1 (`T1`)** de la chaîne chronologique de l'agence
 3. **Périmètre d'Inspection** : [`CHECKLIST_MAITRE_PROJET_X.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/CHECKLIST_MAITRE_PROJET_X.md), [`CONTRAT_DONNEES_FRONT_BACK.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/CONTRAT_DONNEES_FRONT_BACK.md), [`CAHIER_DES_CHARGES_BACKOFFICE.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/CAHIER_DES_CHARGES_BACKOFFICE.md).
 4. **Protocole de Rédaction des 6 Cahiers des Charges Indissociables** :
    1. **CCTP (Technique & Fonctionnel)** :
-      - *Si Site Web* : 7 Blocs AIDA + **Outil de Pré-Diagnostic Interactif** + **Passerelle JSON Bidirectionnelle** (`Flux Montant` Lead $\rightarrow$ Inbox ET `Flux Descendant` CMS `/admin` $\rightarrow$ Vitrine pour éditer `tarifs_phares`, `technicien_de_garde` et `bandeau_alerte` sans toucher au HTML).
-      - *Si SaaS/ERP/POS* : Formule $\text{Acteurs} + \text{Entités} + \text{États} + \text{Règles}$, Polymorphisme `ProfilEtablissement`, Multi-Tenant `tenant_id` + RLS, RBAC `sanitizeForRole()`, 4 écrans Back-Office, Pont Matériel (SNMP/Spooler, double stock, Sas USB RAM) et Flash WhatsApp 20h00.
+      - *Si Site Web* : 7 Blocs AIDA/Flagship + **Outil de Pré-Diagnostic / Simulateur Interactif** + **Passerelle JSON Bidirectionnelle** (`Flux Montant` Lead $\rightarrow$ Inbox ET `Flux Descendant` CMS `/admin` $\rightarrow$ Vitrine pour éditer `tarifs_phares`, `disponibilite_active` et `bandeau_alerte` sans toucher au HTML).
+      - *Si SaaS/ERP/POS* : Formule $\text{Acteurs} + \text{Entités} + \text{États} + \text{Règles}$, Polymorphisme `ProfilEtablissement`, Multi-Tenant `tenant_id` + RLS, RBAC `sanitizeForRole()`, 4 écrans Back-Office, Pont Matériel optionnel et Flash synthèse 20h00.
       - *Si App Mobile* : Moteur *Offline-First* (`SQLite`/`IndexedDB` + file `Outbox` UUID), `SecureStore` + Biométrie, **Configurateur de Devis Mobile avec barre collante basse (*Sticky Live Quote*)** et suppression de compte Apple/Google Store.
    2. **CCAG / CCAP (Administratif & Légal OHADA)** : **Clause de réserve de propriété intellectuelle** (cession des droits et du code uniquement après paiement intégral du solde), RGPD / Loi 2024/017, et frontière *In-Scope / Out-of-Scope*.
    3. **CCSE (Sécurité & Exploitation)** : Chiffrement TLS, hachage `bcrypt`, Anti-IDOR `403`, sauvegardes 3-2-1 et **Plan de Reprise d'Activité (`PRA < 2h`)**.
    4. **CCÉditorial (Ligne Éditoriale & Bilinguisme `i18n`)** : Mots obligatoires, mots bannis, vouvoiement, bilinguisme **`FR / EN`** (tolérance d'expansion `+30 %`), SEO + GEO IA (`agents.txt`) et `0` tiret `U+2014`.
-   5. **CCGraphique (Brand Book, Print & Sticker SAV)** : Normes WCAG 2.2 AA (`4.5:1`), profil `CMJN FOGRA39` / Pantone, **débords de coupe `3 mm` (*Bleed*) et zone de sécurité `4 mm` pour les Stickers SAV vinyle indélébiles QR Code**.
+   5. **CCGraphique (Brand Book, Print & Point Phygital QR)** : Normes WCAG 2.2 AA (`4.5:1`), profil `CMJN FOGRA39` / Pantone, **débords de coupe `3 mm` (*Bleed*) et zone de sécurité `4 mm` pour tout support print ou point de contact phygital QR adapté au secteur**.
    6. **CCTMA (Maintenance, SLA & Cutover J-0)** : **Garantie de Temps d'Intervention (`GTI < 4h`, `P1 < 2h`)**, astreinte et protocole de basculement **Cutover J-0** (import CSV balance d'ouverture + double commande 48h).
 5. **Critères d'Acceptation (*DoD*)** : 6 CDC complets et alignés sur le Livre Blanc.
 6. **Livrable au Coordinateur** : Fichier `01_CAHIER_DES_CHARGES_6_VOLETS.md`.

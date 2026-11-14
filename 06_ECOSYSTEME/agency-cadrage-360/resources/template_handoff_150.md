@@ -15,7 +15,7 @@
 - **Grille Océan Bleu (ERRC)** : *Éliminer* `[...]` | *Réduire* `[...]` | *Renforcer* `[...]` | *Créer* `[...]`
 - **Triptyque Émotionnel & Preuve Physique Anti-Méfiance** :
   - *Peur* : `[...]` | *Honte* : `[...]` | *Soulagement* : `[...]`
-  - *Preuve Physique Terrain* : `[Ex: Pièce scellée déballée devant le client + Sticker SAV QR collé sur la machine]`
+  - *Preuve Physique Terrain* : `[Ex: Démonstration vérifiable, livrable scellé ou support Phygital QR adapté au métier]`
 
 ## 3. Cascade des 3 Cerveaux, 7 Déclencheurs (`<= 12 mots`) & Anti-Sabotage Employé
 - **1. Reptilien (`50ms`)** : `[Contraste + Bandeau Alerte + WhatsApp Thumb Zone]`
@@ -32,10 +32,10 @@
 ## 5. Architecture, Passerelle JSON Bidirectionnelle, RBAC & Machine à États
 - **Si Site Web (`CONTRAT_DONNEES_FRONT_BACK.md`)** :
   - *Flux Montant* : Outil de Pré-Diagnostic / Devis $\rightarrow$ `NOUVELLE_DEMANDE_LEAD` $\rightarrow$ Inbox `/admin`
-  - *Flux Descendant (CMS Léger)* : `/admin` édite `site_settings`, `tarifs_phares`, `technicien_de_garde`, `bandeau_alerte` $\rightarrow$ Vitrine
+  - *Flux Descendant (CMS Léger)* : `/admin` édite `site_settings`, `tarifs_phares`, `disponibilite_active`, `bandeau_alerte` $\rightarrow$ Vitrine
 - **Si SaaS / Mobile** : Clé `tenant_id` + RLS | `sanitizeForRole()` | Scellement `SHA-256` | File `Outbox` SQLite/IndexedDB
 
 ## 6. Top 5 Verrous AMDEC, Design (`MotionSites + unslop`) & Print (`Bleed 3mm`)
-1. **Design & Motion** : Archétype `[A|B|C|D]`, `0` cliché `unslop`, *Sticky Bottom Live Quote* (`Number Ticker` `150ms`).
-2. **Sérigraphie & Sticker SAV QR** : `CMJN FOGRA39 (TAC <= 300%)`, `Bleed 3mm`, `Safe Zone 4mm`, `300 DPI`, Vectorisation Outlines.
+1. **Design & Motion** : Archétype `[A|B|C|D|E]`, `0` cliché `unslop`, *Sticky Bottom Live Quote* (`Number Ticker` `150ms`).
+2. **Print & Point Phygital QR** : `CMJN FOGRA39 (TAC <= 300%)`, `Bleed 3mm`, `Safe Zone 4mm`, `300 DPI`, Vectorisation Outlines.
 3. **Hors-Périmètre Explicite (*Out-of-Scope Phase 1*)** : `[Évolutions réservées à la Phase 2 sur devis]`.
