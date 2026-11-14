@@ -265,7 +265,158 @@ Générés à partir du code réel par `/agency-livrables-pro` et contrôlés pa
 
 ---
 
-## 3. Grille de Décision Officielle & Gestion des Incidents
+## 3. Fiches d'Exécution & Livrables Spécifiques par Cas d'Usage (`CU-A` à `CU-E`)
+
+Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouvernance, chaque famille de `Projet [X]` mobilise des **orchestrateurs, garde-fous techniques, sondes et livrables proportionnés** afin d'éviter à la fois la sous-spécification (`SPEC_ONLY`) et la sur-ingénierie inutile.
+
+### 3.0 Matrice Comparative Rapide (`CU-A` à `CU-E`)
+
+| Code | Cas d'Usage Type | Dossier & Orchestrateur | Stack & Mode IA (`Critère n°7`) | Spécificités Lot A & Lot B (`Bloc 06`) | Spécificités Lot C (`07_LIVRABLES_CLIENT/`) |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **`CU-A`** | **Site Vitrine, Landing Page & Offre Événementielle** (`Profil A`) | `01_SITES_WEB/`<br/>`/master-web-az` | HTML/CSS/JS ou Astro/Vite (`< 500 ms`), `/admin` JSON.<br/>IA : `NONE (0/5)` ou `BUILD_TIME (1/5)`. | Zéro `Prisma`/SQL ni `golden_cases.json`. Git taggé + `verify_production_gate_probe.js => PASS` (sans `PRODUCTION_READINESS.md`). | 2 fiches `<= 80 l.` (*Leads* & `/admin`), bascule DNS directe, plaquette PDF + Support Phygital QR (`Bleed 3 mm`). |
+| **`CU-B`** | **Web Dynamique, E-Commerce, Réservation & FAQ IA** (`Profil B`) | `01_SITES_WEB/`<br/>`/master-web-az` *(SSR)* | `Next.js App Router` + `Supabase RLS` + Webhooks HMAC.<br/>IA : `NONE` ou `PUBLIC_READONLY (2/5)`. | Entiers `*_int`, **AI Gateway** publique (rate-limit + cache) + `evals >= 20`. `PRODUCTION_READINESS.md` + *Restore Drill* `VALIDE`. | 3 fiches `<= 80 l.` (*Catalogue, Commandes, SAV*), *Cutover J-0* CSV catalogue, bons `A4` & encarts colis QR avis. |
+| **`CU-C`** | **Logiciel Métier SaaS, ERP, Caisse POS & Portail `RBAC`** (`Profil C`) | `05_APPLICATIONS/`<br/>`/master-saas-az` | `Next.js / Node TS` + `Prisma` + `PostgreSQL RLS`.<br/>IA : `NONE` ou `TENANT_RAG_HITL (3/5)`. | Scission Vitrine `!=` HUD `12-14px`, *Soft Delete*, `AuditLog`, tests E2E 4 rôles RBAC. `PRODUCTION_READINESS.md` + *Restore Drill* `VALIDE`. | 1 fiche `<= 80 l.` par rôle RBAC, *Cutover J-0* comptable/stock + double commande `48h`, Facture `A4` & Ticket `80 mm`. |
+| **`CU-D`** | **App Mobile Native iOS/Android & PWA *Offline-First*** (`Profil D`) | `05_APPLICATIONS/`<br/>`/master-mobile-az` | `Expo / React Native` + `PWA` + `SQLite / SyncQueue`.<br/>IA : `NONE` ou `OFFLINE_ASYNC_QUEUE (4/5)`. | *Thumb-Zone* `<= 3 taps`, `expo-secure-store`, conflits idempotents. `PRODUCTION_READINESS.md` (export `SyncQueue`) + *Restore Drill* `VALIDE`. | Fiches terrain hors-ligne, mémo `A5` plastifiable + audio `3 min`, Kit **ASO App Store / Google Play** + QR d'installation. |
+| **`CU-E`** | **Pipeline d'Automatisation, Data & Agent IA Batch** (`Profil E`) | `04_AUTOMATISATION_DATA/`<br/>`Data-DevOps` + `AI-Eng` | Workers `Node / Python`, Webhooks HMAC, SQL.<br/>IA : `BATCH_WORKFLOW (5/5)` (ou `NONE`). | Idempotence, `Zod/Pydantic`, file de quarantaine (*DLQ*), `evals >= 20` (sans `tokens.json` ni `llms.txt` si sans UI publique) + *Restore Drill*. | 2 fiches (*Superviseur Flux* & *Quarantaine HITL*), *Cutover J-0* en mode *Shadow 48h* (`écart === 0`), fiche *Kill-Switch*. |
+
+---
+
+### 3.1 Fiche `CU-A` : Site Vitrine, Landing Page Haute Conversion & Offre Événementielle (`Profil A`)
+
+- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 1 (Court)** | Commande maître : `/master-web-az`.
+- **Architecture & Mode IA (`SOP-01`)** :
+  - Stack statique ou hybride ultra-rapide (`HTML5/CSS3/JS` modulaire ou `Astro/Vite`, chargement `< 500 ms`), couplée à un pont d'administration léger `/admin` par contrat JSON (`tarifs_phares`, `disponibilite_active`, `bandeau_alerte`).
+  - `Mode IA` verrouillé sur `NONE (0/5)` ou `BUILD_TIME (1/5)` : aucun appel LLM direct n'est exposé au visiteur en production.
+- **Exécution Spécifique & Sondes (`SOP-02` à `SOP-04`)** :
+  - **`T2A / T2B`** : application intégrale de `FICHE_04` (Bascule Optique au seuil `20px`, accroche Hero `<= 12 mots` ponctuée d'un point, cadrage prix inversé, tandem Double CTA `Pilule + Lien Chevron`, preuves BLUF `40-55 mots` rendues en SSR dans les tiroirs Bento `+`), `00_ENTITY_TRUTH.json`, `public/llms.txt` et `JSON-LD @graph`. *Pas de volet `T2C` SQL/Prisma.*
+  - **`T3 / T4`** : `/web-builder-pro` puis `/web-qa-auditor` + validation navigateur réelle (`1440x900` et `390x844`, champs `<input >= 16px>`, cibles tactiles `>= 48x48px`).
+  - **Chaîne de sondes** :
+    ```powershell
+    node "06_ECOSYSTEME/agency-design-system/scripts/verify_design_system_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/agency-copy-geo-2026/scripts/verify_geo_deliverables.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/web-builder-pro/scripts/verify_web_build_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/web-qa-auditor/scripts/universal_web_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/master-web-az/scripts/master_web_pipeline_probe.js" "<chemin_du_projet_x>"
+    ```
+- **Livrables Spécifiques (`SOP-05`)** :
+  - **Lot A** : code compilé + pont JSON `/admin` + `tokens.json` + pack GEO IA (`00_ENTITY_TRUTH.json`, `llms.txt`, `JSON-LD`). *Non requis : `schema.prisma`, `AuditLog` SQL, `evals/golden_cases.json`.*
+  - **Lot B** : dépôt Git propre et taggé + `verify_production_gate_probe.js "<chemin_du_projet_x>"` (`PASS` sans obligation de `PRODUCTION_READINESS.md`).
+  - **Lot C (`07_LIVRABLES_CLIENT/`)** :
+    - `02_FICHES_METIERS_PAR_ROLE/` : 2 fiches `<= 80 lignes` (*Opérateur Réception Leads WhatsApp/Appel* et *Responsable Mise à Jour Tarifs `/admin`*).
+    - `03_WORKFLOWS_ONBOARDING_ET_BASCULEMENT_J0.md` : check-list DNS/SSL sans coupure et test réel bout-en-bout des formulaires et liens profonds WhatsApp.
+    - `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` : feuille `@media print` (plaquette B2B PDF), correspondances `FOGRA39` et **Support Phygital QR** (`?utm_source=phygital_qr` pour comptoir, vitrine ou carte de visite, `Bleed 3 mm`, `300 DPI`).
+
+---
+
+### 3.2 Fiche `CU-B` : Plateforme Web Dynamique, E-Commerce, Réservation & FAQ IA Publique (`Profil B`)
+
+- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 2 (Standard)** | Commande maître : `/master-web-az` (profil `Next.js SSR` connecté).
+- **Architecture & Mode IA (`SOP-01`)** :
+  - `Next.js App Router (SSR)` + `PostgreSQL / Supabase` avec `Row Level Security (RLS)` + passerelle de paiement ou d'agenda avec webhooks signés HMAC.
+  - `Mode IA` : `NONE (0/5)` ou `PUBLIC_READONLY (2/5)` (assistant public de réponse sur catalogue/FAQ en lecture seule stricte, sans aucun outil d'écriture ou de modification de commande).
+- **Exécution Spécifique & Sondes (`SOP-02` à `SOP-04`)** :
+  - **`T2A / T2B / T2C`** : Design Optique `20px` + pack GEO IA complet + `CONTRAT_DONNEES_FRONT_BACK.md` (prix unitaires, remises, frais de livraison et acomptes stockés en entiers `*_int`), politiques `RLS` séparant lecture catalogue public et écritures authentifiées.
+  - **`T3 / T4`** : si `PUBLIC_READONLY` est activé, passage obligatoire par une **AI Gateway serveur** (limitation de débit par IP, cache de réponses fréquentes, plafond budgétaire mensuel dur, filtrage anti-*Prompt Injection*) et création de `evals/golden_cases.json` (`>= 20` cas couvrant ruptures de stock, tarifs exacts et tentatives de manipulation de prix).
+  - **Chaîne de sondes** : sondes complètes de `CU-A` **+** :
+    ```powershell
+    node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
+    # Si Mode IA PUBLIC_READONLY actif :
+    node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+    ```
+- **Livrables Spécifiques (`SOP-05`)** :
+  - **Lot A** : plateforme SSR compilée + migrations SQL `RLS` + gestionnaire de webhooks idempotent + pack GEO IA (+ `AI Gateway` et `golden_cases.json` si IA active).
+  - **Lot B** : `PRODUCTION_READINESS.md` renseigné (`RPO/RTO` sur commandes/réservations et médias) + **Restore Drill daté `VALIDE`** + `verify_production_gate_probe.js --strict-prod => PASS`.
+  - **Lot C (`07_LIVRABLES_CLIENT/`)** :
+    - `02_FICHES_METIERS_PAR_ROLE/` : 3 fiches `<= 80 lignes` (*Gestionnaire Catalogue & Prix*, *Opérateur Commandes / Planning*, *Agent SAV & Avoirs*).
+    - `03_WORKFLOWS_ONBOARDING_ET_BASCULEMENT_J0.md` : **Cutover J-0** incluant le gel temporaire des stocks, l'import CSV initial des produits/tarifs et une transaction test réelle vérifiée avant ouverture publique.
+    - `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` : gabarits de bon de commande/livraison `A4` et encarts colis / chevalets comptoir QR de collecte d'avis (`Bleed 3 mm`, `FOGRA39`).
+
+---
+
+### 3.3 Fiche `CU-C` : Logiciel Métier SaaS, ERP, Caisse POS & Portail Multi-Rôles `RBAC` (`Profil C`)
+
+- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-saas-az`.
+- **Architecture & Mode IA (`SOP-01`)** :
+  - `Next.js Fullstack / Node.js TypeScript` + `Prisma` + `PostgreSQL / Supabase` multi-tenant sous `RLS` strict.
+  - `Mode IA` : `NONE (0/5)` ou `TENANT_RAG_HITL (3/5)` (assistant métier ou RAG privé filtré par `tenant_id` hors prompt, avec validation humaine *HITL* obligatoire avant toute écriture comptable, modification de statut critique ou envoi client).
+- **Exécution Spécifique & Sondes (`SOP-02` à `SOP-04`)** :
+  - **`T2A / T2C`** : **scission ergonomique absolue** entre une éventuelle page publique et le **HUD Métier** (`/dashboard`, `/pos`, `/tickets` : typographie `12px-14px`, alignement `tabular-nums`, raccourcis clavier `F1-F12`, zéro Hero `80px` ni bloc *Cross-sell*). Schéma `Prisma/SQL` imposant montants entiers `*_int`, *Soft Delete* (`deletedAt` + écritures d'avoir, zéro `DELETE` physique financier) et table immuable `AuditLog`.
+  - **`T3 / T4`** : construction parallèle par périmètres isolés (`workspace: "share"`) via `/saas-builder-pro` et recette E2E multi-personas (*Opérateur/Caissier, Gérant, Comptable, Auditeur*) via `/saas-qa-auditor`, incluant les tests d'isolation anti-IDOR entre comptes et organisations.
+  - **Chaîne de sondes** :
+    ```powershell
+    node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/saas-builder-pro/scripts/verify_saas_build_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/saas-qa-auditor/scripts/universal_saas_probe.js" "<chemin_du_projet_x>"
+    # Si Mode IA TENANT_RAG_HITL actif :
+    node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+    node "06_ECOSYSTEME/master-saas-az/scripts/master_saas_pipeline_probe.js" "<chemin_du_projet_x>"
+    ```
+- **Livrables Spécifiques (`SOP-05`)** :
+  - **Lot A** : application SaaS/ERP compilée + migrations `Prisma/RLS` + `AuditLog` + suite de tests RBAC (+ pack GEO IA uniquement si le portail inclut une vitrine publique d'acquisition).
+  - **Lot B** : `PRODUCTION_READINESS.md` complet (`RPO <= 15 min`, sauvegarde coordonnée `SQL + Buckets pièces justificatives/RAG + Git Prompts/Evals`) + **Restore Drill daté `VALIDE`** sur instance isolée + `verify_production_gate_probe.js --strict-prod => PASS`.
+  - **Lot C (`07_LIVRABLES_CLIENT/`)** :
+    - `02_FICHES_METIERS_PAR_ROLE/` : **1 fiche `<= 80 lignes` par rôle exact de la matrice RBAC** (ex. *Administrateur*, *Opérateur Terrain / Caissier*, *Client Portail*, *Comptable*).
+    - `03_WORKFLOWS_ONBOARDING_ET_BASCULEMENT_J0.md` : **Protocole Cutover J-0 industriel** (arrêt programmé de l'ancien tableur/logiciel, import CSV de la balance d'ouverture, des créances/dettes et de l'inventaire physique, marche en double commande pendant `48h`).
+    - `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` : gabarits d'impression **Facture / Bon d'intervention `A4`**, **Ticket thermique `58 mm / 80 mm`** et étiquettes QR d'actifs/équipements (`Bleed 3 mm`).
+    - `06_PV_RECETTE_OHADA_ET_CONTRAT_TMA.md` : PV de recette contradictoire par rôle RBAC, clause de réserve de propriété intellectuelle et grille SLA métier.
+
+---
+
+### 3.4 Fiche `CU-D` : Application Mobile Native iOS / Android & PWA *Offline-First* (`Profil D`)
+
+- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-mobile-az`.
+- **Architecture & Mode IA (`SOP-01`)** :
+  - `Expo / React Native (TypeScript)` + `PWA` compagnon, persistance locale `expo-sqlite / MMKV` + moteur de synchronisation `SyncQueue` vers `Supabase / API REST`.
+  - `Mode IA` : `NONE (0/5)` ou `OFFLINE_ASYNC_QUEUE (4/5)` (enregistrement local immédiat hors réseau et enrichissement/traitement IA asynchrone côté serveur dès reprise de connexion).
+- **Exécution Spécifique & Sondes (`SOP-02` à `SOP-04`)** :
+  - **`T2A / T2C`** : ergonomie **Thumb-Zone** (`<= 3 taps` pour l'action principale, zones tactiles `>= 48x48dp`), respect strict des encoches (`SafeAreaView`), contraste plein soleil (*Sun Mode*) + thème Dark OLED `#09090B`, microcopy d'écran `<= 8 mots`. Contrat de synchronisation muni d'une clé d'idempotence (`idempotencyKey`) et d'une règle explicite de résolution de conflits sans perte silencieuse.
+  - **`T3 / T4`** : stockage exclusif des jetons et secrets locaux dans **`expo-secure-store`** (zéro jeton en clair dans `AsyncStorage`), validation du cycle `Mode Avion -> Saisie locale -> Retour réseau -> SyncQueue vidée sans doublon`, contrôle visuel sur `375x812` et petit écran `320x568`.
+  - **Chaîne de sondes** :
+    ```powershell
+    node "06_ECOSYSTEME/agency-design-system/scripts/verify_design_system_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/mobile-builder-pro/scripts/verify_mobile_build_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/mobile-qa-auditor/scripts/universal_mobile_probe.js" "<chemin_du_projet_x>"
+    # Si Mode IA OFFLINE_ASYNC_QUEUE actif :
+    node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+    node "06_ECOSYSTEME/master-mobile-az/scripts/master_mobile_pipeline_probe.js" "<chemin_du_projet_x>"
+    ```
+- **Livrables Spécifiques (`SOP-05`)** :
+  - **Lot A** : application mobile/PWA compilée (`tsc --noEmit`, configuration `app.json` / `eas.json`), base locale `SQLite` + `SyncQueue` testée hors-ligne, `tokens.json` mobile.
+  - **Lot B** : `PRODUCTION_READINESS.md` couvrant obligatoirement le **4e actif vital (`Export local de secours de la SyncQueue Offline` avant toute migration de schéma mobile)** + **Restore Drill daté `VALIDE`** + `verify_production_gate_probe.js --strict-prod => PASS`.
+  - **Lot C (`07_LIVRABLES_CLIENT/`)** :
+    - `02_FICHES_METIERS_PAR_ROLE/` : fiches terrain `<= 80 lignes` (*Agent Terrain Mode Hors-Ligne*, *Superviseur Synchronisation / Back-Office*).
+    - `04_KIT_TERRAIN_A5_AUDIO_ET_QUIZ.md` : mémo visuel **`A5` plastifiable** (5 gestes clés + procédure en zone blanche), audio `3 min` et quiz `10 questions`.
+    - `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` : **Kit complet de soumission Apple App Store & Google Play** (métadonnées ASO, captures normalisées, politique de confidentialité et justification détaillée des permissions caméra/GPS/notifications) + **Affichette QR d'installation directe** (`Bleed 3 mm`).
+
+---
+
+### 3.5 Fiche `CU-E` : Pipeline d'Automatisation, Extraction Data & Agent IA Batch (`Profil E`)
+
+- **Cible & Emplacement** : `04_AUTOMATISATION_DATA/<nom-projet-x>` | **Parcours 3 (Critique)** | Chaîne dédiée : `/agency-cadrage-360` -> `/agency-tech-radar` (`Profil E`) -> `/agency-data-devops` + `ai-production-engineering` + `backend-review` + `release-quality-gate`.
+- **Architecture & Mode IA (`SOP-01`)** :
+  - Services et workers `Node.js / TypeScript` ou `Python`, connecteurs API / Webhooks signés HMAC, files de traitement asynchrones et persistance `PostgreSQL`.
+  - `Mode IA` : `BATCH_WORKFLOW (5/5)` pour l'extraction documentaire, la classification ou le rapprochement structuré à grande échelle (ou `NONE` pour un pipeline ETL purement déterministe).
+- **Exécution Spécifique & Sondes (`SOP-02` à `SOP-04`)** :
+  - **`T2C`** : contrat de schéma d'entrée/sortie strict (`Zod` / `Pydantic`), clés d'idempotence sur chaque lot ou webhook entrant (zéro double exécution en cas de *retry*), table `AuditLog` et **file de quarantaine (*Dead-Letter Queue*)** isolant tout document ambigu ou corrompu sans interrompre le lot global.
+  - **`T3 / T4`** : **AI Gateway serveur** avec plafond de coût par lot (*batch*), validation structurelle stricte des sorties JSON, routage automatique vers revue humaine (*HITL*) sous un seuil de confiance défini, masquage PII dans les traces (`trace_id` *redacted*) et jeu `evals/golden_cases.json` (`>= 20` documents/payloads représentatifs anonymisés, cas tordus et injections).
+  - **Chaîne de sondes** :
+    ```powershell
+    node "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" "<chemin_du_projet_x>"
+    node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
+    node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+    ```
+- **Livrables Spécifiques (`SOP-05`)** :
+  - **Lot A** : code des workers, connecteurs et schémas `Zod/Pydantic` compilés et testés, migrations SQL `RLS`/`AuditLog`, `evals/golden_cases.json`. *Non requis en l'absence d'interface web publique : `tokens.json`, `public/llms.txt`, `JSON-LD`.*
+  - **Lot B** : `PRODUCTION_READINESS.md` documentant la procédure de rejeu idempotent (*replay* sans doublon de facturation ni d'envoi externe), la sauvegarde SQL/fichiers sources et le **Restore Drill daté `VALIDE`** + `verify_production_gate_probe.js --strict-prod => PASS`.
+  - **Lot C (`07_LIVRABLES_CLIENT/`)** :
+    - `02_FICHES_METIERS_PAR_ROLE/` : 2 fiches `<= 80 lignes` (*Superviseur des Flux Automatisés* et *Opérateur de Traitement de la Quarantaine / Revue HITL*).
+    - `03_WORKFLOWS_ONBOARDING_ET_BASCULEMENT_J0.md` : **Cutover J-0 en mode *Shadow / Dry-Run*** (exécution parallèle à blanc sur flux réel pendant `24h` à `48h`, vérification d'écart nul avant activation des écritures sortantes).
+    - `05_DOSSIER_TECHNIQUE_DESIGN_ET_PRINT.md` : cartographie des flux/webhooks, table des codes d'alerte et fiche de poste `A4/A5` d'arrêt d'urgence (*Kill-Switch* opérationnel).
+
+---
+
+## 4. Grille de Décision Officielle & Gestion des Incidents
 
 | Statut Officiel | Signification Opérationnelle | Action Requise |
 | :---: | :--- | :--- |

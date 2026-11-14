@@ -247,6 +247,27 @@
     .lot-card.lot-c { border-top-color: var(--emerald); }
     .lot-card h3 { font-family: var(--font-display); font-size: 15px; margin-bottom: 6px; color: var(--text); }
 
+    .cu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .cu-card {
+      background: var(--card);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-top: 4px solid var(--yellow);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cu-card.cu-em { border-top-color: var(--emerald); }
+    .cu-card.cu-bx { border-top-color: var(--bordeaux-light); }
+    .cu-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--yellow-soft); margin-top: 3px; }
+    .cu-card h3 { font-family: var(--font-display); font-size: 14px; margin: 3px 0 4px; color: var(--text); }
+
     .footer-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -475,9 +496,83 @@
       </div>
     </div>
 
+    <div class="section-box">
+      <div class="section-title">
+        <div>3. Fiches d'Exécution &amp; Livrables Spécifiques par Cas d'Usage (CU-A à CU-E)</div>
+        <span>Adaptation proportionnée : zéro SPEC_ONLY non bâti, zéro sur-ingénierie inutile</span>
+      </div>
+      <div class="cu-grid">
+        <div class="cu-card">
+          <div>
+            <span class="badge">CU-A | PROFIL A</span>
+            <div class="cu-meta">/master-web-az • IA : NONE/BUILD</div>
+            <h3>Vitrine &amp; Landing (&lt; 500 ms)</h3>
+            <ul class="sop-list">
+              <li>Seuil 20px, Hero &lt;=12m., Bento '+' BLUF</li>
+              <li>Pont /admin JSON (0 Prisma/SQL)</li>
+              <li>2 fiches 1p : Leads WhatsApp &amp; /admin</li>
+            </ul>
+          </div>
+          <div class="cmd">Git taggé + Gate PASS | QR 3mm</div>
+        </div>
+        <div class="cu-card cu-em">
+          <div>
+            <span class="badge badge-em">CU-B | PROFIL B</span>
+            <div class="cu-meta">/master-web-az • PUBLIC_READONLY</div>
+            <h3>Web Dynamique, E-Com &amp; FAQ IA</h3>
+            <ul class="sop-list">
+              <li>Next.js SSR, SQL RLS (*_int), HMAC</li>
+              <li>AI Gateway publique + Evals &gt;= 20</li>
+              <li>3 fiches 1p : Catalogue, Commandes, SAV</li>
+            </ul>
+          </div>
+          <div class="cmd">Drill VALIDE | CSV J-0 + QR Avis</div>
+        </div>
+        <div class="cu-card cu-bx">
+          <div>
+            <span class="badge badge-bx">CU-C | PROFIL C</span>
+            <div class="cu-meta">/master-saas-az • TENANT_RAG_HITL</div>
+            <h3>SaaS, ERP, POS &amp; Portail RBAC</h3>
+            <ul class="sop-list">
+              <li>HUD 12-14px (!= Vitrine), F1-F12</li>
+              <li>Prisma RLS, Soft Delete &amp; AuditLog</li>
+              <li>1 fiche &lt;=80 l./rôle + Cutover 48h</li>
+            </ul>
+          </div>
+          <div class="cmd">Drill 4 actifs | A4 + Ticket 80mm</div>
+        </div>
+        <div class="cu-card">
+          <div>
+            <span class="badge">CU-D | PROFIL D</span>
+            <div class="cu-meta">/master-mobile-az • OFFLINE_QUEUE</div>
+            <h3>Mobile Natif &amp; PWA Offline</h3>
+            <ul class="sop-list">
+              <li>Expo/RN, Thumb-Zone &lt;=3 taps, OLED</li>
+              <li>SQLite + SyncQueue, secure-store</li>
+              <li>Mémo A5 hors-ligne + Audio 3 min</li>
+            </ul>
+          </div>
+          <div class="cmd">Export SyncQueue | Kit ASO Stores</div>
+        </div>
+        <div class="cu-card cu-bx">
+          <div>
+            <span class="badge badge-bx">CU-E | PROFIL E</span>
+            <div class="cu-meta">Data-DevOps + AI • BATCH_WORKFLOW</div>
+            <h3>Automatisation &amp; Agent Batch</h3>
+            <ul class="sop-list">
+              <li>Workers Node/Py, Idempotence HMAC</li>
+              <li>Zod/Pydantic, Quarantaine DLQ + HITL</li>
+              <li>Evals &gt;=20 docs (0 tokens/llms.txt)</li>
+            </ul>
+          </div>
+          <div class="cmd">Replay 0 doublon | Shadow J-0 48h</div>
+        </div>
+      </div>
+    </div>
+
     <div class="footer-grid">
       <div class="verdict-box">
-        <h3>Classification Officielle du Quality Gate (Niveau 5)</h3>
+        <h3>4. Classification Officielle du Quality Gate (Niveau 5)</h3>
         <div class="v-row">
           <div class="v-pill c-pass"><strong>PASS</strong><p>Code, visuel, Bloc 06, Restore Drill &amp; 6 packs validés.</p></div>
           <div class="v-pill c-warn"><strong>PASS WITH WARNINGS</strong><p>Critères vitaux OK ; réserve mineure tracée.</p></div>
