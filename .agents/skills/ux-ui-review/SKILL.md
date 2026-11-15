@@ -36,5 +36,13 @@ Procédure de conception et d'audit ergonomique pour garantir la cohérence visu
    - Tolérance à `+30 %` d'expansion textuelle sans troncature des boutons ni chevauchement dans la barre de navigation ; parité exacte des variables dynamiques (`{var}`, `{{var}}`, `%s`) entre toutes les langues.
    - Respect du gabarit `resources/template_glossaire_editorial.json` sur toute la micro-copie applicative (messages d'erreur `4xx/5xx`, états vides, toasts, SMS `<= 160 car.`, boutons courts `<= 15 car.`) : zéro jargon serveur brut exposé à l'utilisateur, maintien cohérent du pronom (`tu` ou `vous`) par surface et zéro tiret `U+2014` / `U+2013`.
 
-## 3. Validation
+## 3. Passe de Finition Incrémentale en 4 Temps (`Distill -> Clarify -> Polish -> Harden`, sortie `SOP-03`)
+
+Avant de passer à la recette `SOP-04`, appliquer séquentiellement sur le code d'interface compilé (en restant branché exclusivement sur `tokens.json` et la charte validée) :
+1. **`Distill` (Épuration structurelle)** : retirer les conteneurs superflus, les filets décoratifs sans fonction et toute imbrication de cartes dans des cartes (*nested cards* `.card .card`) qui étouffent le mobile `375px`.
+2. **`Clarify` (Hiérarchie par surface)** : vérifier l'adéquation stricte à la surface (*Persuade* en vitrine `CU-A/B` avec un seul objectif ou Tandem Double CTA ; *Operate* en HUD métier `/dashboard` et `/pos` `CU-C` sans Hero `80px` ni *Cross-sell*).
+3. **`Polish` (Finition optique & anti-slop `1..10`)** : contrôler le seuil optique `20px`, `tabular-nums`, l'équilibre des retours à la ligne (`text-wrap: balance` sur `h1/h2/h3`, `text-wrap: pretty` sur `p`), les transitions GPU (`transform`, `opacity`) et l'absence des 10 clichés `unslop` (hors marqueurs volontaires d'une charte validée).
+4. **`Harden` (Résilience aux cas limites)** : tester l'élasticité `+30 %` `FR/EN`, les textes longs ou vides, les 4 états (`loading`, `empty`, `error`, `success`), le viewport `375px` et les champs `<input >= 16px>`.
+
+## 4. Validation
 Consigner chaque écart avec sa gravité (**Bloquant**, **Majeur**, **Mineur**), le fichier/sélecteur précis concerné et le correctif exact recommandé.

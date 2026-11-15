@@ -21,7 +21,7 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
      - **Archétype D - *High-Contrast Industrial & Sun-Readable POS*** *(Caisses POS, Ateliers, Terrain plein soleil)*.
      - **Archétype E - *Optical Flagship & Progressive Bento*** *(Sites vitrines haute conversion, Catalogues multi-gammes, Pages publiques d'acquisition SaaS : seuil optique `20px`, échelle 10 niveaux `80px/48px`, courbe `letter-spacing` 3 zones, Tandem Double CTA et Bento `+` SSR - voir [`FICHE_04_typographie_optique_et_persuasion.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/00_FONDATIONS/FICHE_04_typographie_optique_et_persuasion.md))*.
 4. **Phase 1 - Orchestration Parallèle des 6 Sous-Agents (SA1 à SA6)**.
-5. **Phase 2 - Contrôle (`verify_design_system_probe.js`) & `STOP GATE`** : Validation de `tokens.json`, `.stitch/DESIGN.md` et `0` tiret `U+2014`.
+5. **Phase 2 - Contrôle (`verify_design_system_probe.js`) & `STOP GATE`** : Validation de `tokens.json`, `.stitch/DESIGN.md`, `0` tiret `U+2014` / `U+2013`, puis contrôle CSS `--strict-polish` en fin de construction (`T3 -> T4`).
 
 ---
 
@@ -32,13 +32,18 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
 1. **Objectif Métier** : Activer le **Cerveau Reptilien en `50 ms`** par une direction artistique distinctive en appliquant la liste noire `unslop`.
 2. **Skills Combinés** : `frontend-design`, `visual-emotion-engineer`, `brand-perception-psychologist`.
 3. **Périmètre d'Écriture Exclusif** : Section 1 de `02_CHARTE_GRAPHIQUE_ET_MOTION_2026.md` et `.stitch/DESIGN.md`.
-4. **Protocole `unslop` & Harmonie `60-30-10`** :
+4. **Protocole `unslop` & Harmonie `60-30-10`** *(toujours subordonné au respect intégral d'une charte client ou de la charte souveraine ONOGRAPH validée - `AGENTS.md` Contrainte #7)* :
    - **Liste Noire des 10 Clichés Visuels IA Interdits (`unslop`)** :
      1. ❌ Dégradés génériques `purple-600` / `indigo-600` non justifiés par la charte client.
      2. ❌ Alignement monotone de 3 cartes identiques centrées avec icône ronde au sommet.
      3. ❌ Blanc pur `#FFFFFF` éblouissant ou noir pur `#000000` baveux en fond global.
      4. ❌ Ombres portées noires épaisses (`rgba(0,0,0,0.5)`) sur fond sombre.
      5. ❌ Compteurs sociaux inventés ou avatars de banques d'images occidentales génériques.
+     6. ❌ Palette « AI beige » couplée par réflexe à des titres en *serif italique* hors charte validée.
+     7. ❌ Empilement de cartes imbriquées dans des cartes (*nested cards* qui étouffent l'espace utile sur mobile `375px`).
+     8. ❌ Bordure ultra-fine `1px` associée à une ombre portée large et diffuse (*thin-border + wide-shadow* générique).
+     9. ❌ Points ou pastilles lumineuses qui pulsent en continu à titre purement décoratif (réservés à un véritable état temps réel).
+     10. ❌ Mots orphelins isolés en fin de titre ou d'accroche (`text-wrap: balance` obligatoire sur `h1/h2/h3` et `text-wrap: pretty` sur les paragraphes).
    - **Règle `60-30-10` & Palette Sémantique ([`DESIGN_TOKENS_SYSTEM.md`](file:///d:/BUREAU%202026/FORMATION%20ANTIGRAVITY/06_ECOSYSTEME/DESIGN_TOKENS_SYSTEM.md))** :
      - `60 %` Surface dominante apaisante (`#F8FAFC` Light / `#090D16` Dark), `30 %` Structure (`#0F172A`), `10 %` Accent d'action exclusif aux CTA et urgences (`color.status.urgent`, `warning`, `operational`).
 5. **Critères d'Acceptation (*DoD*)** : `0` cliché `unslop`, contrastes WCAG 2.2 AA $\ge 4.5:1$ ($\ge 7:1$ en mode Soleil).
@@ -55,7 +60,7 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
    - **Élévation par Luminance en Dark Mode** : En mode sombre, remplacer les ombres invisibles par une hiérarchie de surfaces de plus en plus claires (`--bg-canvas: #090D16` $\rightarrow$ `--bg-card: #111827` $\rightarrow$ `--bg-elevated: #1E293B`) soulignées par un filet spéculaire `1px solid rgba(255,255,255,0.08)`.
    - **Échelle Typographique Modulaire (`Ratio 1.25 Major Third` & `clamp()`) + Calibration Optique `20px` + `tabular-nums`** :
      - Police charte client, `Plus Jakarta Sans` / `Inter`, ou pile système native `0 Ko` (`-apple-system, BlinkMacSystemFont`) sur mobile hors-ligne + `-webkit-font-smoothing: antialiased` et `font-variant-numeric: tabular-nums` obligatoire sur tous les tarifs, devis et KPIs.
-     - **Seuil Optique `20px` & Courbe `letter-spacing` en 3 Zones** : bascule `--font-display` (`>= 20px`) vs `--font-sans` (`< 20px`) avec `--tracking-hero: -0.015em` (`>= 40px`), `--tracking-sub: +0.008em` (`19-32px`) et `--tracking-body: -0.020em` (`15-17px`). En **Archétype E**, activer l'échelle 10 niveaux (`.type-nav` à `.type-footnote`, Hero `80px/48px` réservé aux pages publiques, interdit dans `/dashboard` et `/pos`), tout en forçant `<input>`, `<select>`, `<textarea> >= 16px` et `--text-muted >= 4.5:1`.
+     - **Seuil Optique `20px` & Courbe `letter-spacing` en 3 Zones** : bascule `--font-display` (`>= 20px`) vs `--font-sans` (`< 20px`) avec `--tracking-hero: -0.015em` (`>= 40px`), `--tracking-sub: +0.008em` (`19-32px`) et `--tracking-body: -0.020em` (`15-17px`), complétée par `text-wrap: balance` sur `h1, h2, h3` et `text-wrap: pretty` sur `p`. En **Archétype E**, activer l'échelle 10 niveaux (`.type-nav` à `.type-footnote`, Hero `80px/48px` réservé aux pages publiques, interdit dans `/dashboard` et `/pos`), tout en forçant `<input>`, `<select>`, `<textarea> >= 16px` et `--text-muted >= 4.5:1`.
 5. **Critères d'Acceptation (*DoD*)** : `tokens.json` valide, hiérarchie Dark Mode par luminance définie, `tabular-nums` obligatoire.
 
 ---
