@@ -54,6 +54,7 @@ $filesToDeploy = @(
     ".agents\skills\backend-review\SKILL.md",
     ".agents\skills\ai-production-engineering\SKILL.md",
     ".agents\skills\ai-production-engineering\resources\template_golden_evals.json",
+    ".agents\skills\ai-production-engineering\resources\template_token_policy.json",
     ".agents\skills\ai-production-engineering\scripts\verify_ai_engineering_probe.js",
     ".agents\skills\visual-validation\SKILL.md",
     ".agents\skills\release-quality-gate\SKILL.md",

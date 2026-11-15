@@ -163,10 +163,10 @@ if (!fs.existsSync(rulesDir)) {
 }
 
 const estimatedAlwaysOnTokens = Math.ceil(alwaysOnBytes / 4);
-if (estimatedAlwaysOnTokens > 18000) {
-  warnings.push(`Budget always_on eleve (~${estimatedAlwaysOnTokens} tokens sur 20 000 max)`);
+if (estimatedAlwaysOnTokens > 4000) {
+  warnings.push(`Budget always_on depasse le plafond souverain (~${estimatedAlwaysOnTokens} tokens > 4 000 tokens recommandes sur 20 000 max)`);
 } else {
-  recordPass(`Budget permanent maitrise (~${estimatedAlwaysOnTokens} tokens estimes sur 20 000 max)`);
+  recordPass(`Budget permanent maitrise (~${estimatedAlwaysOnTokens} tokens estimes <= 4 000 plafond souverain / 20 000 max)`);
 }
 
 // 3. Verification .agents/skills/*/SKILL.md
@@ -197,7 +197,32 @@ for (const sName of expectedSkills) {
     continue;
   }
   checkHygiene(rel, content);
-  recordPass(`${rel} valide (${Buffer.byteLength(content, 'utf8')} octets)`);
+  const skillBytes = Buffer.byteLength(content, 'utf8');
+  const estimatedSkillTokens = Math.ceil(skillBytes / 4);
+  if (estimatedSkillTokens > 3500) {
+    warnings.push(`${rel} volumineux (~${estimatedSkillTokens} tokens > 3 500 tokens recommandes par skill)`);
+  }
+  recordPass(`${rel} valide (${skillBytes} octets, ~${estimatedSkillTokens} tokens)`);
+}
+
+const aiProbePath = path.join(rootDir, '.agents', 'skills', 'ai-production-engineering', 'scripts', 'verify_ai_engineering_probe.js');
+const goldenEvalsTplPath = path.join(rootDir, '.agents', 'skills', 'ai-production-engineering', 'resources', 'template_golden_evals.json');
+const tokenPolicyTplPath = path.join(rootDir, '.agents', 'skills', 'ai-production-engineering', 'resources', 'template_token_policy.json');
+if (!fs.existsSync(aiProbePath) || !fs.existsSync(goldenEvalsTplPath) || !fs.existsSync(tokenPolicyTplPath)) {
+  recordFail('Sonde verify_ai_engineering_probe.js, template_golden_evals.json ou template_token_policy.json manquant dans ai-production-engineering');
+} else {
+  checkHygiene('.agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js', fs.readFileSync(aiProbePath, 'utf8'));
+  const rawGolden = fs.readFileSync(goldenEvalsTplPath, 'utf8');
+  const rawTokenPolicy = fs.readFileSync(tokenPolicyTplPath, 'utf8');
+  checkHygiene('.agents/skills/ai-production-engineering/resources/template_golden_evals.json', rawGolden);
+  checkHygiene('.agents/skills/ai-production-engineering/resources/template_token_policy.json', rawTokenPolicy);
+  try {
+    JSON.parse(rawGolden);
+    JSON.parse(rawTokenPolicy);
+    recordPass('Sonde verify_ai_engineering_probe.js + templates golden_evals & token_policy valides');
+  } catch (err) {
+    recordFail(`Template JSON invalide dans ai-production-engineering (${err.message})`);
+  }
 }
 
 const prodProbePath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'scripts', 'verify_production_gate_probe.js');

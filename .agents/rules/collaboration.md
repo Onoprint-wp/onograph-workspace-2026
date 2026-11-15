@@ -26,10 +26,15 @@ Chaque prompt envoyé via `invoke_subagent` ou `swarm(action="add")` doit spéci
 - Si `workspace: "inherit"` est utilisé, cloisonner chaque agent dans un répertoire de sortie exclusif et disjoint.
 
 ## 4. Compte Rendu Structuré Exigé de Chaque Sous-Agent
-Au terme de sa mission, tout agent délégué remet un rapport contenant ces 6 rubriques :
+Au terme de sa mission, tout agent délégué remet un rapport concis (`<= 40` lignes hors preuves d'exécution) contenant ces 6 rubriques :
 - **Travail effectué**
 - **Fichiers modifiés ou créés**
 - **Tests et contrôles exécutés**
 - **Résultats observés**
 - **Problèmes rencontrés**
 - **Risques résiduels**
+
+## 5. Économie Optimiste de Contexte (*Fast-Path First*)
+- **Contrat d'abord, ouverture complète sur signal (*Contract-First, Diff-Second*)** : lire par défaut les contrats courts (`ADR_00_STACK_DECISION.md`, `tokens.json`, `CONTRAT_DONNEES_FRONT_BACK.md`, `.agents/teamwork/HANDOFF.md <= 150 lignes`) et cibler le code par plages (`StartLine` / `EndLine`) ; n'ouvrir un fichier complet ou les cahiers des charges amont qu'en cas d'ambiguïté avérée ou d'erreur localisée.
+- **Sondes déterministes à `0` token avant relecture LLM (*Probe-Before-Read*)** : exécuter systématiquement les sondes locales (`node ..._probe.js`) avant toute inspection globale de conformité ; tant qu'une sonde affiche `PASS`, ne consommer aucun token de relecture, et en cas de `NO-GO` ne charger que les fichiers et lignes en échec.
+- **Purge proactive aux Stop Gates** : dès qu'un Stop Gate (`#1` ou `#2`) est validé et que `HANDOFF.md` est à jour sur disque, privilégier `/compact` pour libérer la fenêtre d'attention avant la vague suivante.

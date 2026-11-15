@@ -30,6 +30,11 @@ Ce document est le **guide opérateur pas-à-pas** destiné au *Human Architect*
 | `/schedule` | Pour programmer les rituels automatiques en lecture seule (`SOP-06` hebdomadaire et mensuel). |
 | `/learn` | Après un arbitrage ou une résolution technique inédite que vous souhaitez capitaliser durablement. |
 
+### 0.3 Règle d'Or d'Économie de Tokens (Politique Optimiste *Fast-Path First*)
+
+- **Côté Conception Antigravity (`SOP-00` -> `SOP-06`)** : ne demandez jamais à l'agent de "tout relire par précaution". L'orchestrateur lit d'abord les contrats courts (`ADR_00`, `tokens.json`, `CONTRAT_DONNEES_FRONT_BACK.md`, `HANDOFF.md <= 150 lignes`), lance les **sondes déterministes à `0` token** (`node ..._probe.js`) avant toute relecture globale, et vous pouvez taper `/compact` après chaque **Stop Gate validé (`#1` et `#2`)** puisque l'état est sauvegardé sur disque.
+- **Côté Produit IA en Production (`CU-B` à `CU-E` avec IA runtime)** : copiez `.agents/skills/ai-production-engineering/resources/template_token_policy.json` vers `<projet>/evals/token_policy.json` afin d'activer la cascade **`Tier 0` (`0` token : `Zod`/SQL/cache) -> `Tier 1` (`flash` + `Prompt caching` + `Top-K <= 5`) -> `Tier 2` (`pro` sur signal d'échec uniquement)** et les seuils optimistes de quota (`80 %` repli `Tier 1`, `100 %` repli déterministe `Tier 0`).
+
 ---
 
 ## Étape 1 (`Minute 0 -> 5`) : Préparer la Boîte Étanche du `Projet [X]` (`SOP-00`)
@@ -240,7 +245,7 @@ node "06_ECOSYSTEME/agency-livrables-pro/scripts/verify_deliverables_probe.js" "
   ```
 - **À chaque cas limite IA découvert en exploitation** : ajoutez le cas dans `<projet>/evals/golden_cases.json` puis relancez :
   ```powershell
-  node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+  node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals --strict-tokens
   ```
 
 ---
@@ -251,6 +256,7 @@ node "06_ECOSYSTEME/agency-livrables-pro/scripts/verify_deliverables_probe.js" "
 | :--- | :--- | :--- |
 | `NOT VERIFIED : Dossier au stade SPEC_ONLY (0 fichier executable)` | Le dossier ne contient encore que du Markdown, sans code applicatif. | Lancez le **Prompt Spécial §2.6** puis exécutez `SOP-03` (`/web`, `/saas` ou `/mobile-builder-pro`). |
 | `NOT VERIFIED : Statut Restore Drill non valide` *(ou `> 90 jours`)* | `PRODUCTION_READINESS.md` absent, encore à `NON TESTE`, ou test de restauration trimestriel expiré. | Réalisez un test de restauration sur instance isolée et mettez à jour la date + `Statut Restore Drill : VALIDE` (§4.1). |
+| `NO-GO : Politique optimiste evals/token_policy.json absente` | Un mode IA runtime est contrôlé sous `--strict-tokens` sans contrat de cascade ni bornes de sortie. | Copiez `.agents/skills/ai-production-engineering/resources/template_token_policy.json` vers `<projet>/evals/token_policy.json`, bornez `max_output_tokens` par route et relancez `verify_ai_engineering_probe.js`. |
 | `FAIL : Caractere U+2014 ou U+2013 interdit` | Un tiret cadratin ou demi-cadratin s'est glissé dans un texte ou livrable. | Remplacez-le par un tiret standard `-` (`U+002D`) ou `:` puis relancez `zero_error_gate.js` et `verify_editorial_probe.js`. |
 | `FAIL : Placeholders dynamiques desalignes` | Une traduction `i18n` a omis ou renommé une variable dynamique (`{amount}`, `{{count}}`, `%s`). | Alignez exactement les variables de la clé signalée sur le fichier de langue de référence puis relancez `verify_editorial_probe.js`. |
 | `FAIL : Encodage UTF-8 corrompu (mojibake)` | Un fichier de langue ou d'interface a été ré-encodé en Latin-1/Windows-1252 (`Ã©` au lieu de `é`). | Ré-enregistrez le fichier en `UTF-8 sans BOM`, restaurez les accents français et relancez `verify_editorial_probe.js`. |
