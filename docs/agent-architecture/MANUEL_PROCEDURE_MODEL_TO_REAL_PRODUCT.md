@@ -15,13 +15,15 @@ Ce manuel constitue la **procédure opérationnelle standard unique (Runbook)** 
 
 ### 0.1 Les 5 Familles de Produits Finaux Couvertes par ce Manuel
 
-| Profil | Famille de Produit Final | Cas d'Usage Concrets (`Projet [X]`) | Parcours Associé |
+Chaque famille est outillée au cadrage et à la conception par la fiche correspondante du skill transversal **`.agents/skills/digital-product-blueprint/` (`UDPF`)** :
+
+| Profil | Famille de Produit Final | Cas d'Usage Concrets (`Projet [X]`) | Parcours & Fiche `UDPF` |
 | :---: | :--- | :--- | :--- |
-| **`Profil A`** | **Sites Vitrines & Landing Pages Haute Conversion** | Landing page d'acquisition, site institutionnel, page d'offre événementielle ultra-rapide (`< 500 ms`, bascule optique `20px`, entonnoir 7 temps, `Mode IA : NONE` ou `BUILD_TIME`). | **Parcours 1 (Court)** |
-| **`Profil B`** | **Plateformes Web Dynamiques & E-Commerce** | Site Next.js/Astro administrable, boutique en ligne, réservation, catalogue connecté ou assistant FAQ public encadré par **AI Gateway** (`PUBLIC_READONLY`). | **Parcours 2 (Standard)** |
-| **`Profil C`** | **Logiciels Métiers SaaS, ERP, POS & Portails Multi-Rôles** | Portail client/prestataire `RBAC`, caisse/stock multi-boutiques, CRM/facturation entière `*_int`, base SQL `RLS`, `AuditLog` immuable et RAG privé (*HITL*). | **Parcours 3 (Critique)** |
-| **`Profil D`** | **Applications Mobiles Natives & PWA *Offline-First*** | App iOS / Android (`Expo / React Native`) opérant même sans réseau (`SQLite local` + `SyncQueue`), stockage chiffré `expo-secure-store` et paiement mobile/carte. | **Parcours 3 (Critique)** |
-| **`Profil E`** | **Pipelines d'Automatisation, Data & Agents IA Batch** | Extraction documentaire structurée, connecteurs API/webhooks vérifiés HMAC, traitements batch (`BATCH_WORKFLOW`) et tableaux de bord décisionnels. | **Parcours 3 (Critique)** |
+| **`Profil A`** | **Sites Vitrines & Landing Pages Haute Conversion** | Landing page d'acquisition, site institutionnel, page d'offre événementielle ultra-rapide (`< 500 ms`, bascule optique `20px`, entonnoir 7 temps, `Mode IA : NONE` ou `BUILD_TIME`). | **Parcours 1 (Court)**<br/>`references/profiles/A-vitrine.md` |
+| **`Profil B`** | **Plateformes Web Dynamiques & E-Commerce** | Site Next.js/Astro administrable, boutique en ligne, réservation, catalogue connecté ou assistant FAQ public encadré par **AI Gateway** (`PUBLIC_READONLY`). | **Parcours 2 (Standard)**<br/>`references/profiles/B-transaction.md` |
+| **`Profil C`** | **Logiciels Métiers SaaS, ERP, POS & Portails Multi-Rôles** | Portail client/prestataire `RBAC`, caisse/stock multi-boutiques, CRM/facturation entière `*_int`, base SQL `RLS`, `AuditLog` immuable et RAG privé (*HITL* / `TENANT_RAG_HITL`). | **Parcours 3 (Critique)**<br/>`references/profiles/C-saas.md` |
+| **`Profil D`** | **Applications Mobiles Natives & PWA *Offline-First*** | App iOS / Android (`Expo / React Native`) opérant même sans réseau (`SQLite local` + `SyncQueue`), stockage chiffré `expo-secure-store` et paiement mobile/carte (`OFFLINE_ASYNC_QUEUE`). | **Parcours 3 (Critique)**<br/>`references/profiles/D-offline.md` |
+| **`Profil E`** | **Pipelines d'Automatisation, Data & Agents IA Batch** | Extraction documentaire structurée, connecteurs API/webhooks vérifiés HMAC, traitements batch (`BATCH_WORKFLOW`) et tableaux de bord décisionnels. | **Parcours 3 (Critique)**<br/>`references/profiles/E-automation.md` |
 
 ### 0.2 Les 3 Parcours Opérationnels Proportionnés
 
@@ -77,18 +79,20 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      1. Analyse les intrants métier et la psychologie cible.
      2. Produis les 6 Cahiers des Charges (CCTP, CCAG/PI, CCSE, CCÉditorial, CCGraphique, CCTMA) et initialise .agents/teamwork/HANDOFF.md (<= 150 lignes).
      ```
-   - **Étape `T1.5` (Arbitrage Stack & Architecture IA)** :
+   - **Étape `T1.5` (Triage de Risque `UDPF D1-D9`, Arbitrage Stack & Architecture IA)** :
      ```text
      /plan
-     Exécute /agency-tech-radar sur @[chemin_du_projet_x] :
-     Évalue les 7 critères décisionnels (dont le Critère n°7 d'Ingénierie IA de FICHE_03) et verrouille le Profil Technologique (A à E) ainsi que le Mode IA dans ADR_00_STACK_DECISION.md. Interdiction de tout fine-tuning prématuré.
+     Exécute /agency-tech-radar et le skill digital-product-blueprint (UDPF G0/G1) sur @[chemin_du_projet_x] :
+     1. Qualifie la matrice D1-D9 (en distinguant VERIFIE, OBSERVE, HYPOTHESE et INCONNU) et génère le dossier 01_CADRAGE_ET_STACK/udpf/ (via scaffold.py + assess.py sur les 8 facteurs de risque 0-24 et hard stops).
+     2. Évalue les 7 critères décisionnels (dont le Critère n°7 d'Ingénierie IA de FICHE_03) et verrouille le Profil Technologique (A à E), le Parcours (1 Court, 2 Standard, 3 Critique) ainsi que le Mode IA dans ADR_00_STACK_DECISION.md. Interdiction de tout fine-tuning prématuré.
      ```
 3. **Preuves physiques produites sur disque** :
-   - `01_CADRAGE_ET_STACK/` complet, `.agents/teamwork/HANDOFF.md` (`<= 150` lignes) et `ADR_00_STACK_DECISION.md` mentionnant explicitement :
-     - `PROFIL A`, `PROFIL B`, `PROFIL C`, `PROFIL D` ou `PROFIL E`,
+   - `01_CADRAGE_ET_STACK/` complet (incluant `01_CADRAGE_ET_STACK/udpf/project_assessment.json` et `01_diagnostic.md`), `.agents/teamwork/HANDOFF.md` (`<= 150` lignes) et `ADR_00_STACK_DECISION.md` mentionnant explicitement :
+     - `PROFIL A`, `PROFIL B`, `PROFIL C`, `PROFIL D` ou `PROFIL E` (et son parcours `1`, `2` ou `3`),
      - `Mode IA` : `NONE` (`0/5`), `BUILD_TIME` (`1/5`), `PUBLIC_READONLY` (`2/5`), `TENANT_RAG_HITL` (`3/5`), `OFFLINE_ASYNC_QUEUE` (`4/5`) ou `BATCH_WORKFLOW` (`5/5`).
 4. **Sondes de contrôle déterministes** :
    ```powershell
+   python ".agents/skills/digital-product-blueprint/scripts/assess.py" "<chemin_du_projet_x>/01_CADRAGE_ET_STACK/udpf/project_assessment.json"
    node "06_ECOSYSTEME/agency-cadrage-360/scripts/init_cadrage_probe.js" "<chemin_du_projet_x>"
    node "06_ECOSYSTEME/agency-tech-radar/scripts/verify_tech_radar_probe.js" "<chemin_du_projet_x>"
    node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "<chemin_du_projet_x>"
@@ -113,15 +117,17 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      Exécute /agency-copy-geo-2026 sur @[chemin_du_projet_x] :
      Produis 00_ENTITY_TRUTH.json, 01_CADRAGE_ET_STACK/GLOSSAIRE_EDITORIAL.json (registre tu/vous par surface + table Jargon banni -> Mot simple), public/llms.txt, le balisage JSON-LD @graph et la copie structurée selon l'entonnoir en 7 temps (cadrage prix inversé, accroche <= 12 mots ponctuée d'un point, tandem Double CTA Pilule + Chevron, preuves BLUF logées en SSR dans les tiroirs Bento '+').
      ```
-   - **Volet `T2C` - Schéma de Données, `RLS` & Contrat Front/Back** *(obligatoire pour `Profils B, C, D, E`)* :
+   - **Volet `T2C` - Cartographie Relationnelle `UDPF (G2/G3)`, Schéma de Données, `RLS` & Contrat Front/Back** *(obligatoire pour `Profils B, C, D, E`)* :
      ```text
-     Exécute /agency-data-devops sur @[chemin_du_projet_x] :
-     Fige CONTRAT_DONNEES_FRONT_BACK.md (montants en entiers *_int, zéro flottant financier), le schéma SQL/Prisma avec Row Level Security (RLS) actif par tenant_id et la table immuable AuditLog.
+     Exécute /agency-data-devops et digital-product-blueprint (Gates G2/G3) sur @[chemin_du_projet_x] :
+     1. Formalise le Registre Relationnel (ACTEUR -> ACTION/EVENT -> RESSOURCE -> ETAT sous POLITIQUE/PERMISSION avec identifiants stables ACT-, REL-, DATA-, API-, EVT-, TEST-, en séparant Commande et Événement) dans 01_CADRAGE_ET_STACK/udpf/02_relational_blueprint.md et 05_data_contract.md.
+     2. Fige CONTRAT_DONNEES_FRONT_BACK.md (montants en entiers *_int, zéro flottant financier), le schéma SQL/Prisma avec Row Level Security (RLS) actif par tenant_id et la table immuable AuditLog.
      ```
 3. **Preuves physiques produites sur disque** :
-   - `tokens.json`, `GLOSSAIRE_EDITORIAL.json`, fichiers de copie et `public/llms.txt`, `CONTRAT_DONNEES_FRONT_BACK.md`, `prisma/schema.prisma` ou migrations SQL `RLS` (selon profil).
+   - `tokens.json`, `GLOSSAIRE_EDITORIAL.json`, fichiers de copie et `public/llms.txt`, `01_CADRAGE_ET_STACK/udpf/02_relational_blueprint.md`, `CONTRAT_DONNEES_FRONT_BACK.md`, `prisma/schema.prisma` ou migrations SQL `RLS` (selon profil).
 4. **Sondes de contrôle déterministes** :
    ```powershell
+   python ".agents/skills/digital-product-blueprint/scripts/check_blueprint.py" "<chemin_du_projet_x>"
    node "06_ECOSYSTEME/agency-design-system/scripts/verify_design_system_probe.js" "<chemin_du_projet_x>"
    node "06_ECOSYSTEME/agency-copy-geo-2026/scripts/verify_geo_deliverables.js" "<chemin_du_projet_x>"
    # Pour Profils B à E :
@@ -141,7 +147,7 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
 2. **Actions & Prompts exacts** :
    - **Cadence proportionnée anti-*Context-Collapse* (`Politique Clean Slices 85/15`)** :
      - **`Profils A & B`** : construction directe en **1 passe unique** après le **Stop Gate #2** (`/web-builder-pro` + `frontend-implementation`).
-     - **`Profils C, D & E`** : interdiction de coder l'application d'un seul bloc ; découper `CONTRAT_DONNEES_FRONT_BACK.md` en **3 à 5 Tranches Verticales (*Vertical Slices*)** livrées séquentiellement :
+     - **`Profils C, D & E`** : interdiction de coder l'application d'un seul bloc ; découper `CONTRAT_DONNEES_FRONT_BACK.md` et `02_relational_blueprint.md` en **3 à 5 Tranches Verticales (*Vertical Slices*)** cadrées par le gabarit `.agents/skills/digital-product-blueprint/templates/agent-task.md` (`04_agent_task.md`) et livrées séquentiellement :
        1. *Tranche 1* : Schéma de données, Authentification, `RLS` & permissions `RBAC`,
        2. *Tranche 2* : Référentiels & lectures métier déterministes,
        3. *Tranche 3* : Flux transactionnels (`*_int`), `AuditLog` immuable (`+ SyncQueue` en `Profil D`),
@@ -296,7 +302,7 @@ Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouv
 
 ### 3.1 Fiche `CU-A` : Site Vitrine, Landing Page Haute Conversion & Offre Événementielle (`Profil A`)
 
-- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 1 (Court)** | Commande maître : `/master-web-az`.
+- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 1 (Court)** | Commande maître : `/master-web-az` | Fiche `UDPF` : `.agents/skills/digital-product-blueprint/references/profiles/A-vitrine.md`.
 - **Architecture & Mode IA (`SOP-01`)** :
   - Stack statique ou hybride ultra-rapide (`HTML5/CSS3/JS` modulaire ou `Astro/Vite`, chargement `< 500 ms`), couplée à un pont d'administration léger `/admin` par contrat JSON (`tarifs_phares`, `disponibilite_active`, `bandeau_alerte`).
   - `Mode IA` verrouillé sur `NONE (0/5)` ou `BUILD_TIME (1/5)` : aucun appel LLM direct n'est exposé au visiteur en production.
@@ -323,7 +329,7 @@ Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouv
 
 ### 3.2 Fiche `CU-B` : Plateforme Web Dynamique, E-Commerce, Réservation & FAQ IA Publique (`Profil B`)
 
-- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 2 (Standard)** | Commande maître : `/master-web-az` (profil `Next.js SSR` connecté).
+- **Cible & Emplacement** : `01_SITES_WEB/<nom-projet-x>` | **Parcours 2 (Standard)** | Commande maître : `/master-web-az` (profil `Next.js SSR` connecté) | Fiche `UDPF` : `.agents/skills/digital-product-blueprint/references/profiles/B-transaction.md`.
 - **Architecture & Mode IA (`SOP-01`)** :
   - `Next.js App Router (SSR)` + `PostgreSQL / Supabase` avec `Row Level Security (RLS)` + passerelle de paiement ou d'agenda avec webhooks signés HMAC.
   - `Mode IA` : `NONE (0/5)` ou `PUBLIC_READONLY (2/5)` (assistant public de réponse sur catalogue/FAQ en lecture seule stricte, sans aucun outil d'écriture ou de modification de commande).
@@ -348,7 +354,7 @@ Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouv
 
 ### 3.3 Fiche `CU-C` : Logiciel Métier SaaS, ERP, Caisse POS & Portail Multi-Rôles `RBAC` (`Profil C`)
 
-- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-saas-az`.
+- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-saas-az` | Fiche `UDPF` : `.agents/skills/digital-product-blueprint/references/profiles/C-saas.md`.
 - **Architecture & Mode IA (`SOP-01`)** :
   - `Next.js Fullstack / Node.js TypeScript` + `Prisma` + `PostgreSQL / Supabase` multi-tenant sous `RLS` strict.
   - `Mode IA` : `NONE (0/5)` ou `TENANT_RAG_HITL (3/5)` (assistant métier ou RAG privé filtré par `tenant_id` hors prompt, avec validation humaine *HITL* obligatoire avant toute écriture comptable, modification de statut critique ou envoi client).
@@ -377,7 +383,7 @@ Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouv
 
 ### 3.4 Fiche `CU-D` : Application Mobile Native iOS / Android & PWA *Offline-First* (`Profil D`)
 
-- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-mobile-az`.
+- **Cible & Emplacement** : `05_APPLICATIONS/<nom-projet-x>` | **Parcours 3 (Critique)** | Commande maître : `/master-mobile-az` | Fiche `UDPF` : `.agents/skills/digital-product-blueprint/references/profiles/D-offline.md`.
 - **Architecture & Mode IA (`SOP-01`)** :
   - `Expo / React Native (TypeScript)` + `PWA` compagnon, persistance locale `expo-sqlite / MMKV` + moteur de synchronisation `SyncQueue` vers `Supabase / API REST`.
   - `Mode IA` : `NONE (0/5)` ou `OFFLINE_ASYNC_QUEUE (4/5)` (enregistrement local immédiat hors réseau et enrichissement/traitement IA asynchrone côté serveur dès reprise de connexion).
@@ -406,7 +412,7 @@ Alors que les procédures `SOP-00` à `SOP-06` fixent l'ossature commune de gouv
 
 ### 3.5 Fiche `CU-E` : Pipeline d'Automatisation, Extraction Data & Agent IA Batch (`Profil E`)
 
-- **Cible & Emplacement** : `04_AUTOMATISATION_DATA/<nom-projet-x>` | **Parcours 3 (Critique)** | Chaîne dédiée : `/agency-cadrage-360` -> `/agency-tech-radar` (`Profil E`) -> `/agency-data-devops` + `ai-production-engineering` + `backend-review` + `release-quality-gate`.
+- **Cible & Emplacement** : `04_AUTOMATISATION_DATA/<nom-projet-x>` | **Parcours 3 (Critique)** | Chaîne dédiée : `/agency-cadrage-360` -> `/agency-tech-radar` (`Profil E`) -> `/agency-data-devops` + `ai-production-engineering` + `backend-review` + `release-quality-gate` | Fiche `UDPF` : `.agents/skills/digital-product-blueprint/references/profiles/E-automation.md`.
 - **Architecture & Mode IA (`SOP-01`)** :
   - Services et workers `Node.js / TypeScript` ou `Python`, connecteurs API / Webhooks signés HMAC, files de traitement asynchrones et persistance `PostgreSQL`.
   - `Mode IA` : `BATCH_WORKFLOW (5/5)` pour l'extraction documentaire, la classification ou le rapprochement structuré à grande échelle (ou `NONE` pour un pipeline ETL purement déterministe).

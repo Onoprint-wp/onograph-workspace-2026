@@ -27,6 +27,7 @@ $managedPaths = @(
     ".agents\rules\security.md",
     ".agents\rules\testing.md",
     ".agents\skills\project-audit",
+    ".agents\skills\digital-product-blueprint",
     ".agents\skills\ux-ui-review",
     ".agents\skills\frontend-implementation",
     ".agents\skills\backend-review",

@@ -27,7 +27,7 @@ flowchart TD
 
     subgraph L4["NIVEAU 4 : SHARED CAPABILITIES (Workspace Priority #1)"]
         R["AGENTS.md + .agents/rules/*.md (6 regles modulaires)"]
-        S[".agents/skills/*/SKILL.md (6 skills) + .agents/skills.json"]
+        S[".agents/skills/*/SKILL.md (8 skills) + .agents/skills.json"]
         M["Serveurs MCP actifs + Git (main / share / branch) + DECISIONS.md"]
     end
 
@@ -66,6 +66,11 @@ FORMATION ANTIGRAVITY/
 │       ├── project-audit/
 │       │   ├── SKILL.md
 │       │   └── scripts/audit_workspace.ps1
+│       ├── digital-product-blueprint/
+│       │   ├── SKILL.md
+│       │   ├── references/
+│       │   ├── templates/
+│       │   └── scripts/ (assess.py, scaffold.py, check_blueprint.py)
 │       ├── ux-ui-review/
 │       │   ├── SKILL.md
 │       │   └── resources/template_glossaire_editorial.json
@@ -119,14 +124,15 @@ FORMATION ANTIGRAVITY/
 
 ## 4. Catalogue des Skills Disponibles en Priorité Workspace
 
-### 4.1 Les 7 Skills Transversaux (`.agents/skills/` - Priorité #1)
+### 4.1 Les 8 Skills Transversaux (`.agents/skills/` - Priorité #1)
 1. **`project-audit`** : audit initial en lecture seule d'un dossier projet (inclut `scripts/audit_workspace.ps1`).
-2. **`ux-ui-review`** : audit et conception ergonomique, design tokens, responsive, accessibilité et conformité charte.
-3. **`frontend-implementation`** : architecture de composants, intégration UI sans élément mort, performance et sécurité client.
-4. **`backend-review`** : revue API, schémas de données, RBAC, anti-IDOR, précision comptable et secrets serveur.
-5. **`ai-production-engineering`** : ingénierie IA universelle `MODEL -> REAL PRODUCT` déclinée selon les Profils `A` à `E` (fraîcheur données/RAG, refus du fine-tuning prématuré, AI Gateway/coûts/cache, `trace_id`, anti-Prompt Injection et sonde `scripts/verify_ai_engineering_probe.js`).
-6. **`visual-validation`** : tests parcours et contrôle visuel desktop/mobile via sous-agent `browser` et `chrome-devtools-mcp`.
-7. **`release-quality-gate`** : qualification finale de livraison et vérification structurelle (inclut `scripts/validate_architecture.js`).
+2. **`digital-product-blueprint`** : cadre universel `UDPF` de diagnostic `D1-D9` (`VERIFIE / OBSERVE / HYPOTHESE / INCONNU`), triage de risque (`scripts/assess.py`), cartographie relationnelle (`ACT -> REL -> DATA -> EVT -> TEST`) et gouvernance `Gates G0-G7` pour les Profils `A` à `E` (`Parcours 1 à 3`).
+3. **`ux-ui-review`** : audit et conception ergonomique, design tokens, responsive, accessibilité et conformité charte.
+4. **`frontend-implementation`** : architecture de composants, intégration UI sans élément mort, performance et sécurité client.
+5. **`backend-review`** : revue API, schémas de données, RBAC, anti-IDOR, précision comptable et secrets serveur.
+6. **`ai-production-engineering`** : ingénierie IA universelle `MODEL -> REAL PRODUCT` déclinée selon les Profils `A` à `E` (fraîcheur données/RAG, refus du fine-tuning prématuré, AI Gateway/coûts/cache, `trace_id`, anti-Prompt Injection et sonde `scripts/verify_ai_engineering_probe.js`).
+7. **`visual-validation`** : tests parcours et contrôle visuel desktop/mobile via sous-agent `browser` et `chrome-devtools-mcp`.
+8. **`release-quality-gate`** : qualification finale de livraison et vérification structurelle (inclut `scripts/validate_architecture.js`).
 
 ### 4.2 Skills Métier Exposés via `.agents/skills.json` (Priorité #2)
 - **Les 16 Skills d'usine `06_ECOSYSTEME/`** : `agency-guardrails-zero-error`, `agency-cadrage-360`, `agency-tech-radar`, `agency-design-system`, `agency-copy-geo-2026`, `agency-data-devops`, `web-builder-pro`, `saas-builder-pro`, `mobile-builder-pro`, `web-qa-auditor`, `saas-qa-auditor`, `mobile-qa-auditor`, `agency-livrables-pro`, `master-web-az`, `master-saas-az`, `master-mobile-az`.

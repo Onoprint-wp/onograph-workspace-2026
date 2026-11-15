@@ -14,7 +14,7 @@ Ce document est le **guide opérateur pas-à-pas** destiné au *Human Architect*
 | :--- | :--- |
 | **1. Nouveau `Projet [X]` client qui démarre de zéro** | Suivez dans l'ordre l'**Étape 1** (boîte étanche) puis copiez le prompt correspondant à votre cas (`CU-A` à `CU-E`) à l'**Étape 2**. |
 | **2. Dossier `SPEC_ONLY` existant** *(brief ou cahier des charges Markdown déjà présent, mais `0` code exécutable / statut `NOT VERIFIED`)* | Vérifiez l'isolation à l'**Étape 1.3**, puis utilisez directement le **Prompt Spécial de Reprise `SPEC_ONLY -> REAL PRODUCT` (§2.6)**. |
-| **3. Produit déjà codé à auditer ou faire évoluer sans régression** | Lancez d'abord un audit en lecture seule (`/plan` + `project-audit`), ou utilisez directement la **Recette Spéciale Clarté Éditoriale & `i18n` (§2.7)** pour assainir les textes sans casser le code. |
+| **3. Produit déjà codé à auditer, cartographier ou faire évoluer sans régression** | Lancez d'abord un audit en lecture seule (`/plan` + `project-audit` + `digital-product-blueprint` pour la matrice `D1-D9` et le Registre Relationnel `G2/G3`), ou utilisez directement la **Recette Spéciale Clarté Éditoriale & `i18n` (§2.7)** pour assainir les textes sans casser le code. |
 
 ### 0.2 Mémo des Commandes Rapides Antigravity (`Slash Commands`)
 
@@ -132,9 +132,9 @@ Utilisez ce prompt lorsqu'un dossier contient déjà un plan ou des spécificati
 ```text
 /plan
 Ce dossier @[chemin_du_projet_x] est actuellement au stade SPEC_ONLY (spécifications présentes, 0 code exécutable).
-En suivant MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md :
-1. Audite l'existant sans rien supprimer et identifie sa fiche exacte (CU-A à CU-E).
-2. Complète uniquement les pièces manquantes de SOP-01 et SOP-02 (ADR_00_STACK_DECISION.md, tokens.json, CONTRAT_DONNEES_FRONT_BACK.md) en préservant les règles métier et la charte déjà définies.
+En suivant MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md et le skill digital-product-blueprint (UDPF) :
+1. Audite l'existant sans rien supprimer (distingue VERIFIE, OBSERVE, HYPOTHESE, INCONNU sur les axes D1-D9) et identifie sa fiche exacte (CU-A à CU-E) ainsi que son parcours via scripts/assess.py.
+2. Complète uniquement les pièces manquantes de SOP-01 et SOP-02 (01_CADRAGE_ET_STACK/udpf/, ADR_00_STACK_DECISION.md, tokens.json, 02_relational_blueprint.md et CONTRAT_DONNEES_FRONT_BACK.md) en préservant les règles métier et la charte déjà définies.
 3. Soumets-moi le plan de construction exécutable (SOP-03) pour validation avant de générer le code source.
 ```
 
@@ -157,22 +157,22 @@ Exécute une refonte "Clarté Éditoriale & Gouvernance Durable" (Mode BUILD_TIM
 
 À chaque Stop Gate, l'agent s'arrête et vous présente ses livrables et sorties de sondes. Voici votre check-list de décision en 2 minutes :
 
-### 3.1 Au `STOP GATE #1` (Fin `SOP-01` : Stratégie & Stack)
-Ouvrez `<projet>/01_CADRAGE_ET_STACK/ADR_00_STACK_DECISION.md` et vérifiez 3 points :
-1. Le cas d'usage retenu (`CU-A` à `CU-E`) correspond bien à la complexité réelle du besoin (ni sous-dimensionné, ni sur-ingénieré).
-2. Les tarifs, devises et règles juridiques proviennent bien de vos documents clients (aucun chiffre inventé).
+### 3.1 Au `STOP GATE #1` (Fin `SOP-01` : Stratégie, Triage `UDPF D1-D9` & Stack)
+Ouvrez `<projet>/01_CADRAGE_ET_STACK/ADR_00_STACK_DECISION.md` (ainsi que `01_CADRAGE_ET_STACK/udpf/project_assessment.json` et `01_diagnostic.md`) et vérifiez 3 points :
+1. Le cas d'usage retenu (`CU-A` à `CU-E`) et son parcours (`1 Court`, `2 Standard`, `3 Critique` calculé par `assess.py`) correspondent bien à la complexité et aux risques réels du besoin.
+2. Les tarifs, devises et règles juridiques proviennent bien de vos documents clients (distinction explicite `VERIFIE / OBSERVE / HYPOTHESE / INCONNU`, aucun chiffre inventé).
 3. Si l'IA est utilisée (`Critère n°7 >= 1`), le mode exact et le plafond budgétaire mensuel sont écrits noir sur blanc.
 
 - **Pour autoriser la suite**, répondez dans le chat :
   ```text
-  GO Stop Gate #1 validé. Lance maintenant SOP-02 (fondations T2A, T2B et T2C selon la fiche du projet), exécute les sondes correspondantes et arrête-toi au STOP GATE #2.
+  GO Stop Gate #1 validé. Lance maintenant SOP-02 (fondations T2A, T2B et T2C incluant le Registre Relationnel 02_relational_blueprint.md selon la fiche du projet), exécute les sondes correspondantes et arrête-toi au STOP GATE #2.
   ```
 
-### 3.2 Au `STOP GATE #2` (Fin `SOP-02` : Design, Copy/GEO & Contrat de Données)
+### 3.2 Au `STOP GATE #2` (Fin `SOP-02` : Design, Copy/GEO, Cartographie Relationnelle & Contrat de Données)
 Vérifiez 3 points avant d'autoriser l'écriture du code :
 1. **Identité visuelle (`tokens.json`)** : la charte du client est respectée, le contraste `--text-muted >= 4.5:1` et la Bascule Optique `20px` sont actifs.
 2. **Vérité métier & Clarté éditoriale (`00_ENTITY_TRUTH.json` + `GLOSSAIRE_EDITORIAL.json`)** : l'accroche Hero (`<= 12 mots` avec point final), les preuves, les prix, le pronom d'adresse (`tu`/`vous`) et les remplacements simples sans jargon serveur sont exacts.
-3. **Contrat de données (`CONTRAT_DONNEES_FRONT_BACK.md`, si `CU-B` à `CU-E`)** : tous les montants sont en entiers `*_int`, les politiques `RLS` et `AuditLog` sont définies.
+3. **Cartographie relationnelle & Contrat de données (`02_relational_blueprint.md` + `CONTRAT_DONNEES_FRONT_BACK.md`, si `CU-B` à `CU-E`)** : le registre `ACT -> REL -> DATA -> EVT -> TEST` distingue bien commandes et événements, tous les montants sont en entiers `*_int`, les politiques `RLS` et `AuditLog` sont définies.
 
 - **Pour `CU-A` et `CU-B` (construction directe en 1 passe `SOP-03` -> `SOP-04`)**, répondez :
   ```text

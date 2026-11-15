@@ -10,18 +10,18 @@ Pour le déroulement séquentiel complet de bout en bout (**`SOP-00` à `SOP-06`
 Dès l'ouverture du workspace `d:\BUREAU 2026\FORMATION ANTIGRAVITY` dans Antigravity :
 1. **`AGENTS.md`**, **`.agents/rules/architecture.md`** et **`.agents/rules/security.md`** sont actifs automatiquement à chaque échange.
 2. Les règles **`code-quality.md`** et **`design-system.md`** s'activent automatiquement dès que l'agent lit ou modifie un fichier de code ou d'interface correspondant à leurs motifs `glob`.
-3. Les règles **`collaboration.md`** et **`testing.md`** ainsi que les **26 Skills prioritaires** (les 6 skills de `.agents/skills/` + les 16 skills de `06_ECOSYSTEME/` + les 4 skills `onograph-*` via `.agents/skills.json`) sont chargés à la demande selon votre brief, sans saturer la mémoire.
+3. Les règles **`collaboration.md`** et **`testing.md`** ainsi que les **28 Skills prioritaires** (les 8 skills de `.agents/skills/` + les 16 skills de `06_ECOSYSTEME/` + les 4 skills `onograph-*` via `.agents/skills.json`) sont chargés à la demande selon votre brief, sans saturer la mémoire.
 
 ---
 
 ## 2. Recettes de Lancement par Type de Mission
 
-### Cas A - Auditer ou reprendre un projet existant sans rien casser
+### Cas A - Auditer, qualifier (`D1-D9`) ou cartographier un projet existant sans rien casser
 ```text
 /plan
-Utilise le skill project-audit sur @[dossier-projet-x] :
-1. Dresse l'état technique et fonctionnel actuel sans modifier aucun fichier.
-2. Identifie les risques et propose un plan d'évolution vérifiable.
+Utilise les skills project-audit et digital-product-blueprint sur @[dossier-projet-x] :
+1. Dresse l'état technique, fonctionnel et relationnel actuel (axes D1 à D9 : VERIFIE / OBSERVE / HYPOTHESE / INCONNU) sans modifier aucun fichier métier.
+2. Qualifie le profil (A à E), le parcours de gouvernance (1 à 3 via scripts/assess.py), le Registre Relationnel (ACT -> REL -> DATA -> EVT -> TEST) et propose un plan d'évolution vérifiable.
 ```
 
 ### Cas B - Concevoir ou refondre une interface UX/UI
@@ -85,6 +85,18 @@ node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
 ### Auditer rapidement un sous-dossier projet en lecture seule
 ```powershell
 pwsh -NoProfile -File ".agents/skills/project-audit/scripts/audit_workspace.ps1" -TargetPath "<chemin_du_projet_x>"
+```
+
+### Exécuter l'outillage `digital-product-blueprint` (`UDPF` : Triage `A-E`, Scaffold & Contrôle de Complétude)
+```powershell
+# 1. Initialiser le dossier UDPF dans un projet SOP-00 :
+python ".agents/skills/digital-product-blueprint/scripts/scaffold.py" "Projet [X]" --profiles B,C --output "<chemin_du_projet_x>/01_CADRAGE_ET_STACK/udpf"
+
+# 2. Calculer le triage de risque (0-24) et le parcours recommandé (1 Court, 2 Standard, 3 Critique) :
+python ".agents/skills/digital-product-blueprint/scripts/assess.py" "<chemin_du_projet_x>/01_CADRAGE_ET_STACK/udpf/project_assessment.json"
+
+# 3. Vérifier la complétude structurelle et les placeholders restants :
+python ".agents/skills/digital-product-blueprint/scripts/check_blueprint.py" "<chemin_du_projet_x>"
 ```
 
 ### Vérifier la conformité typographique T0 (`zero_error_gate.js`)

@@ -1,0 +1,16 @@
+{
+  "project": "Projet [X] - SaaS & Offline Hybride (exemple hypothetique)",
+  "profiles": ["C", "D", "E"],
+  "risks": {
+    "business_impact": 3,
+    "data_sensitivity": 2,
+    "money_transactions": 3,
+    "roles_tenants": 3,
+    "external_integrations": 2,
+    "offline_resilience": 3,
+    "ai_autonomy": 2,
+    "regulatory_exposure": 2
+  },
+  "hard_stops": [],
+  "maturity": {"D1": 2, "D2": 1, "D3": 2, "D4": 2, "D5": null, "D6": null, "D7": null, "D8": null, "D9": null}
+}

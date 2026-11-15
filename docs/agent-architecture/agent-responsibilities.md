@@ -39,8 +39,8 @@ Dans Antigravity, les **Agents 01 à 07** constituent des **responsabilités log
 ## 4. Niveau 3 - Les 7 Agents Spécialisés
 
 ### Agent 01 - Product & Business Analyst
-- **Missions** : analyse du besoin, cartographie des personas et parcours utilisateurs, rédaction des spécifications fonctionnelles et définition des critères d'acceptation vérifiables.
-- **Skill associé** : `.agents/skills/project-audit/SKILL.md` (et `agency-cadrage-360` pour un cadrage complet).
+- **Missions** : analyse du besoin, diagnostic sur les 9 axes `D1-D9` (`VERIFIE / OBSERVE / HYPOTHESE / INCONNU`), triage de risque (`assess.py`), cartographie des personas, parcours utilisateurs et relations métier (`ACT -> REL -> DATA -> EVT -> TEST`), rédaction des spécifications fonctionnelles et définition des critères d'acceptation vérifiables.
+- **Skill associé** : `.agents/skills/project-audit/SKILL.md`, `.agents/skills/digital-product-blueprint/SKILL.md` (et `agency-cadrage-360` pour un cadrage complet).
 - **Mécanisme natif privilégié** : exécution directe ou sous-agent `research` (`workspace: "inherit"`, lecture seule) + `notebooklm` si pertinent.
 
 ### Agent 02 - UX/UI & Design System
@@ -54,8 +54,8 @@ Dans Antigravity, les **Agents 01 à 07** constituent des **responsabilités log
 - **Mécanisme natif privilégié** : exécution directe ou travailleur dédié (`define_subagent` avec `EnableWriteTools: true` / `swarm` en mode `workspace: "share"`).
 
 ### Agent 04 - Back-end & Data Engineer
-- **Missions** : conception des API et de la logique métier, modélisation des schémas de données, authentification/RBAC, anti-IDOR, calculs financiers entiers (`XAF`/`EUR`), *Soft Delete* comptable, sécurité des secrets serveur et ingénierie des briques IA serveur (`AI Gateway`, `RAG` sous `RLS`, `trace_id`).
-- **Skill associé** : `.agents/skills/backend-review/SKILL.md`, `.agents/skills/ai-production-engineering/SKILL.md` (et `agency-data-devops` / `saas-builder-pro`).
+- **Missions** : conception des API et de la logique métier, modélisation du Registre Relationnel (`02_relational_blueprint.md`) et des schémas de données, authentification/RBAC, anti-IDOR, calculs financiers entiers (`XAF`/`EUR`), *Soft Delete* comptable, sécurité des secrets serveur et ingénierie des briques IA serveur (`AI Gateway`, `RAG` sous `RLS`, `trace_id`).
+- **Skill associé** : `.agents/skills/backend-review/SKILL.md`, `.agents/skills/digital-product-blueprint/SKILL.md`, `.agents/skills/ai-production-engineering/SKILL.md` (et `agency-data-devops` / `saas-builder-pro`).
 - **Mécanisme natif privilégié** : exécution directe ou travailleur dédié en mode `workspace: "share"` + `firebase-mcp-server` / `stripe` (test) / CLI Prisma ou Supabase.
 
 ### Agent 05 - QA & Security Engineer

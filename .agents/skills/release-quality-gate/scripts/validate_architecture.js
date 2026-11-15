@@ -172,6 +172,7 @@ if (estimatedAlwaysOnTokens > 4000) {
 // 3. Verification .agents/skills/*/SKILL.md
 const expectedSkills = [
   'project-audit',
+  'digital-product-blueprint',
   'ux-ui-review',
   'frontend-implementation',
   'backend-review',
@@ -203,6 +204,16 @@ for (const sName of expectedSkills) {
     warnings.push(`${rel} volumineux (~${estimatedSkillTokens} tokens > 3 500 tokens recommandes par skill)`);
   }
   recordPass(`${rel} valide (${skillBytes} octets, ~${estimatedSkillTokens} tokens)`);
+}
+
+const udpfDir = path.join(rootDir, '.agents', 'skills', 'digital-product-blueprint');
+const udpfScripts = ['assess.py', 'scaffold.py', 'check_blueprint.py'].map((f) =>
+  path.join(udpfDir, 'scripts', f)
+);
+if (udpfScripts.some((p) => !fs.existsSync(p))) {
+  recordFail('Scripts Python UDPF (assess.py, scaffold.py, check_blueprint.py) manquants dans digital-product-blueprint');
+} else {
+  recordPass('Outillage Python UDPF (assess.py, scaffold.py, check_blueprint.py) present et conforme');
 }
 
 const aiProbePath = path.join(rootDir, '.agents', 'skills', 'ai-production-engineering', 'scripts', 'verify_ai_engineering_probe.js');
