@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// verify_production_gate_probe.js - Sonde deterministe Pre-Production (Bloc 06 : Infra x IA)
-// Audite un Projet [X] sur les 4 piliers critiques avant mise en production :
+// verify_production_gate_probe.js - Sonde deterministe Pre-Production (Bloc 06 : Infra x IA + Clean Code 85/15)
+// Audite un Projet [X] sur les piliers critiques avant mise en production :
+// 0. Maturite MODEL -> REAL PRODUCT (rejet SPEC_ONLY) & Hygiene Clean Code 85/15 (modularite <= 300/400 lignes, separation LLM / SQL)
 // 1. JWT & Sessions (anti-decode sans verify, anti-getSession serveur seul, anti-fallback secret, anti-localStorage/AsyncStorage clair)
 // 2. Secrets & Historique Git (scan working tree + git log contre les fuites de cles/secrets)
 // 3. Logs & Redaction (detection de console.log exposant headers/password/token et de fuites error.stack HTTP)
@@ -11,6 +12,7 @@ const { execFileSync } = require('child_process');
 
 const args = process.argv.slice(2);
 const strictProd = args.includes('--strict-prod');
+const strictClean = args.includes('--strict-clean');
 const profileArg = args.find((a) => a.startsWith('--profile='));
 const targetArg = args.find((a) => !a.startsWith('--')) || process.cwd();
 const targetDir = path.resolve(targetArg);
@@ -21,8 +23,17 @@ if (!fs.existsSync(targetDir)) {
 }
 
 const failures = [];
+const warnings = [];
 const notVerified = [];
 const checks = [];
+
+function reportCleanIssue(msg) {
+  if (strictClean) {
+    failures.push(msg);
+  } else {
+    warnings.push(msg);
+  }
+}
 
 const IGNORED_DIRS = new Set([
   '.git',
@@ -68,6 +79,7 @@ const ALL_SCAN_EXTS = new Set([
 
 const INTERNAL_ARCH_PREFIXES = [
   '.agents/',
+  '.github/',
   'docs/agent-architecture/',
   '00_FONDATIONS/',
   '06_ECOSYSTEME/',
@@ -110,7 +122,11 @@ function isSelfProbeScript(relPath) {
 // Detection du Profil Technologique (A -> E)
 let detectedProfile = profileArg ? `PROFIL ${profileArg.split('=')[1].trim().toUpperCase().replace(/^PROFIL\s+/i, '')}` : null;
 
-const adrPath = path.join(targetDir, 'ADR_00_STACK_DECISION.md');
+const adrCandidates = [
+  path.join(targetDir, 'ADR_00_STACK_DECISION.md'),
+  path.join(targetDir, '01_CADRAGE_ET_STACK', 'ADR_00_STACK_DECISION.md'),
+];
+const adrPath = adrCandidates.find((p) => fs.existsSync(p)) || null;
 const prodManifestRoot = path.join(targetDir, 'PRODUCTION_READINESS.md');
 const prodManifestDocs = path.join(targetDir, 'docs', 'PRODUCTION_READINESS.md');
 const prodManifestPath = fs.existsSync(prodManifestRoot)
@@ -119,7 +135,7 @@ const prodManifestPath = fs.existsSync(prodManifestRoot)
   ? prodManifestDocs
   : null;
 
-if (!detectedProfile && fs.existsSync(adrPath)) {
+if (!detectedProfile && adrPath) {
   const adrTxt = fs.readFileSync(adrPath, 'utf8');
   const m = adrTxt.match(/\bPROFIL\s+([A-E])\b/i);
   if (m) detectedProfile = `PROFIL ${m[1].toUpperCase()}`;
@@ -150,8 +166,6 @@ if (!detectedProfile) {
     fs.existsSync(path.join(targetDir, 'supabase'));
   const hasPkg = fs.existsSync(path.join(targetDir, 'package.json'));
 
-  // Si aucun fichier executable n'est encore construit (SPEC_ONLY) ou si package.json est present,
-  // inspecter les cahiers des charges .md pour ne jamais sous-classer un SaaS/Mobile en Profil A
   let specProfileHint = null;
   if (projectExecFiles.length === 0 || hasPkg) {
     for (const sf of projectSpecFiles) {
@@ -180,7 +194,7 @@ if (!detectedProfile) {
   }
 }
 
-checks.push(`[INFO] Profil technologique evalue : ${detectedProfile} (mode ${strictProd ? 'STRICT-PROD' : 'AUDIT'})`);
+checks.push(`[INFO] Profil technologique evalue : ${detectedProfile} (mode ${strictProd ? 'STRICT-PROD' : 'AUDIT'}${strictClean ? ' + STRICT-CLEAN' : ''})`);
 
 // Volet 0 : Verification d'existence d'un produit executable (principe MODEL -> REAL PRODUCT)
 if (projectExecFiles.length === 0) {
@@ -220,6 +234,8 @@ const liveKeyValuesRe = new RegExp(
 
 const sensitiveLogRe = /\bconsole\.(log|info|debug|warn|error)\s*\([^)]*\b(req\.headers|request\.headers|authorization|password|mot_de_passe|jwt_secret|access_token|refresh_token|service_role)\b/i;
 const stackLeakRe = /\b(res\.(?:status\([^)]+\)\.)?json|NextResponse\.json)\s*\([^)]*\b(err|error)\.stack\b/;
+const llmSdkCallRe = /\b(new\s+OpenAI|new\s+Anthropic|GoogleGenerativeAI|generateText\s*\(|generateObject\s*\(|chat\.completions\.create)\b/;
+const directSqlMutationRe = /\b(INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|\.\$executeRaw|\.\$queryRawUnsafe)\b/i;
 
 for (const file of allFiles) {
   const rel = path.relative(targetDir, file);
@@ -230,11 +246,32 @@ for (const file of allFiles) {
   const content = fs.readFileSync(file, 'utf8');
   const isRuntimeCode = RUNTIME_CODE_EXTS.has(ext);
   const normRel = rel.replace(/\\/g, '/');
+  const isInternal = isInternalArchPath(normRel);
+  const isGeneratedOrMinified =
+    /\.(min|generated|bundle)\.[a-z0-9]+$/i.test(base) ||
+    base.endsWith('.d.ts') ||
+    /(^|\/)(migrations|generated|__generated__|vendor)\//i.test(normRel);
+
   const isServerFile =
     isRuntimeCode &&
     (/(^|\/)(api|server|middleware|actions|route|auth|backend)(\/|\.)/i.test(normRel) ||
       normRel.endsWith('middleware.ts') ||
       normRel.endsWith('middleware.js'));
+
+  // Volet 0b : Hygiene Clean Code 85/15 sur le code produit
+  if (isRuntimeCode && !isInternal && !isGeneratedOrMinified) {
+    const lineCount = content.split(/\r?\n/).length;
+    if (lineCount > 400) {
+      reportCleanIssue(
+        `[CLEAN-CODE] Fichier applicatif monolithique (${lineCount} lignes > 400 tolerees, cible <= 300) dans ${rel} : separer le noyau metier pur des adaptateurs I/O`
+      );
+    }
+    if (llmSdkCallRe.test(content) && directSqlMutationRe.test(content)) {
+      reportCleanIssue(
+        `[CLEAN-CODE] Couplage direct appel SDK LLM + mutation SQL brute detecte dans ${rel} : isoler le modele dans un adaptateur AI Gateway hors du noyau metier`
+      );
+    }
+  }
 
   // Volet 1 : JWT
   if (isRuntimeCode) {
@@ -257,7 +294,6 @@ for (const file of allFiles) {
 
   // Volet 2 : Secrets dans les fichiers
   if (base.startsWith('.env') && base !== '.env.example' && base !== '.env.sample' && base !== '.env.template') {
-    // Verifier si ce fichier .env reel est suivi par Git !
     try {
       const tracked = execFileSync('git', ['-C', targetDir, 'ls-files', rel], { stdio: ['ignore', 'pipe', 'ignore'] })
         .toString('utf8')
@@ -350,8 +386,13 @@ if (failures.length === 0) {
   checks.push(`[PASS] Controles statiques JWT, Secrets et Logs conformes sur ${allFiles.length} fichier(s)`);
 }
 
-console.log('=== SONDE PRE-PRODUCTION ONOGRAPH (BLOC 06 : JWT / SECRETS / LOGS / SAUVEGARDES) ===');
+console.log('=== SONDE PRE-PRODUCTION ONOGRAPH (BLOC 06 : JWT / SECRETS / LOGS / SAUVEGARDES / CLEAN-CODE) ===');
 checks.forEach((c) => console.log('  ' + c));
+
+if (warnings.length > 0) {
+  console.log('\nAvertissements Clean Code (85/15) :');
+  warnings.forEach((w) => console.log('  [WARN] ' + w));
+}
 
 if (failures.length > 0) {
   console.error(`\nVERDICT PRE-PROD : FAIL (${failures.length} faille(s) bloquante(s))`);
@@ -366,6 +407,11 @@ if (notVerified.length > 0) {
     console.error('Mode --strict-prod actif : mise en production bloquee tant que les preuves ci-dessus ne sont pas validees.');
     process.exit(1);
   }
+  process.exit(0);
+}
+
+if (warnings.length > 0) {
+  console.log('\nVERDICT PRE-PROD : PASS WITH WARNINGS (Controles critiques valides, points d\'hygiene Clean Code a traiter)');
   process.exit(0);
 }
 

@@ -139,6 +139,16 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
 1. **Entrants requis** :
    - Livrables `T2A`, `T2B` et `T2C` validés au **Stop Gate #2**.
 2. **Actions & Prompts exacts** :
+   - **Cadence proportionnée anti-*Context-Collapse* (`Politique Clean Slices 85/15`)** :
+     - **`Profils A & B`** : construction directe en **1 passe unique** après le **Stop Gate #2** (`/web-builder-pro` + `frontend-implementation`).
+     - **`Profils C, D & E`** : interdiction de coder l'application d'un seul bloc ; découper `CONTRAT_DONNEES_FRONT_BACK.md` en **3 à 5 Tranches Verticales (*Vertical Slices*)** livrées séquentiellement :
+       1. *Tranche 1* : Schéma de données, Authentification, `RLS` & permissions `RBAC`,
+       2. *Tranche 2* : Référentiels & lectures métier déterministes,
+       3. *Tranche 3* : Flux transactionnels (`*_int`), `AuditLog` immuable (`+ SyncQueue` en `Profil D`),
+       4. *Tranche 4* : Adaptateur `AI Gateway` + `evals/golden_cases.json` + `evals/token_policy.json` (si `Critère n°7 >= 1`).
+       Chaque tranche valide sa compilation, ses tests unitaires sur le noyau pur et un commit Git ciblé avant d'exécuter `/compact`.
+   - **Architecture `Clean Code 85/15` obligatoire** :
+     - Séparer physiquement le **Noyau Métier Pur (`85 %`, `domain/`)** `100 %` déterministe et testable hors réseau des **Adaptateurs I/O & IA (`15 %`, `adapters/`)**, avec clauses de garde plates (*early return*), *Rule of Three* et cible **`<= 300` lignes par fichier applicatif** (hors migrations et types générés).
    - Choisir le constructeur correspondant au profil verrouillé :
      - `Profil A / B` : `/web-builder-pro` (+ `frontend-implementation`)
      - `Profil C` : `/saas-builder-pro` (+ `frontend-implementation` & `backend-review` en mode `workspace: "share"` sur périmètres disjoints)
@@ -181,8 +191,8 @@ Chaque procédure applique la règle invariable des **5 éléments** : `Entrants
      node "06_ECOSYSTEME/web-qa-auditor/scripts/universal_web_probe.js" "<chemin_du_projet_x>"
      # (ou universal_saas_probe.js / universal_mobile_probe.js selon le profil)
 
-     # 2. Sonde d'ingénierie IA (obligatoire avec --require-evals dès que Critère n°7 >= 1) :
-     node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals
+     # 2. Sonde d'ingénierie IA (obligatoire avec --require-evals --strict-tokens dès que Critère n°7 >= 1 en mode runtime) :
+     node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet_x>" --require-evals --strict-tokens
      ```
 3. **Preuves physiques produites sur disque** :
    - Captures d'écran Desktop & Mobile vérifiées, suites de tests unitaires/E2E et rapport d'évaluation IA au vert.

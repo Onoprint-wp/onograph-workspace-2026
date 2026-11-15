@@ -18,6 +18,9 @@ Procédure d'ingénierie et de revue serveur garantissant l'intégrité des donn
 2. **Précision financière et traçabilité comptable** :
    - Stocker et calculer tous les montants monétaires (`XAF / FCFA`, `EUR`, TVA, acomptes, remises) en **entiers stricts** (`Int` ou `BigInt`) avec arrondi explicite.
    - Appliquer un *Soft Delete* (`deletedAt`, statut d'annulation) et un journal `AuditLog` sur toute entité contractuelle, comptable ou d'inventaire.
+3. **Frontière `85 % Noyau Métier Pur` / `15 % Adaptateurs I/O & IA` (`Clean Code`)** :
+   - Isoler les calculs, transitions d'état et règles métiers dans des fonctions pures (`domain/`) testables sans base de données ni clé API, avec clauses de garde plates (*early return*) et fichiers serveur maintenus `<= 300` lignes hors schémas générés.
+   - Ne jamais mélanger un appel SDK LLM et une écriture SQL directe dans la même fonction : confiner l'IA derrière un adaptateur `AI Gateway` validé par schéma (`Zod`/`Pydantic`).
 
 ## 2. Sécurité des API, Authentification & Autorisation (RBAC)
 1. **Validation systématique des entrées** :

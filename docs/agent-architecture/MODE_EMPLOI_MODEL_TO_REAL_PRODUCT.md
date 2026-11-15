@@ -174,11 +174,15 @@ Vérifiez 3 points avant d'autoriser l'écriture du code :
 2. **Vérité métier & Clarté éditoriale (`00_ENTITY_TRUTH.json` + `GLOSSAIRE_EDITORIAL.json`)** : l'accroche Hero (`<= 12 mots` avec point final), les preuves, les prix, le pronom d'adresse (`tu`/`vous`) et les remplacements simples sans jargon serveur sont exacts.
 3. **Contrat de données (`CONTRAT_DONNEES_FRONT_BACK.md`, si `CU-B` à `CU-E`)** : tous les montants sont en entiers `*_int`, les politiques `RLS` et `AuditLog` sont définies.
 
-- **Pour lancer la construction et la recette complète (`SOP-03` -> `SOP-04`)**, répondez :
+- **Pour `CU-A` et `CU-B` (construction directe en 1 passe `SOP-03` -> `SOP-04`)**, répondez :
   ```text
-  GO Stop Gate #2 validé. Exécute maintenant SOP-03 (construction du code exécutable réel) puis SOP-04 (audit QA, validation navigateur Desktop 1440x900 & Mobile 390x844 et sondes déterministes). Présente-moi les preuves complètes avant SOP-05.
+  GO Stop Gate #2 validé. Exécute maintenant SOP-03 en 1 passe propre (frontière Clean Code 85/15, fichiers <= 300 lignes) puis SOP-04 (audit QA, validation navigateur Desktop 1440x900 & Mobile 390x844 et sondes déterministes). Présente-moi les preuves complètes avant SOP-05.
   ```
-  *(Astuce : si la conversation est déjà longue à ce stade, tapez d'abord `/compact` avant d'envoyer ce message).*
+- **Pour `CU-C`, `CU-D` et `CU-E` (construction par Tranches Verticales sans dérive de contexte)**, répondez :
+  ```text
+  GO Stop Gate #2 validé. Découpe maintenant SOP-03 en 3 à 5 Tranches Verticales (1. Auth/RLS/RBAC -> 2. Référentiels -> 3. Flux *_int & AuditLog/SyncQueue -> 4. AI Gateway + evals/ si applicable), en respectant la frontière Noyau Pur 85% / Adaptateurs 15% (fichiers <= 300 lignes). Exécute d'abord la Tranche 1 (code + tests unitaires + build) et arrête-toi pour commit et /compact avant la Tranche 2.
+  ```
+  *(Astuce : tapez `/compact` avant d'envoyer ce message et après chaque tranche validée).*
 
 ### 3.3 Comment réagir si l'agent s'arrête pendant `SOP-03` ou `SOP-04` ?
 Deux cas normaux de sécurité peuvent demander votre arbitrage :

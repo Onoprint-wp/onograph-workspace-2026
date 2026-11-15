@@ -227,12 +227,21 @@ if (!fs.existsSync(aiProbePath) || !fs.existsSync(goldenEvalsTplPath) || !fs.exi
 
 const prodProbePath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'scripts', 'verify_production_gate_probe.js');
 const prodTplPath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'resources', 'template_production_readiness.md');
-if (!fs.existsSync(prodProbePath) || !fs.existsSync(prodTplPath)) {
-  recordFail('Sonde verify_production_gate_probe.js ou template_production_readiness.md manquant dans release-quality-gate');
+const ciTplPath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'resources', 'template_github_ci_quality_gate.yml');
+const ciWorkflowPath = path.join(rootDir, '.github', 'workflows', 'onograph-quality-gate.yml');
+if (!fs.existsSync(prodProbePath) || !fs.existsSync(prodTplPath) || !fs.existsSync(ciTplPath)) {
+  recordFail('Sonde verify_production_gate_probe.js, template_production_readiness.md ou template_github_ci_quality_gate.yml manquant dans release-quality-gate');
 } else {
   checkHygiene('.agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js', fs.readFileSync(prodProbePath, 'utf8'));
   checkHygiene('.agents/skills/release-quality-gate/resources/template_production_readiness.md', fs.readFileSync(prodTplPath, 'utf8'));
-  recordPass('Sonde verify_production_gate_probe.js + template_production_readiness.md valides');
+  checkHygiene('.agents/skills/release-quality-gate/resources/template_github_ci_quality_gate.yml', fs.readFileSync(ciTplPath, 'utf8'));
+  recordPass('Sonde verify_production_gate_probe.js + templates production_readiness & github_ci valides');
+}
+if (!fs.existsSync(ciWorkflowPath)) {
+  warnings.push('.github/workflows/onograph-quality-gate.yml absent (pipeline Zero-Trust CI recommande)');
+} else {
+  checkHygiene('.github/workflows/onograph-quality-gate.yml', fs.readFileSync(ciWorkflowPath, 'utf8'));
+  recordPass('.github/workflows/onograph-quality-gate.yml actif et conforme');
 }
 
 const editorialProbePath = path.join(rootDir, '.agents', 'skills', 'release-quality-gate', 'scripts', 'verify_editorial_probe.js');
@@ -263,15 +272,21 @@ if (!fs.existsSync(skillsJsonPath)) {
       recordFail('.agents/skills.json : tableau "entries" manquant');
     } else {
       let resolvedCount = 0;
+      const isHeadlessCi = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
       for (const entry of parsed.entries) {
         let p = entry.path;
+        const isExternalHostEntry = p.startsWith('~/') || path.isAbsolute(p);
         if (p.startsWith('~/')) {
           p = path.join(os.homedir(), p.slice(2));
         } else if (!path.isAbsolute(p)) {
           p = path.join(rootDir, p);
         }
         if (!fs.existsSync(p)) {
-          recordFail(`.agents/skills.json : chemin introuvable '${entry.path}' -> ${p}`);
+          if (isHeadlessCi && isExternalHostEntry) {
+            // Sur un runner CI ephemere, les dossiers locaux d'IDE (~/.gemini/...) sont absents par nature
+          } else {
+            recordFail(`.agents/skills.json : chemin introuvable '${entry.path}' -> ${p}`);
+          }
         } else {
           resolvedCount++;
           if (Array.isArray(entry.include_only)) {

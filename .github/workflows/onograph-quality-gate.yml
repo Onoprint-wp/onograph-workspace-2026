@@ -1,0 +1,97 @@
+name: ONOGRAPH Quality Gate (MODEL -> REAL PRODUCT)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Sondes Deterministes DevSecOps, Clean Code 85/15 & LLMOps (0 Token)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (avec historique pour scan git log)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 1. Validation Architecture Agentique ONOGRAPH v1.0
+        run: node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
+
+      - name: 2. Garde-fou Constitutionnel Zero-Erreur (si 06_ECOSYSTEME present)
+        run: |
+          if [ -f "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" ]; then
+            node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "."
+          fi
+
+      - name: 3. Audit Zero-Trust des Projets Actifs (Securite, Clean Code 85/15, Editorial, LLMOps & Build)
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECTS=()
+
+          for container in "01_SITES_WEB" "04_AUTOMATISATION_DATA" "05_APPLICATIONS"; do
+            if [ -d "$container" ]; then
+              for dir in "$container"/*; do
+                [ -d "$dir" ] || continue
+                if [ -f "$dir/.onograph-training-sample" ]; then
+                  echo "[INFO] Cas d'ecole ignore en CI : $dir"
+                  continue
+                fi
+                non_keep=$(find "$dir" -mindepth 1 -maxdepth 1 ! -name ".gitkeep" | wc -l)
+                if [ "$non_keep" -gt 0 ]; then
+                  PROJECTS+=("$dir")
+                fi
+              done
+            fi
+          done
+
+          if [ "${#PROJECTS[@]}" -eq 0 ] && [ ! -d "00_FONDATIONS" ] && [ ! -f ".onograph-training-sample" ]; then
+            product_entries=$(find . -mindepth 1 -maxdepth 1 \
+              ! -name ".git" ! -name ".github" ! -name ".agents" ! -name "docs" \
+              ! -name "AGENTS.md" ! -name "README.md" ! -name ".gitignore" | wc -l)
+            if [ "$product_entries" -gt 0 ]; then
+              PROJECTS+=(".")
+            fi
+          fi
+
+          if [ "${#PROJECTS[@]}" -eq 0 ]; then
+            echo "[PASS] Aucun projet client actif hors cas d'ecole a auditer sur ce commit."
+            exit 0
+          fi
+
+          for proj in "${PROJECTS[@]}"; do
+            echo "================================================================"
+            echo ">>> AUDIT ZERO-TRUST CI : $proj"
+            echo "================================================================"
+            node ".agents/skills/release-quality-gate/scripts/verify_production_gate_probe.js" "$proj"
+            node ".agents/skills/release-quality-gate/scripts/verify_editorial_probe.js" "$proj"
+
+            if [ -f "$proj/evals/golden_cases.json" ] || [ -f "$proj/evals/token_policy.json" ]; then
+              node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "$proj" --require-evals --strict-tokens
+            else
+              node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "$proj"
+            fi
+
+            if [ -f "$proj/package.json" ]; then
+              echo ">>> Build & Tests deterministes ($proj)"
+              pushd "$proj" > /dev/null
+              if [ -f "package-lock.json" ]; then
+                npm ci
+              else
+                npm install --no-audit --no-fund
+              fi
+              npm test --if-present
+              npm run build --if-present
+              popd > /dev/null
+            fi
+          done

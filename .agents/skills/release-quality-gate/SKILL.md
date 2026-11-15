@@ -29,19 +29,22 @@ Procédure obligatoire de clôture garantissant qu'aucune livraison ni mise en p
    ```
 3. **Si le projet embarque un composant IA (`Critère n°7 >= 1`)** :
    ```powershell
-   node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet>" --require-evals
+   node ".agents/skills/ai-production-engineering/scripts/verify_ai_engineering_probe.js" "<chemin_du_projet>" --require-evals --strict-tokens
    ```
 4. **Sur tout `Projet [X]` doté d'interfaces utilisateur, de dictionnaires `i18n` ou de notifications clients (`Profils A à D`)** :
    ```powershell
    node ".agents/skills/release-quality-gate/scripts/verify_editorial_probe.js" "<chemin_du_projet>"
    ```
+5. **Pipeline `Zero-Trust CI` automatique (`GitOps`)** :
+   - S'assurer que `.github/workflows/onograph-quality-gate.yml` (issu de `resources/template_github_ci_quality_gate.yml`) est présent afin d'exécuter automatiquement ces sondes à `0` token LLM à chaque `push` ou `Pull Request`.
 
 ---
 
 ## 2. Grille Pré-Production `Bloc 06 : Infra x IA` (Pilier 0 + 4 Piliers Obligatoires)
 
-### Pilier 0 - Maturité `MODEL -> REAL PRODUCT` & Profil Réel (`A` à `E`)
+### Pilier 0 - Maturité `MODEL -> REAL PRODUCT`, Profil Réel (`A` à `E`) & Frontière `85/15`
 - **Une spécification n'est jamais un produit livré** : tout dossier ne contenant que des fichiers `.md` de cadrage (`0` fichier applicatif exécutable `.html`, `.js/.ts/.tsx`, `.py`, `.sql`, `.prisma`) retourne obligatoirement **`NOT VERIFIED` (`Stade SPECIFICATION uniquement`)** et ne peut jamais recevoir un faux `PASS`.
+- **Hygiène `Clean Code 85/15`** : les fichiers applicatifs respectent la séparation entre `Noyau Métier Pur` (`domain/`) et `Adaptateurs I/O & IA` (`<= 300` lignes cible ; alerte au-delà de `400` lignes ou en cas de couplage direct SDK LLM + mutation SQL brute, bloquante sous `--strict-clean`).
 - Tout dossier situé sous `05_APPLICATIONS/` ou mentionnant `SaaS / RBAC / Multi-Rôles / ERP / POS` est évalué au minimum en **`Profil C`** (jamais rétrogradé par défaut en `Profil A` faute de `package.json`).
 
 ### Pilier A - `JWT` & Propagation d'Identité

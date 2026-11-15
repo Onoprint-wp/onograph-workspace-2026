@@ -18,9 +18,9 @@ Procédure d'ingénierie front-end orientée maintenabilité, performance et fid
 
 ## 2. Règles d'Implémentation
 
-1. **Composants modulaires et typés** :
-   - Découper les vues complexes en composants à responsabilité unique avec interfaces/props explicites.
-   - Séparer la logique d'accès aux données de la couche de présentation pure.
+1. **Composants modulaires, typés et bornés (`Clean Code`)** :
+   - Découper les vues complexes en composants à responsabilité unique avec interfaces/props explicites (`<= 300` lignes par fichier composant ou hook ; extraire dès dépassement).
+   - Séparer strictement la logique pure de formatage/état, l'accès réseau/API et la couche de présentation visuelle (clauses de garde plates *early return*, *Rule of Three* avant factorisation).
 2. **Intégrité fonctionnelle (Zéro élément mort)** :
    - Chaque bouton, lien, filtre, modale et formulaire doit être fonctionnel et raccordé à une action réelle ou à un retour explicite.
    - Valider les champs côté client (formats, champs requis) tout en conservant la gestion des erreurs renvoyées par le serveur.

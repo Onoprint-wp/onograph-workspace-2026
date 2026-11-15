@@ -33,6 +33,7 @@ $managedPaths = @(
     ".agents\skills\ai-production-engineering",
     ".agents\skills\visual-validation",
     ".agents\skills\release-quality-gate",
+    ".github\workflows\onograph-quality-gate.yml",
     "docs\agent-architecture"
 )
 
@@ -59,7 +60,7 @@ foreach ($rel in $managedPaths) {
 }
 
 if (-not $DryRun) {
-    foreach ($emptyCandidate in @(".agents\rules", ".agents\skills", ".agents\scripts", ".agents", "docs")) {
+    foreach ($emptyCandidate in @(".agents\rules", ".agents\skills", ".agents\scripts", ".agents", ".github\workflows", ".github", "docs")) {
         $p = Join-Path $wsRoot $emptyCandidate
         if ((Test-Path -LiteralPath $p) -and ((Get-ChildItem -LiteralPath $p -Force).Count -eq 0)) {
             Remove-Item -LiteralPath $p -Force

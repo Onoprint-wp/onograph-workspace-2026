@@ -6,10 +6,16 @@ description: "Standards d'ingénierie logicielle, qualité de code, précision f
 
 # Qualité de Code & Ingénierie Logicielle
 
-## 1. Architecture Modulaire et Sobriété Technique
+## 1. Architecture Modulaire, Frontière `85/15` et Sobriété Technique
 - Respecter la stack, le gestionnaire de paquets et les conventions de nommage déjà présents dans le projet ciblé.
-- Réutiliser les composants, utilitaires et types existants avant d'en créer de nouveaux.
-- N'introduire aucune dépendance externe superflue lorsqu'une API standard du langage ou du framework couvre le besoin.
+- **Cloisonnement `85 % Noyau Métier Pur` / `15 % Adaptateurs I/O & IA`** :
+  - Isoler les calculs monétaires (`*_int`), taxes, statuts métiers et règles `RBAC` dans des **fonctions pures déterministes** (`domain/`), sans appel SQL, HTTP, UI ni SDK LLM, couvertes par des tests unitaires rapides.
+  - Confiner tout appel de modèle derrière un adaptateur serveur unique (`AI Gateway`), recevant `<untrusted_data>` et renvoyant un objet validé par schéma strict (`Zod`/`Pydantic`) ou une abstention explicite.
+- **Lisibilité, clauses de garde et taille des fichiers** :
+  - Privilégier un flux linéaire par clauses de garde (*early return*, maximum 3 niveaux d'indentation) et nommer explicitement les unités (`total_ttc_xaf_int`, `expires_at_utc`).
+  - Appliquer la *Rule of Three* : éviter toute abstraction partagée prématurée avant 3 occurrences réelles stabilisées.
+  - Viser **`<= 300` lignes par fichier applicatif** (hors migrations, schémas/types générés et données statiques) pour préserver des lectures chirurgicales économes en tokens et éviter les conflits Git en `/teamwork`.
+- Réutiliser les composants, utilitaires et types existants avant d'en créer de nouveaux, et n'introduire aucune dépendance externe superflue lorsqu'une API standard couvre le besoin.
 - Interdire les éléments inachevés dans un livrable déclaré prêt : aucun lien mort (`href="#"`), gestionnaire vide, donnée factice (`Lorem Ipsum`, `John Doe`, `example.com`) ni marqueur `TODO` oublié sur un flux critique.
 
 ## 2. Robustesse, Typage et Précision Financière

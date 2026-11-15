@@ -243,6 +243,9 @@ if (-not $isMonthly) {
         } elseif ($prodText -match "VERDICT PRE-PROD\s*:\s*NOT VERIFIED") {
             $prodStatus = "NOT VERIFIED"
             $globalNotVerified.Add("${relName} [${profil}] : prerequis Pre-Production en attente (PRODUCTION_READINESS / Restore Drill)")
+        } elseif ($prodText -match "VERDICT PRE-PROD\s*:\s*PASS WITH WARNINGS") {
+            $prodStatus = "PASS WITH WARNINGS"
+            $globalWarnings.Add("${relName} [${profil}] : avertissements d'hygiene Clean Code 85/15 detectes par verify_production_gate_probe.js")
         }
 
         # Verification de l'anciennete du dernier Restore Drill si renseigne
