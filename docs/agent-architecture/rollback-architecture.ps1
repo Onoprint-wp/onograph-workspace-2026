@@ -17,6 +17,7 @@ $wsRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 $managedPaths = @(
     "AGENTS.md",
+    ".agents\package.json",
     ".agents\hooks.json",
     ".agents\scripts\pre_tool_guard.js",
     ".agents\skills.json",

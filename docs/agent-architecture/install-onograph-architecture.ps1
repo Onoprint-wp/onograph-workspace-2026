@@ -38,6 +38,7 @@ if (-not $DryRun -and -not (Test-Path -LiteralPath $TargetWorkspace)) {
 
 $filesToDeploy = @(
     "AGENTS.md",
+    ".agents\package.json",
     ".agents\hooks.json",
     ".agents\scripts\pre_tool_guard.js",
     ".agents\rules\architecture.md",
