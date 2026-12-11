@@ -122,3 +122,21 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
      3. **Résolution minimale** : **`300 DPI`** à l'échelle `1:1`.
      4. **Vectorisation obligatoire** : Tous les logos et textes convertis en courbes (*Outlines*) avant envoi au traceur, et `0` caractère `> U+25FF` dans les flux thermiques `80mm` / PDF `A4`.
 5. **Critères d'Acceptation (*DoD*)** : Table CMJN/Pantone complète, 4 règles print (`3mm`/`4mm`/`300 DPI`/Outlines) et gabarit Phygital QR verrouillés.
+
+---
+
+### 🎬 Sous-Agent 7 (SA7) - Studio `Nano Banana` (7 Blocs), Packaging 3D, Narration `Flow / Veo 3` & Motion `Remotion`
+
+1. **Objectif Métier** : Standardiser la production d'images IA, de simulations packaging 3D et de séquences vidéo (cinématographiques ou motion design) sur les filières `Stage-Gate` 1, 2, 3 et 6, avec zéro défaut prépresse ni risque de propriété intellectuelle OAPI.
+2. **Ressources & Outils Déterministes** :
+   - Référentiel : `resources/nano_banana_veo3_presets.json`.
+   - Validateur Python : `scripts/validate_creative_and_prepress.py`.
+   - Contrôleur Stage-Gate 4 sorties : `../_shared_stage_gates/scripts/init_and_verify_4outputs.py`.
+3. **Protocole Industriel en 4 Règles** :
+   - **Grammaire Obligatoire `Nano Banana` en 7 Blocs** : Tout brief envoyé à `image-generator` structure explicitement : `1. Type de plan/cadrage`, `2. Sujet & détails distinctifs`, `3. Mouvement/action`, `4. Décor & contexte`, `5. Lumière & ambiance`, `6. Style visuel & ratio` (`1:1`, `4:5`, `16:9`, `9:16`), `7. Contraintes & exclusions négatives` (+ protocoles *Édition ciblée* et *Multi-vues cohérentes*).
+   - **Règle OAPI & Contraste Chromatique** : L'image matricielle IA est cantonnée aux *moodboards*, illustrations éditoriales et *mockups 3D* ; tout logotype officiel est livré en **tracé vectoriel original maîtrisé** (`SVG` / courbes *Outlines*). Sur tout bouton ou aplat jaune/or (`#E7C02F`, `#FFCA00`, `#FFD633`, `#F4CE46`), imposer une encre sombre (`#030A13`, `#1C1C1B`, `#282C35`) et proscrire tout texte blanc/clair.
+   - **Filière Packaging 3D & Signalétique (`Stage-Gate` Colonne 6)** : `Brief réglementaire` -> `Gabarit technique à plat (dieline)` -> `Design vectoriel à plat` -> `Mockup 3D multi-angles (< 500 Ko)` -> **`Stop Gate` client** -> `Validation prépresse imprimeur (PDF/X-1a FOGRA39, 300 DPI, Bleed 3 mm)` -> `BAT scellé SHA-256`.
+   - **Double Pipeline Vidéo (`Flow / Veo 3` + `Remotion`)** :
+     - *Narration cinématographique (`Flow / Veo 3`)* : figer d'abord les planches statiques de référence (cohérence visuelle début-milieu-fin, respect strict des règles anti-deepfake) avant génération vidéo ;
+     - *Motion design typographique & Reels/Shorts corporate* : compilation locale `.mp4` `60 fps` via `Remotion` à partir de `tokens.json`.
+4. **Critères d'Acceptation (*DoD*)** : `python scripts/validate_creative_and_prepress.py --self-test` retourne `Exit Code: 0`.

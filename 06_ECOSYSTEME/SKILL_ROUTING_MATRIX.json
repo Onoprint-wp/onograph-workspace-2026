@@ -1,0 +1,29 @@
+{
+  "version": "2.1.0",
+  "principle": "1_business_intent_equals_1_canonical_skill",
+  "model_tiering_policy": {
+    "0_token": "Scripts Python/Node/PowerShell deterministes pour calculs entiers, compression, prepresse et sondes QA",
+    "flash": "Sous-agent browser, collecte veille RSS et pre-extraction structuree",
+    "pro": "Orchestration principale, raisonnement strategique, architecture code et redaction finale"
+  },
+  "skills": [
+    { "id": "agency-guardrails-zero-error", "domain": "F0_CONSTITUTION", "tier": "0_token", "probe": "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" },
+    { "id": "agency-cadrage-360", "domain": "F1_INTELLIGENCE", "tier": "pro", "probe": "06_ECOSYSTEME/agency-cadrage-360/scripts/init_cadrage_probe.js" },
+    { "id": "agency-tech-radar", "domain": "F1_INTELLIGENCE", "tier": "pro", "probe": "06_ECOSYSTEME/agency-tech-radar/scripts/verify_tech_radar_probe.js" },
+    { "id": "agency-business-plan-and-studies", "domain": "F1_INTELLIGENCE", "tier": "pro+0_token", "probe": "06_ECOSYSTEME/agency-business-plan-and-studies/scripts/build_financial_model_xaf.py" },
+    { "id": "agency-design-system", "domain": "F2_CREATIVE_PREPRESS", "tier": "pro+0_token", "probe": "06_ECOSYSTEME/agency-design-system/scripts/validate_creative_and_prepress.py" },
+    { "id": "agency-whitepaper-triz", "domain": "F2_CREATIVE_PREPRESS", "tier": "pro+0_token", "probe": "06_ECOSYSTEME/agency-whitepaper-triz/scripts/verify_whitepaper_quality.py" },
+    { "id": "agency-copy-geo-2026", "domain": "F3_OMNICANAL_GROWTH", "tier": "pro+flash+0_token", "probe": "06_ECOSYSTEME/agency-copy-geo-2026/scripts/omnicanal_bridge_and_utm.py" },
+    { "id": "agency-data-devops", "domain": "F4_CORE_PLATFORM", "tier": "pro", "probe": "06_ECOSYSTEME/agency-data-devops/scripts/verify_data_devops_probe.js" },
+    { "id": "web-builder-pro", "domain": "F4_CORE_PLATFORM", "tier": "pro", "probe": "06_ECOSYSTEME/web-builder-pro/scripts/verify_web_build_probe.js" },
+    { "id": "saas-builder-pro", "domain": "F4_CORE_PLATFORM", "tier": "pro", "probe": "06_ECOSYSTEME/saas-builder-pro/scripts/verify_saas_build_probe.js" },
+    { "id": "mobile-builder-pro", "domain": "F4_CORE_PLATFORM", "tier": "pro", "probe": "06_ECOSYSTEME/mobile-builder-pro/scripts/verify_mobile_build_probe.js" },
+    { "id": "web-qa-auditor", "domain": "F6_GOVERNANCE_QA", "tier": "flash+0_token", "probe": "06_ECOSYSTEME/web-qa-auditor/scripts/universal_web_probe.js" },
+    { "id": "saas-qa-auditor", "domain": "F6_GOVERNANCE_QA", "tier": "flash+0_token", "probe": "06_ECOSYSTEME/saas-qa-auditor/scripts/universal_saas_probe.js" },
+    { "id": "mobile-qa-auditor", "domain": "F6_GOVERNANCE_QA", "tier": "flash+0_token", "probe": "06_ECOSYSTEME/mobile-qa-auditor/scripts/universal_mobile_probe.js" },
+    { "id": "agency-livrables-pro", "domain": "F6_GOVERNANCE_QA", "tier": "pro+0_token", "probe": "06_ECOSYSTEME/agency-livrables-pro/scripts/verify_deliverables_probe.js" },
+    { "id": "master-web-az", "domain": "MASTER_PIPELINE", "tier": "pro", "probe": "06_ECOSYSTEME/master-web-az/scripts/master_web_pipeline_probe.js" },
+    { "id": "master-saas-az", "domain": "MASTER_PIPELINE", "tier": "pro", "probe": "06_ECOSYSTEME/master-saas-az/scripts/master_saas_pipeline_probe.js" },
+    { "id": "master-mobile-az", "domain": "MASTER_PIPELINE", "tier": "pro", "probe": "06_ECOSYSTEME/master-mobile-az/scripts/master_mobile_pipeline_probe.js" }
+  ]
+}

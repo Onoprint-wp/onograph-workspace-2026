@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.1.0",
+  "usage": "Terminologie bilingue FR/EN homologuee pour appels d'offres, rapports, devis, cybersecurite et kits HCD en zone CEMAC et Europe B2B.",
+  "terms": [
+    { "domain": "FISCAL_OHADA", "fr": "Taxe sur la Valeur Ajoutée (TVA 19,25 %)", "en": "Value Added Tax (VAT 19.25%)", "forbidden_en": ["TVA tax"] },
+    { "domain": "FISCAL_OHADA", "fr": "Précompte / Acompte sur Impôt sur le Revenu (AIR 5,50 %)", "en": "Withholding Income Tax Instalment (AIR 5.50%)", "forbidden_en": ["Advance tax deposit"] },
+    { "domain": "FISCAL_OHADA", "fr": "Autoliquidation de la TVA (Export B2B UE)", "en": "VAT Reverse Charge (EU B2B Export)", "forbidden_en": ["Self-liquidation VAT"] },
+    { "domain": "FISCAL_OHADA", "fr": "Procès-Verbal de Recette Définitive", "en": "Final Acceptance Certificate (Sign-off Protocol)", "forbidden_en": ["Verbal Process"] },
+    { "domain": "FISCAL_OHADA", "fr": "Clause de réserve de propriété intellectuelle", "en": "Intellectual Property Retention of Title Clause", "forbidden_en": [] },
+    { "domain": "PRINT_PREPRESS", "fr": "Bon à Tirer (BAT) scellé", "en": "Sealed Ready-to-Print Proof (Sign-off Proof)", "forbidden_en": ["Good to shoot"] },
+    { "domain": "PRINT_PREPRESS", "fr": "Fonds perdus 3 mm et traits de coupe", "en": "3 mm bleed and crop marks", "forbidden_en": ["Lost backgrounds"] },
+    { "domain": "HCD_ONG", "fr": "Boîte à images pédagogique (Human-Centered Design)", "en": "HCD Counseling Flipchart / Visual Aid Kit", "forbidden_en": ["Image box"] },
+    { "domain": "CYBER_CEMAC", "fr": "Test d'intrusion et audit de sécurité", "en": "Penetration Testing and Security Assessment", "forbidden_en": [] },
+    { "domain": "CYBER_CEMAC", "fr": "Politique de Sécurité des Systèmes d'Information (PSSI)", "en": "Information Security Policy (ISP / ISMS Charter)", "forbidden_en": [] },
+    { "domain": "CYBER_CEMAC", "fr": "Protection des données à caractère personnel (Loi n° 2024/017)", "en": "Personal Data Protection Compliance (Law No. 2024/017)", "forbidden_en": [] }
+  ]
+}

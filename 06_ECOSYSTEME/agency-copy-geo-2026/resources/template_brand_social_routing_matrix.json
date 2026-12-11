@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.1.0",
+  "corporate_b2b_max_product_share_pct": 20,
+  "youtube_strategy": "single_hub_channel_with_thematic_playlists",
+  "brands": {
+    "corporate_group": {
+      "audience_profile": "B2B_INSTITUTIONAL",
+      "allowed_content_tiers": ["B2B_INSTITUTIONAL", "B2B_SME", "CASE_STUDY_ENGINEERING"],
+      "forbidden_content_tiers": ["B2C_MASS"],
+      "channels": {
+        "linkedin": { "ratio": "4:5_or_1:1_or_pdf_carousel", "requires_human_approval": true },
+        "youtube": { "ratio": "16:9_long_and_9:16_shorts", "playlist_segmented": true, "requires_human_approval": true },
+        "facebook": { "ratio": "1:1_or_4:5_or_9:16_reels", "requires_human_approval": true },
+        "tiktok": { "ratio": "9:16_vertical", "requires_human_approval": true }
+      }
+    },
+    "vertical_b2c_product": {
+      "audience_profile": "B2C_VERTICAL",
+      "allowed_content_tiers": ["B2C_MASS", "VERTICAL_TUTORIAL"],
+      "forbidden_channels_on_parent": ["corporate_group.linkedin"],
+      "channels": {
+        "facebook": { "ratio": "4:5_or_9:16", "requires_human_approval": true },
+        "tiktok": { "ratio": "9:16_vertical", "requires_human_approval": true }
+      }
+    },
+    "hybrid_b2c_b2b_product": {
+      "audience_profile": "HYBRID_SPLIT",
+      "b2c_stream_target": "dedicated_tiktok_and_facebook",
+      "b2b_institutional_stream_target": "corporate_group.linkedin"
+    },
+    "b2b_sme_product": {
+      "audience_profile": "B2B_SME",
+      "routing_mode": "80pct_merged_on_corporate_group_plus_pinned_showcase_page"
+    }
+  }
+}

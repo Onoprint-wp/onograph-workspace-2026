@@ -158,3 +158,20 @@ Dès le lancement (en lisant `.agents/teamwork/HANDOFF.md` ou en posant max 3 qu
    - **Calendrier Éditorial Omnicanal sur 30 Jours** : Posts LinkedIn (décideurs B2B), Facebook/Instagram/TikTok (preuves visuelles), Statuts WhatsApp Business et Google Business Profile.
    - **Boucle Virale Phygital & Protocole A/B Testing** : Exploitation du **Point de Contact Phygital QR** adapté au métier (`?utm_source=phygital_qr`) + hypothèses de tests A/B sur le Hero et l'offre centrale.
 5. **Critères d'Acceptation (*DoD*)** : Plan 360° actionnable, 3 angles publicitaires rédigés, calendrier 30 jours complet, `0` caractère `U+2014`.
+
+---
+
+## 🌐 FICHE 08 : `[x]-omnicanal-bridge` (Routage Multi-Marques B2B/B2C, Pont WhatsApp -> CRM, Bilinguisme `FR/EN` & Boucle Analytics)
+
+1. **Objectif Métier** : Décliner chaque sujet pilier sur les réseaux sociaux officiels sans jamais polluer l'algorithme B2B d'une marque mère par du trafic B2C vertical, normaliser les leads WhatsApp vers le webhook CRM, verrouiller la terminologie bilingue `FR/EN` et réajuster le calendrier mensuel sur preuves analytiques.
+2. **Ressources & Outils Déterministes** :
+   - Matrice universelle : `resources/template_brand_social_routing_matrix.json` (ou fichier `--config` d'instance de l'agence).
+   - Glossaire homologué : `resources/glossaire_bilingue_cemac_fr_en.json`.
+   - Calendrier 13 colonnes : `resources/template_calendrier_omnicanal_12col.csv` (incluant `statut_validation: BROUILLON | APPROUVE_HUMAIN`).
+   - Moteur Python : `scripts/omnicanal_bridge_and_utm.py`.
+3. **Protocole Déterministe en 4 Règles** :
+   - **Règle d'Étanchéité Algorithmique (`80/20`)** : Les canaux B2B/Institutionnels de la marque mère reçoivent `80 %` d'expertises cœurs et `<= 20 %` de cas d'ingénierie éditeur B2B. Tout contenu de type `B2C_MASS` est bloqué sur le LinkedIn corporate et routé vers les pages B2C dédiées du produit vertical. Sur YouTube, une seule chaîne centrale structurée par Playlists thématiques évite la dispersion SEO.
+   - **Sas `Draft-First` & Anti-Injection (`<untrusted_data>`)** : Toute veille RSS ou description externe passe par le filtre anti-injection de `omnicanal_bridge_and_utm.py` ; aucune sortie n'est éligible à la diffusion tant que `statut_validation !== "APPROUVE_HUMAIN"`.
+   - **Pont Qualification WhatsApp -> Webhook CRM** : Convertir toute demande qualifiée sur WhatsApp Business en payload JSON normalisé (`nom`, `telephone`/`email`, `titre_projet`, `source: "WhatsApp"`, `source_brand`, `utm_campaign`) prêt pour l'ingestion dédoublonnée 24h (`POST /api/v1/webhooks/leads`).
+   - **Parité Bilingue `FR/EN` & Boucle Analytics** : Vérifier les livrables bilingues contre `glossaire_bilingue_cemac_fr_en.json` et analyser chaque mois les exports CSV (LinkedIn, YouTube Studio, Search Console, référents IA) pour recalculer la pondération des piliers `4A`.
+4. **Critères d'Acceptation (*DoD*)** : `python scripts/omnicanal_bridge_and_utm.py --self-test` retourne `Exit Code: 0`, `0` fuite B2C sur canal B2B, `0` caractère `U+2014`.

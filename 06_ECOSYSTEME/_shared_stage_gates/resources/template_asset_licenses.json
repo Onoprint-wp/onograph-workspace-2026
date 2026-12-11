@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.1.0",
+  "project_ref": "PRJ-X-001",
+  "ip_compliance": {
+    "is_official_logo": false,
+    "vector_original_oapi_compliant": true,
+    "ai_bitmap_used_only_for_moodboard_or_mockup": true,
+    "contains_human_subjects_ong_terrain": false,
+    "image_rights_release_signed": true,
+    "contains_audio_or_video_music": false,
+    "music_royalty_free_verified": true
+  },
+  "fonts": [
+    {
+      "family": "Roboto Condensed",
+      "license_type": "OFL-1.1",
+      "self_hosted_woff2": true
+    },
+    {
+      "family": "Cabin",
+      "license_type": "OFL-1.1",
+      "self_hosted_woff2": true
+    }
+  ],
+  "assets": []
+}

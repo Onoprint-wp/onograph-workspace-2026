@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+reconcile_payments_momo_bank.py - Rapprochement deterministe hors-ligne des encaissements
+(MTN MoMo, Orange Money, virement Afriland First Bank, virement SEPA EUR) avec les factures en attente.
+Regle absolue : ne declenche jamais wf_05_facture_payee automatiquement ; produit un bordereau
+de rapprochement soumis a validation humaine explicite du role 'comptable' ou 'admin'.
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def normalize_ref(text: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (text or "").upper())
+
+
+def reconcile_transactions(invoices: list[dict], transactions: list[dict]) -> dict:
+    """
+    Chaque facture attend : invoice_ref, client_name, currency ('XAF'|'EUR'), net_expected_int (entier strict).
+    Chaque transaction attend : tx_id, channel ('MTN_MOMO'|'ORANGE_MONEY'|'AFRILAND_BANK'|'SEPA_EUR'),
+    currency, amount_int (entier strict), memo_or_ref, payer_name.
+    """
+    matched = []
+    partial_or_mismatch = []
+    unmatched_tx = []
+
+    inv_by_norm = {normalize_ref(inv["invoice_ref"]): inv for inv in invoices}
+    used_invoices = set()
+
+    for tx in transactions:
+        tx_amt = int(tx["amount_int"])
+        tx_cur = tx["currency"].upper()
+        memo_norm = normalize_ref(tx.get("memo_or_ref", ""))
+
+        hit_inv = None
+        for norm_key, inv in inv_by_norm.items():
+            if norm_key and norm_key in memo_norm:
+                hit_inv = inv
+                break
+
+        if hit_inv is None:
+            # Fallback : meme devise + montant exact unique non encore rapproche
+            candidates = [
+                inv
+                for k, inv in inv_by_norm.items()
+                if k not in used_invoices
+                and inv["currency"].upper() == tx_cur
+                and int(inv["net_expected_int"]) == tx_amt
+            ]
+            if len(candidates) == 1:
+                hit_inv = candidates[0]
+
+        if hit_inv is None:
+            unmatched_tx.append({**tx, "status": "UNMATCHED_NEEDS_MANUAL_LOOKUP"})
+            continue
+
+        inv_key = normalize_ref(hit_inv["invoice_ref"])
+        expected_amt = int(hit_inv["net_expected_int"])
+        if hit_inv["currency"].upper() != tx_cur:
+            partial_or_mismatch.append(
+                {
+                    "invoice_ref": hit_inv["invoice_ref"],
+                    "tx_id": tx["tx_id"],
+                    "status": "CURRENCY_MISMATCH",
+                    "expected_currency": hit_inv["currency"],
+                    "received_currency": tx_cur,
+                    "auto_trigger_wf05": False,
+                }
+            )
+        elif tx_amt == expected_amt:
+            used_invoices.add(inv_key)
+            matched.append(
+                {
+                    "invoice_ref": hit_inv["invoice_ref"],
+                    "tx_id": tx["tx_id"],
+                    "channel": tx["channel"],
+                    "currency": tx_cur,
+                    "amount_int": tx_amt,
+                    "status": "EXACT_MATCH_AWAITING_ACCOUNTANT_SIGNOFF",
+                    "required_role": "comptable",
+                    "auto_trigger_wf05": False,
+                }
+            )
+        else:
+            delta = tx_amt - expected_amt
+            partial_or_mismatch.append(
+                {
+                    "invoice_ref": hit_inv["invoice_ref"],
+                    "tx_id": tx["tx_id"],
+                    "channel": tx["channel"],
+                    "currency": tx_cur,
+                    "expected_int": expected_amt,
+                    "received_int": tx_amt,
+                    "delta_int": delta,
+                    "status": "ACOMPTE_PARTIEL" if tx_amt < expected_amt else "SURPLUS_A_VERIFIER",
+                    "auto_trigger_wf05": False,
+                }
+            )
+
+    return {
+        "human_gate_policy": "AUCUN_DECLENCHEMENT_AUTOMATIQUE_WF05",
+        "exact_matches": matched,
+        "discrepancies_or_partials": partial_or_mismatch,
+        "unmatched_transactions": unmatched_tx,
+    }
+
+
+def run_self_test() -> int:
+    invoices = [
+        {"invoice_ref": "FAC-2026-0104", "client_name": "Client Agro CEMAC", "currency": "XAF", "net_expected_int": 945_000},
+        {"invoice_ref": "FAC-2026-0105", "client_name": "Client SaaS Paris", "currency": "EUR", "net_expected_int": 1_250_000},
+        {"invoice_ref": "FAC-2026-0106", "client_name": "Client Retail Douala", "currency": "XAF", "net_expected_int": 500_000},
+    ]
+    txs = [
+        {
+            "tx_id": "MOMO-CM-88991",
+            "channel": "MTN_MOMO",
+            "currency": "XAF",
+            "amount_int": 945_000,
+            "memo_or_ref": "Reglement FAC 2026 0104",
+            "payer_name": "Client Agro CEMAC",
+        },
+        {
+            "tx_id": "SEPA-FR-44321",
+            "channel": "SEPA_EUR",
+            "currency": "EUR",
+            "amount_int": 1_250_000,
+            "memo_or_ref": "VIR SEPA FAC-2026-0105",
+            "payer_name": "Client SaaS Paris",
+        },
+        {
+            "tx_id": "OM-CM-77210",
+            "channel": "ORANGE_MONEY",
+            "currency": "XAF",
+            "amount_int": 250_000,
+            "memo_or_ref": "Acompte 50pct FAC-2026-0106",
+            "payer_name": "Client Retail Douala",
+        },
+    ]
+    report = reconcile_transactions(invoices, txs)
+    assert len(report["exact_matches"]) == 2
+    assert all(m["auto_trigger_wf05"] is False for m in report["exact_matches"])
+    assert len(report["discrepancies_or_partials"]) == 1
+    assert report["discrepancies_or_partials"][0]["status"] == "ACOMPTE_PARTIEL"
+    print("[PASS] reconcile_payments_momo_bank.py : self-test 3/3 (MTN MoMo Net AIR, SEPA EUR, Acompte Orange Money + Verrou Comptable) OK.")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Offline MoMo / Bank / SEPA Payment Reconciliation")
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--invoices-json", help="Fichier JSON des factures ouvertes")
+    parser.add_argument("--tx-csv", help="Export CSV des transactions bancaires ou Mobile Money")
+    parser.add_argument("--output-json", help="Rapport JSON de rapprochement pour le comptable")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+
+    if args.invoices_json and args.tx_csv:
+        invs = json.loads(Path(args.invoices_json).read_text(encoding="utf-8"))
+        with Path(args.tx_csv).open("r", encoding="utf-8") as f:
+            txs = list(csv.DictReader(f))
+        res = reconcile_transactions(invs, txs)
+        if args.output_json:
+            Path(args.output_json).write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"[PASS] Rapprochement termine : {len(res['exact_matches'])} correspondance(s) exacte(s) soumise(s) au comptable.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

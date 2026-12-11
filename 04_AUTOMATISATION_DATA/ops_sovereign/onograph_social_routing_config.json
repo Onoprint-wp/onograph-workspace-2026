@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "scope": "ONOGRAPH Sovereign Multi-Brand Omnicanal Routing Configuration",
+  "policy_note": "Fichier d'exploitation souverain hors 06_ECOSYSTEME. Toute publication externe reste en mode Draft-First (statut_validation = APPROUVE_HUMAIN obligatoire).",
+  "official_group_channels": {
+    "website_main": "https://www.onograph.online",
+    "website_cyber": "https://cyber.onograph.online",
+    "client_portal": "https://www.onograph.online/portal",
+    "crm_erp": "https://onograph-crm.vercel.app",
+    "youtube_hub": {
+      "url": "https://www.youtube.com/@onograph",
+      "handle": "@onograph",
+      "strategy": "SINGLE_HUB_WITH_THEMATIC_PLAYLISTS",
+      "playlists": [
+        "ONOGRAPH - Branding, Strategie & Cas Clients",
+        "ONOGRAPH Cyber & Cloud - Ingenierie B2B & IA",
+        "Ecosysteme Produits SaaS - Demos & Tutoriels"
+      ]
+    },
+    "linkedin_company": {
+      "company_id": "11136889",
+      "organization_urn": "urn:li:organization:11136889",
+      "admin_dashboard_url": "https://www.linkedin.com/company/11136889/admin/dashboard/",
+      "public_url": "https://www.linkedin.com/company/onograph/"
+    },
+    "facebook_page": {
+      "url": "https://www.facebook.com/onograph2020",
+      "slug": "onograph2020"
+    },
+    "tiktok_account": {
+      "url": "https://www.tiktok.com/@onographagency",
+      "handle": "@onographagency"
+    },
+    "whatsapp_business": {
+      "phone_e164": "+237692683758",
+      "display": "+237 692 68 37 58",
+      "crm_webhook_endpoint": "/api/v1/webhooks/leads"
+    }
+  },
+  "editorial_ratio_group": {
+    "agency_expertise_and_case_studies_pct": 80,
+    "saas_engineering_and_product_showcase_pct": 20
+  },
+  "brands": {
+    "corporate_group": {
+      "display_name": "ONOGRAPH Groupe (Agence 360 & Cyber B2B)",
+      "target_audience": "CODIR, PME/ETI, Institutions, ONG, Bailleurs CEMAC & International",
+      "allowed_channels": ["linkedin", "youtube", "facebook", "tiktok", "website_blog"],
+      "allowed_content_tiers": ["B2B_INSTITUTIONAL", "THOUGHT_LEADERSHIP", "CASE_STUDY_80_20", "SAAS_ENGINEERING_SHOWCASE"],
+      "forbidden_content_tiers": ["B2C_MASS", "STUDENT_PROMO_MEME", "BEAUTY_SALON_PROMO"],
+      "default_landing_url": "https://www.onograph.online"
+    },
+    "afrosalon_b2c": {
+      "display_name": "AfroSalon (Verticale Beaute B2C / Salons)",
+      "target_audience": "Particuliers B2C & Gerants de salons de beaute",
+      "allowed_channels": ["dedicated_facebook_b2c", "dedicated_tiktok_b2c", "youtube_playlist_demos"],
+      "allowed_content_tiers": ["B2C_MASS", "BEAUTY_SALON_PROMO", "PRODUCT_TUTORIAL"],
+      "forbidden_content_tiers": ["CORPORATE_GOVERNANCE_ONLY"],
+      "corporate_crosspost_rule": "Uniquement comme etude de cas d'ingenierie UI/UX/Mobile (ratio 20%) sur LinkedIn ONOGRAPH, jamais de promo B2C coiffure.",
+      "default_landing_url": "https://www.onograph.online"
+    },
+    "authenticv_b2c": {
+      "display_name": "AuthentiCV B2C (Candidats & Etudiants)",
+      "target_audience": "Etudiants, jeunes diplomes, chercheurs d'emploi",
+      "allowed_channels": ["dedicated_facebook_b2c", "dedicated_tiktok_b2c", "youtube_playlist_demos"],
+      "allowed_content_tiers": ["B2C_MASS", "STUDENT_CAREER_TIPS", "PRODUCT_TUTORIAL"],
+      "forbidden_content_tiers": ["CORPORATE_CODIR_PITCH"],
+      "corporate_crosspost_rule": "Flux B2C etudiants strictement isole des pages corporate ONOGRAPH.",
+      "default_landing_url": "https://www.onograph.online"
+    },
+    "authenticv_b2b": {
+      "display_name": "AuthentiCV B2B (DRH, Universites & Verification)",
+      "target_audience": "DRH, Grandes Ecoles, Universites, Cabinets RH",
+      "allowed_channels": ["linkedin", "youtube", "website_blog"],
+      "allowed_content_tiers": ["B2B_INSTITUTIONAL", "HR_VERIFICATION_TRUST", "SAAS_ENGINEERING_SHOWCASE"],
+      "forbidden_content_tiers": ["B2C_MASS", "STUDENT_PROMO_MEME"],
+      "corporate_crosspost_rule": "Autorise sur LinkedIn ONOGRAPH (11136889) dans le quota 20% Ingenierie & Confiance Numerique.",
+      "default_landing_url": "https://cyber.onograph.online"
+    },
+    "acasia_b2b": {
+      "display_name": "Acasia B2B (Partenariat & Solutions Metiers)",
+      "target_audience": "Decideurs B2B, Directions Operationnelles",
+      "allowed_channels": ["linkedin", "youtube", "facebook", "website_blog"],
+      "allowed_content_tiers": ["B2B_INSTITUTIONAL", "THOUGHT_LEADERSHIP", "CASE_STUDY_80_20"],
+      "forbidden_content_tiers": ["B2C_MASS"],
+      "corporate_crosspost_rule": "Fusion editorialisee a 80% sur les canaux B2B ONOGRAPH avec attribution UTM source_brand=acasia_b2b et sas HMAC Acasia.",
+      "default_landing_url": "https://www.onograph.online"
+    }
+  }
+}

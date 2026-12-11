@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.1.0",
+  "nano_banana_7_blocks": [
+    "1_shot_type",
+    "2_subject_details",
+    "3_action_movement",
+    "4_context_decor",
+    "5_lighting_mood",
+    "6_visual_style_and_ratio",
+    "7_negative_exclusions"
+  ],
+  "allowed_ratios": ["1:1", "4:5", "16:9", "9:16", "3:2", "4:3", "2:1"],
+  "contrast_guard": {
+    "gold_backgrounds_hex": ["#E7C02F", "#FFCA00", "#FFD633", "#F4CE46"],
+    "forbidden_light_texts_hex": ["#FFFFFF", "#FFF", "#F8FAFC", "#F4F8FC", "#E2E8F0"],
+    "required_dark_inks_hex": ["#030A13", "#0A0B0E", "#1C1C1B", "#282C35"]
+  },
+  "prepress_standards": {
+    "color_profile": "ISO Coated v2 (FOGRA39)",
+    "max_tac_pct": 300,
+    "min_dpi": 300,
+    "min_bleed_mm": 3.0,
+    "min_safe_zone_mm": 4.0,
+    "require_fonts_outlined": true,
+    "export_standard": "PDF/X-1a"
+  },
+  "veo3_narrative_rules": {
+    "require_static_keyframe_anchor": true,
+    "structure_acts": ["act_1_hook_setup", "act_2_transformation", "act_3_resolution_cta"],
+    "avoid_realistic_unauthorized_faces_deepfake_guard": true
+  },
+  "remotion_presets": {
+    "vertical_short_reel_tiktok": { "width": 1080, "height": 1920, "fps": 60, "ratio": "9:16" },
+    "horizontal_youtube_corporate": { "width": 1920, "height": 1080, "fps": 60, "ratio": "16:9" },
+    "square_linkedin_feed": { "width": 1080, "height": 1080, "fps": 60, "ratio": "1:1" }
+  }
+}

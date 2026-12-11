@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.1.0",
+  "project_ref": "PRJ-X-001",
+  "organization_id": "org_projet_x",
+  "source_brand": "marque_mere",
+  "filiere_code": "1_IDENTITE_VISUELLE",
+  "allowed_filieres": [
+    "1_IDENTITE_VISUELLE",
+    "2_SUPPORTS_PRINT_ET_HCD",
+    "3_DIGITAL_SOCIAL_ET_VIDEO",
+    "4_UI_WEB_SAAS_ET_MOBILE",
+    "5_CORPORATE_BP_ET_LIVRES_BLANCS",
+    "6_PACKAGING_3D_ET_SIGNALETIQUE"
+  ],
+  "gates": {
+    "gate_1_structure_approved": false,
+    "gate_1_approved_by": null,
+    "gate_1_approved_at_utc": null,
+    "gate_2_qa_probe_passed": false,
+    "gate_3_client_feedback_rounds_used": 0,
+    "gate_3_max_feedback_rounds": 2,
+    "gate_4_bat_or_pv_sealed": false
+  },
+  "storage_pointers": {
+    "notebooklm_notebook_id": null,
+    "gdrive_sources_folder_id": null,
+    "cloudflare_r2_prefix": "tenants/org_projet_x/projects/PRJ-X-001"
+  }
+}
