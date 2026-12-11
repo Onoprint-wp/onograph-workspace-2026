@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="onograph-cyber-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche Reflexe A4 Equipe ONOGRAPH - Systeme Agentique v2.1</title>
+  <style>
+    :root {
+      --cy-bg: #030A13;
+      --cy-surface: #06111D;
+      --cy-panel: #0D2231;
+      --cy-border: #276078;
+      --cy-accent: #28D9EB;
+      --cy-action: #F4CE46;
+      --cy-action-ink: #030A13;
+      --cy-text: #F4F8FC;
+      --cy-text-secondary: #C7D6E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cy-bg);
+      color: var(--cy-text);
+      font-family: 'Cabin', system-ui, sans-serif;
+      line-height: 1.45;
+      padding: 20px;
+    }
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--cy-surface);
+      border: 1px solid var(--cy-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cy-border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    h1, h2 { font-family: 'Roboto Condensed', system-ui, sans-serif; text-wrap: balance; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 16px; color: var(--cy-accent); margin: 14px 0 8px; }
+    .pill {
+      background: var(--cy-action);
+      color: var(--cy-action-ink);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .box {
+      background: var(--cy-panel);
+      border: 1px solid var(--cy-border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: var(--cy-text-secondary);
+    }
+    .box strong { color: var(--cy-text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td { border: 1px solid var(--cy-border); padding: 6px 8px; text-align: left; }
+    th { background: var(--cy-panel); color: var(--cy-text); }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      body { background: #FFFFFF; color: #0F172A; padding: 0; }
+      .sheet { border: 1px solid #CBD5E1; background: #FFFFFF; max-width: 100%; padding: 12px; }
+      h1, h2, th, .box strong { color: #0F172A; }
+      .box, th { background: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+      td { color: #1E293B; border-color: #CBD5E1; }
+      .pill { background: #E7C02F; color: #1C1C1B; border: 1px solid #1C1C1B; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div>
+        <h1>FICHE RÉFLEXE ÉQUIPE ONOGRAPH • OPÉRATIONS ANTIGRAVITY v2.1</h1>
+        <p style="font-size: 12px; color: var(--cy-text-secondary);">ONOGRAPH SARL • Simbock, Yaoundé • 18 Skills • Stage-Gate 4 Sorties • SLA 24h ouvrées</p>
+      </div>
+      <span class="pill">AFFICHAGE BUREAU &amp; ATELIER</span>
+    </header>
+
+    <h2>1. Routage Immédiat : 1 Besoin Métier = 1 Skill Maître</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Mission Client ou Interne</th>
+          <th>Skill à Invoquer</th>
+          <th>Contrôle Déterministe Obligatoire (Exit 0)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Identité OAPI, Print FOGRA39, Packaging 3D, Veo 3</td><td><code>/agency-design-system</code></td><td><code>validate_creative_and_prepress.py</code> + <code>init_and_verify_4outputs.py</code></td></tr>
+        <tr><td>Business Plan, Étude de marché, Note ONG</td><td><code>/agency-business-plan-and-studies</code></td><td><code>build_financial_model_xaf.py</code> (entiers XAF/EUR, 0 float)</td></tr>
+        <tr><td>Livre Blanc B2B, Rapport, Guide HCD (20-100 p.)</td><td><code>/agency-whitepaper-triz</code></td><td><code>verify_whitepaper_quality.py</code> (BOOK_BIBLE, score &gt;= 8/10)</td></tr>
+        <tr><td>Calendrier 4 Réseaux, Blog GEO, WhatsApp CRM</td><td><code>/agency-copy-geo-2026</code></td><td><code>omnicanal_bridge_and_utm.py</code> (80/20, Draft-First)</td></tr>
+        <tr><td>Site Web, SaaS/ERP/POS ou App Mobile A-à-Z</td><td><code>/master-web-az | saas | mobile</code></td><td><code>validate_architecture.js</code> + <code>zero_error_gate.js</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Quatre Rituels Quotidiens &amp; Hebdomadaires</h2>
+    <div class="grid-2">
+      <div class="box">
+        <strong>1. Pointage RH &amp; Imputation Projet</strong><br>
+        Remplir chaque jour l'onglet <code>Presence</code> du Google Sheet RH officiel. Chaque lundi à <code>08h00</code>, l'automatisation génère le bilan pour la Direction.
+      </div>
+      <div class="box">
+        <strong>2. Sas Réseaux Sociaux (Draft-First)</strong><br>
+        Chaque lundi à <code>08h30</code>, le semainier est préparé en <code>BROUILLON</code>. Aucune diffusion sans passage à <code>APPROUVE_HUMAIN</code> (0 promo B2C sur LinkedIn <code>11136889</code>).
+      </div>
+      <div class="box">
+        <strong>3. Remise Client en 4 Sorties Normalisées</strong><br>
+        <code>01_SOURCES</code> • <code>02_EXPORT_PRINT</code> (PDF/X-1a FOGRA39 300 DPI Bleed 3mm) • <code>03_EXPORT_DIGITAL</code> (&lt;= 500 Ko) • <code>04_VALIDATION_BAT_PV</code> (BAT + Manifeste R2 15m).
+      </div>
+      <div class="box">
+        <strong>4. Rapprochement MoMo / Banque &amp; Sécurité</strong><br>
+        Lancer <code>reconcile_payments_momo_bank.py</code> pour le rôle <code>comptable</code>. Toujours imposer l'encre sombre <code>#030A13</code> sur fond jaune <code>#F4CE46</code>. Zéro clé API en clair.
+      </div>
+    </div>
+  </main>
+</body>
+</html>
