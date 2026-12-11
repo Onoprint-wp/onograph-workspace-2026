@@ -1,0 +1,222 @@
+{
+  "project_ref": "ONO-OMNI-2026-12",
+  "total_scheduled_posts": 20,
+  "draft_first_enforced": true,
+  "sample_whatsapp_crm_webhook_payload": {
+    "nom": "Directeur Systeme Information PME",
+    "email": "",
+    "telephone": "+237692683758",
+    "entreprise_client": "PME Industrielle Cameroun",
+    "titre_projet": "Cadrage conformite Loi 2024/017 et PSSI",
+    "source": "WhatsApp Business",
+    "type_formulaire": "quote",
+    "specifications": {
+      "source_brand": "corporate_group",
+      "utm_campaign": "s1-linkedin-01",
+      "untrusted_message_quarantined": false,
+      "message_client": "Bonjour ONOGRAPH, nous souhaitons un devis de mise en conformite Loi 2024/017 sous 24h ouvrees."
+    }
+  },
+  "campaigns": [
+    {
+      "seq": 1,
+      "semaine": "S1",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Carrousel_PDF_7_Slides",
+      "intitule": "Loi 2024/017 au Cameroun : les 5 preuves techniques exigees apres l'echeance transitoire",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/cyber?utm_source=linkedin&utm_medium=social&utm_campaign=s1-linkedin-01&source_brand=corporate_group"
+    },
+    {
+      "seq": 2,
+      "semaine": "S1",
+      "marque_source": "corporate_group",
+      "canal": "YouTube",
+      "format": "Video_16_9_Playlist_Branding_HCD",
+      "intitule": "Concevoir une Boite a Images HCD qui fonctionne sans electricite ni reseau",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/boiteaimage?utm_source=youtube&utm_medium=social&utm_campaign=s1-youtube-02&source_brand=corporate_group"
+    },
+    {
+      "seq": 3,
+      "semaine": "S1",
+      "marque_source": "corporate_group",
+      "canal": "TikTok",
+      "format": "Video_Verticale_9_16_60s",
+      "intitule": "3 erreurs de fichier qui ruinent une impression corporate (et le controle FOGRA39)",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=tiktok&utm_medium=social&utm_campaign=s1-tiktok-03&source_brand=corporate_group"
+    },
+    {
+      "seq": 4,
+      "semaine": "S1",
+      "marque_source": "corporate_group",
+      "canal": "Facebook",
+      "format": "Album_Photo_Atelier_4_Vues",
+      "intitule": "Du brief strategique au tirage Xerox Iridesse : la chaine graphique unifiee a Yaounde",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=facebook&utm_medium=social&utm_campaign=s1-facebook-04&source_brand=corporate_group"
+    },
+    {
+      "seq": 5,
+      "semaine": "S1",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Post_Texte_Bilingue_FR_EN",
+      "intitule": "Pourquoi la reception d'un projet B2B exige un Bon a Tirer scelle et une tracabilite SHA-256",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=linkedin&utm_medium=social&utm_campaign=s1-linkedin-05&source_brand=corporate_group"
+    },
+    {
+      "seq": 6,
+      "semaine": "S2",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Infographie_4_5_Obsidian",
+      "intitule": "Ransomware en zone CEMAC : pourquoi le pare-feu echoue sans formation HCD des equipes",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/cyber?utm_source=linkedin&utm_medium=social&utm_campaign=s2-linkedin-06&source_brand=corporate_group"
+    },
+    {
+      "seq": 7,
+      "semaine": "S2",
+      "marque_source": "corporate_group",
+      "canal": "YouTube",
+      "format": "Short_9_16_Playlist_Cyber",
+      "intitule": "Bouclier technologique + Bouclier humain : l'approche Cyber Clarity en 55 secondes",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/cyber?utm_source=youtube&utm_medium=social&utm_campaign=s2-youtube-07&source_brand=corporate_group"
+    },
+    {
+      "seq": 8,
+      "semaine": "S2",
+      "marque_source": "acasia_b2b",
+      "canal": "LinkedIn",
+      "format": "Etude_Architecture_SaaS_20pct",
+      "intitule": "Continuer d'encaisser et de facturer sous coupure reseau : l'architecture Offline-First Acasia",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?saas=acasia&utm_source=linkedin&utm_medium=social&utm_campaign=s2-linkedin-08&source_brand=acasia_b2b"
+    },
+    {
+      "seq": 9,
+      "semaine": "S2",
+      "marque_source": "corporate_group",
+      "canal": "TikTok",
+      "format": "Video_Verticale_9_16_60s",
+      "intitule": "Un logo genere en bitmap IA ne se depose pas tel quel : la regle vectorielle OAPI",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=tiktok&utm_medium=social&utm_campaign=s2-tiktok-09&source_brand=corporate_group"
+    },
+    {
+      "seq": 10,
+      "semaine": "S2",
+      "marque_source": "acasia_b2b",
+      "canal": "Facebook",
+      "format": "Post_Demonstration_Terrain",
+      "intitule": "Comment securiser sa caisse et ses stocks sans dependre d'une connexion permanente",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?saas=acasia&utm_source=facebook&utm_medium=social&utm_campaign=s2-facebook-10&source_brand=acasia_b2b"
+    },
+    {
+      "seq": 11,
+      "semaine": "S3",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Carrousel_PDF_6_Slides",
+      "intitule": "SEO classique vs GEO 2026 : comment rendre votre entreprise citable par les moteurs IA",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=linkedin&utm_medium=social&utm_campaign=s3-linkedin-11&source_brand=corporate_group"
+    },
+    {
+      "seq": 12,
+      "semaine": "S3",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Post_Methode_Stage_Gate",
+      "intitule": "Rapports annuels et guides ONG : eliminer les allers-retours grace au protocole Stage-Gate",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=linkedin&utm_medium=social&utm_campaign=s3-linkedin-12&source_brand=corporate_group"
+    },
+    {
+      "seq": 13,
+      "semaine": "S3",
+      "marque_source": "acasia_b2b",
+      "canal": "YouTube",
+      "format": "Video_16_9_Playlist_Demos_SaaS",
+      "intitule": "Visite guidee Acasia SaaS : caisse locale",
+      "statut_validation": "Clics_UTM_Quote_Acasia",
+      "utm_url": "https://www.onograph.online/quote?saas=acasia&utm_source=youtube&utm_medium=social&utm_campaign=s3-youtube-13&source_brand=acasia_b2b"
+    },
+    {
+      "seq": 14,
+      "semaine": "S3",
+      "marque_source": "corporate_group",
+      "canal": "TikTok",
+      "format": "Video_Verticale_9_16_60s",
+      "intitule": "Pourquoi le texte blanc sur bouton jaune detruit votre taux de conversion mobile",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=tiktok&utm_medium=social&utm_campaign=s3-tiktok-14&source_brand=corporate_group"
+    },
+    {
+      "seq": 15,
+      "semaine": "S3",
+      "marque_source": "corporate_group",
+      "canal": "Facebook",
+      "format": "Post_Checklist_Print",
+      "intitule": "Colloque ou lancement institutionnel a Yaounde : la check-list J-14 de vos supports imprimes",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=facebook&utm_medium=social&utm_campaign=s3-facebook-15&source_brand=corporate_group"
+    },
+    {
+      "seq": 16,
+      "semaine": "S4",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Post_Etude_Triptyque_Preuves",
+      "intitule": "11 etudes de cas",
+      "statut_validation": "Clics_UTM_Quote",
+      "utm_url": "https://www.onograph.online/quote?utm_source=linkedin&utm_medium=social&utm_campaign=s4-linkedin-16&source_brand=corporate_group"
+    },
+    {
+      "seq": 17,
+      "semaine": "S4",
+      "marque_source": "corporate_group",
+      "canal": "LinkedIn",
+      "format": "Post_Analyse_20pct_SaaS",
+      "intitule": "Concevoir une application metier en zone CEMAC : calculs entiers XAF",
+      "statut_validation": "Clics_UTM_Quote",
+      "utm_url": "https://www.onograph.online/quote?utm_source=linkedin&utm_medium=social&utm_campaign=s4-linkedin-17&source_brand=corporate_group"
+    },
+    {
+      "seq": 18,
+      "semaine": "S4",
+      "marque_source": "corporate_group",
+      "canal": "YouTube",
+      "format": "Video_16_9_Playlist_Cyber",
+      "intitule": "Checklist DSI : preparer un audit de securite et de protection des donnees en 30 jours",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/cyber?utm_source=youtube&utm_medium=social&utm_campaign=s4-youtube-18&source_brand=corporate_group"
+    },
+    {
+      "seq": 19,
+      "semaine": "S4",
+      "marque_source": "corporate_group",
+      "canal": "TikTok",
+      "format": "Video_Verticale_9_16_60s",
+      "intitule": "Du trace de decoupe a plat au mockup 3D : concevoir un packaging pret pour l'imprimeur",
+      "statut_validation": "BROUILLON",
+      "utm_url": "https://www.onograph.online/quote?utm_source=tiktok&utm_medium=social&utm_campaign=s4-tiktok-19&source_brand=corporate_group"
+    },
+    {
+      "seq": 20,
+      "semaine": "S4",
+      "marque_source": "corporate_group",
+      "canal": "Facebook",
+      "format": "Post_Offre_Cadrage_360",
+      "intitule": "Un projet web",
+      "statut_validation": "Conversion_Directe_Fin_Mois",
+      "utm_url": "https://www.onograph.online/quote?utm_source=facebook&utm_medium=social&utm_campaign=s4-facebook-20&source_brand=corporate_group"
+    }
+  ]
+}

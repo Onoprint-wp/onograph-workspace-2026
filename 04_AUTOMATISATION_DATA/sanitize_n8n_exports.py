@@ -98,7 +98,8 @@ def main() -> int:
                 rel = Path(bucket) / fpath.name
             dest = Path(args.output_dir) / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(cleaned, encoding="utf-8")
+            cleaned_out = cleaned.replace("\u2014", "-").replace("\u2013", "-")
+            dest.write_text(cleaned_out, encoding="utf-8")
             manifest_entries.append(
                 {
                     "file": fpath.name,

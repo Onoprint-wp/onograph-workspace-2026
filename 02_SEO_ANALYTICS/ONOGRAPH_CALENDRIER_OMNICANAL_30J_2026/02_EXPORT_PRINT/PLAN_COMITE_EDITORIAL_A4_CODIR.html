@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="onograph-cyber-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Comite Editorial 30 Jours - ONOGRAPH SARL (ONO-OMNI-2026-12)</title>
+  <style>
+    :root {
+      --cy-bg: #030A13;
+      --cy-surface: #06111D;
+      --cy-panel: #0D2231;
+      --cy-border: #276078;
+      --cy-accent: #28D9EB;
+      --cy-action: #F4CE46;
+      --cy-action-ink: #030A13;
+      --cy-text: #F4F8FC;
+      --cy-text-secondary: #C7D6E1;
+      --cy-success: #37D4A1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cy-bg);
+      color: var(--cy-text);
+      font-family: 'Cabin', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .sheet {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--cy-surface);
+      border: 1px solid var(--cy-border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--cy-border);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    h1, h2 {
+      font-family: 'Roboto Condensed', system-ui, sans-serif;
+      text-wrap: balance;
+    }
+    h1 { font-size: 26px; letter-spacing: -0.01em; }
+    h2 { font-size: 18px; margin: 20px 0 10px; color: var(--cy-accent); }
+    .badge-gold {
+      display: inline-block;
+      background: var(--cy-action);
+      color: var(--cy-action-ink);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: var(--cy-panel);
+      border: 1px solid var(--cy-border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cy-action);
+    }
+    .kpi-lbl { font-size: 12px; color: var(--cy-text-secondary); margin-top: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      border: 1px solid var(--cy-border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--cy-panel); color: var(--cy-text); }
+    .signoff {
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px dashed var(--cy-border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--cy-text-secondary);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      body { background: #FFFFFF; color: #0F172A; padding: 0; }
+      .sheet { border: 1px solid #CBD5E1; background: #FFFFFF; max-width: 100%; padding: 14px; }
+      h2 { color: #0F172A; }
+      .kpi-box, th { background: #F8FAFC; border-color: #CBD5E1; color: #0F172A; }
+      .kpi-val { color: #0F172A; }
+      .kpi-lbl, .signoff, td { color: #1E293B; border-color: #CBD5E1; }
+      .badge-gold { background: #E7C02F; color: #1C1C1B; border: 1px solid #1C1C1B; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div>
+        <h1>ONOGRAPH SARL - Plan Comite Editorial Omnicanal (30 Jours)</h1>
+        <p style="color: var(--cy-text-secondary); font-size: 13px; margin-top: 4px;">
+          Ref : ONO-OMNI-2026-12 • Siege : Simbock, Yaounde • SLA : Reponse sous 24h ouvrees
+        </p>
+      </div>
+      <span class="badge-gold">STATUT : BROUILLON (DRAFT-FIRST)</span>
+    </header>
+
+    <section class="kpi-strip" aria-label="Indicateurs de cadrage">
+      <div class="kpi-box">
+        <div class="kpi-val">20</div>
+        <div class="kpi-lbl">Publications planifiees (4 semaines)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">80% / 20%</div>
+        <div class="kpi-lbl">Ratio Expertise Groupe / Ingenierie SaaS B2B</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">4 + 1</div>
+        <div class="kpi-lbl">Reseaux officiels + Article pilier GEO</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">0%</div>
+        <div class="kpi-lbl">Pollution B2C sur LinkedIn 11136889</div>
+      </div>
+    </section>
+
+    <h2>Synthese Directrice par Semaine (S1 a S4)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Semaine</th>
+          <th>LinkedIn (11136889)</th>
+          <th>YouTube (@onograph)</th>
+          <th>TikTok (@onographagency)</th>
+          <th>Facebook (onograph2020)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S1</strong></td>
+          <td>1. Carrousel Loi 2024/017 (5 preuves DSI)<br>2. Post FR/EN BAT &amp; SHA-256</td>
+          <td>Video 16:9 : Boite a Images HCD sans reseau</td>
+          <td>60s : 3 erreurs prepresse &amp; controle FOGRA39</td>
+          <td>Album Atelier Xerox Iridesse Yaounde + WhatsApp</td>
+        </tr>
+        <tr>
+          <td><strong>S2</strong></td>
+          <td>1. Infographie Double Bouclier Cyber/HCD<br>2. Architecture Offline-First Acasia (20%)</td>
+          <td>Short 55s : Approche Cyber Clarity</td>
+          <td>60s : Regle vectorielle OAPI vs bitmap IA</td>
+          <td>Demo terrain Acasia caisse &amp; stocks hors-ligne</td>
+        </tr>
+        <tr>
+          <td><strong>S3</strong></td>
+          <td>1. Carrousel SEO vs GEO 2026 (/llms.txt)<br>2. Methode Stage-Gate Rapports ONG</td>
+          <td>Video 16:9 : Visite guidee Acasia SaaS</td>
+          <td>60s : Contraste texte sombre sur bouton jaune</td>
+          <td>Checklist J-14 supports colloques &amp; signaletique</td>
+        </tr>
+        <tr>
+          <td><strong>S4</strong></td>
+          <td>1. Triptyque (11 cas, 47 livrables, 59 planches)<br>2. Finance entiere XAF, AIR 5,5% &amp; 3G</td>
+          <td>Video 16:9 : Checklist DSI audit 30 jours</td>
+          <td>60s : Gabarit decoupe packaging -&gt; Mockup 3D</td>
+          <td>Offre Cadrage 360 (reponse sous 24h ouvrees)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="signoff">
+      <div>
+        <strong>Validation requise (Stop Gate 2 / BAT Editorial) :</strong><br>
+        Basculer les lignes retenues de <code>BROUILLON</code> vers <code>APPROUVE_HUMAIN</code> dans <code>CALENDRIER_OMNICANAL_30J_12COL.csv</code>.
+      </div>
+      <div>
+        <strong>Visa Human Architect (Direction ONOGRAPH) :</strong><br>
+        Date : ____ / ____ / 2026 &nbsp;|&nbsp; Signature : _______________________
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

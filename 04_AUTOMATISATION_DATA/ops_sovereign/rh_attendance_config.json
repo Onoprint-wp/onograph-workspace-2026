@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.1.0",
+  "purpose": "Configuration directe de la feuille Google Sheets de presence RH ONOGRAPH (evite l'appel global drive.googleapis.com list).",
+  "spreadsheet_id": "",
+  "sheet_range": "Presence!A1:H100",
+  "local_csv_fallback_path": "",
+  "recipient_draft_email": "onoprint25@gmail.com",
+  "expected_columns": [
+    "Date",
+    "Collaborateur",
+    "Pole_Division",
+    "Statut_Presence",
+    "Heure_Arrivee",
+    "Heure_Depart",
+    "Project_Ref_Principal",
+    "Observations"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "project_ref": "ONO-OMNI-2026-12",
+  "design_system": "ONOGRAPH Design System 3.0 Obsidian & UDPF 3.3 Obsidian Governance",
+  "color_pairs_checked": [
+    { "element": "CTA Primaire Signal Gold", "bg_hex": "#F4CE46", "fg_hex": "#030A13" },
+    { "element": "Badge Identitaire Jaune ONOGRAPH", "bg_hex": "#E7C02F", "fg_hex": "#1C1C1B" },
+    { "element": "Panneau Principal Obsidian", "bg_hex": "#030A13", "fg_hex": "#F4F8FC" }
+  ],
+  "nano_banana_prompts": [
+    {
+      "id": "NB-CARROUSEL-CYBER-01",
+      "usage": "Couverture Carrousel LinkedIn S1 - Loi 2024/017 & PSSI (1080x1350)",
+      "aspect_ratio": "4:5",
+      "1_shot_type": "Plan moyen architectural en perspective isometrique epuree",
+      "2_subject_details": "Double bouclier translucide en verre obsidienne sombre et aretes cyan lumineuses protegeant un socle de donnees structurees",
+      "3_action_movement": "Faisceau de verification doré scellant les blocs de donnees sans turbulence visuelle",
+      "4_context_decor": "Environnement architectural nocturne minimaliste #030A13 a grille fine #276078",
+      "5_lighting_mood": "Eclairage studio directionnel sobre, reflets cyan #28D9EB et accent or #F4CE46 maitrise",
+      "6_visual_style_and_ratio": "Rendu 3D editorial B2B haute precision sans texte incruste, format vertical 4:5",
+      "7_negative_exclusions": "Aucun texte genere dans l'image, aucun neon violet IA, aucun cadenas cliche, aucun visage humain, aucun filigrane"
+    },
+    {
+      "id": "NB-YOUTUBE-HCD-02",
+      "usage": "Miniature YouTube 16:9 S1 - Boite a Images HCD Terrain ONG (1920x1080)",
+      "aspect_ratio": "16:9",
+      "1_shot_type": "Plan rapproche a 45 degres sur table de travail",
+      "2_subject_details": "Chevalet pedagogique A3 relie spirale metallique robuste sur papier couche mat epais avec illustrations vectorielles claires",
+      "3_action_movement": "Feuillet ouvert en position de demonstration terrain stable",
+      "4_context_decor": "Table en bois naturel clair sous lumiere du jour sobre, cahier de cadrage noir mat en arriere-plan flou",
+      "5_lighting_mood": "Lumiere naturelle matinale douce et fidele aux couleurs d'impression CMJN",
+      "6_visual_style_and_ratio": "Photographie produit documentaire B2B haute netteté, ratio 16:9",
+      "7_negative_exclusions": "Aucun visage reconnaissable sans decharge, aucun texte illisible, aucune saturation excessive"
+    },
+    {
+      "id": "NB-VERTICAL-PREPRESS-03",
+      "usage": "Ancre statique Keyframe 9:16 S1 - Controle Prepresse FOGRA39 (1080x1920)",
+      "aspect_ratio": "9:16",
+      "1_shot_type": "Vue plongeante macro a 90 degres (flat-lay technique)",
+      "2_subject_details": "Epreuve imprimee corporate avec hirondelles de coupe, gamme de controle colorimetrique CMJN et compte-fils optique en metal noir",
+      "3_action_movement": "Mise au point optique nette sur le repere de fond perdu de 3 millimetres",
+      "4_context_decor": "Table lumineuse d'atelier d'impression calibrée D50 et surface anthracite #1C1C1B",
+      "5_lighting_mood": "Eclairage neutre de laboratoire graphique 5000K mettant en valeur la texture du papier",
+      "6_visual_style_and_ratio": "Esthetique industrielle de haute precision ONOPRINT, ratio vertical 9:16",
+      "7_negative_exclusions": "Aucun texte aleatoire, aucun artefact de main deformee, aucun halo violet"
+    }
+  ],
+  "veo3_storyboards": [
+    {
+      "id": "VEO3-SHORT-CYBER-S2",
+      "title": "Double Bouclier Cyber Clarity (55s - YouTube Shorts & TikTok)",
+      "static_keyframe_anchor": "03_EXPORT_DIGITAL/GABARIT_CARROUSEL_OBSIDIAN_1080x1350.svg",
+      "uses_unauthorized_realistic_human_face": false,
+      "acts": {
+        "act_1_hook_setup": "0-10s : Travelling avant lent sur une architecture reseau abstraite en verre sombre #030A13 dont une porte peripherique clignote en ambre #F2B84B.",
+        "act_2_transformation": "10-40s : Deploiement synchronise de deux anneaux protecteurs cyan #28D9EB (bouclier technique PSSI/pentest et bouclier humain HCD) stabilisant les flux.",
+        "act_3_resolution_cta": "40-55s : Verrouillage final vert emeraude #37D4A1 et fondu propre vers carton typographique vectoriel ONOGRAPH CYBERSECURITY (/cyber)."
+      }
+    },
+    {
+      "id": "VEO3-TIKTOK-FOGRA39-S1",
+      "title": "Les 3 controles prepresse FOGRA39 avant tirage (60s - TikTok @onographagency)",
+      "static_keyframe_anchor": "03_EXPORT_DIGITAL/GABARIT_CARROUSEL_OBSIDIAN_1080x1350.svg",
+      "uses_unauthorized_realistic_human_face": false,
+      "acts": {
+        "act_1_hook_setup": "0-12s : Zoom macro sur une tranche de brochure mal massicotee avec filet blanc parasite, puis retour sur la table de controle D50.",
+        "act_2_transformation": "12-45s : Superposition graphique nette des 3 regles : fond perdu 3 mm, zone tranquille 4 mm, profil ISO Coated v2 FOGRA39 a 300 DPI.",
+        "act_3_resolution_cta": "45-60s : Sortie fluide d'un feuillet impeccable aux noirs profonds et dorure nette, appel final vers www.onograph.online/quote."
+      }
+    }
+  ],
+  "prepress_print_spec": {
+    "document": "Planche Comite Editorial A4 CODIR",
+    "color_profile": "ISO Coated v2 (FOGRA39)",
+    "tac_pct": 280,
+    "dpi": 300,
+    "bleed_mm": 3.0,
+    "safe_zone_mm": 4.0,
+    "fonts_outlined": true,
+    "export_standard": "PDF/X-1a"
+  }
+}

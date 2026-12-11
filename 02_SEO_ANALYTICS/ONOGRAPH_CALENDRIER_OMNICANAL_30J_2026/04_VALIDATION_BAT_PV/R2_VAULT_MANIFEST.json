@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-11T14:29:19.897541+00:00",
+  "organization_id": "org_onograph_sarl",
+  "project_ref": "ONO-OMNI-2026-12",
+  "doc_code": "LIV-OMNI-30J",
+  "r2_bundle_prefix": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J",
+  "vault_ttl_seconds": 900,
+  "outputs": {
+    "01_SOURCES": [
+      {
+        "file": "ASSET_LICENSES.json",
+        "bytes": 446,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/01_sources/ASSET_LICENSES_1cc9db30197c.json"
+      },
+      {
+        "file": "CALENDRIER_OMNICANAL_30J_12COL.csv",
+        "bytes": 5613,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/01_sources/CALENDRIER_OMNICANAL_30J_12COL_743b8ceb143f.csv"
+      },
+      {
+        "file": "SPECS_CREATIVES_NANO_BANANA_VEO3_FOGRA39.json",
+        "bytes": 5355,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/01_sources/SPECS_CREATIVES_NANO_BANANA_VEO3_FOGRA39_b9a257af6e35.json"
+      },
+      {
+        "file": "STRATEGIE_OMNICANALE_30J_ONOGRAPH.md",
+        "bytes": 3185,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/01_sources/STRATEGIE_OMNICANALE_30J_ONOGRAPH_f5f3e5cdfbdb.md"
+      }
+    ],
+    "02_EXPORT_PRINT": [
+      {
+        "file": "PLAN_COMITE_EDITORIAL_A4_CODIR.html",
+        "bytes": 7010,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/02_print/PLAN_COMITE_EDITORIAL_A4_CODIR_cb8ba747fe91.html"
+      }
+    ],
+    "03_EXPORT_DIGITAL": [
+      {
+        "file": "ARTICLE_PILIER_BLOG_GEO_LOI_2024_017.md",
+        "bytes": 5098,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/03_digital/ARTICLE_PILIER_BLOG_GEO_LOI_2024_017_baed13c93b05.md"
+      },
+      {
+        "file": "BUNDLE_UTM_ET_ROUTAGE_VERIFIE.json",
+        "bytes": 10005,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/03_digital/BUNDLE_UTM_ET_ROUTAGE_VERIFIE_7103ef2752b1.json"
+      },
+      {
+        "file": "GABARIT_CARROUSEL_OBSIDIAN_1080x1350.svg",
+        "bytes": 2479,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/03_digital/GABARIT_CARROUSEL_OBSIDIAN_1080x1350_2e990f799beb.svg"
+      },
+      {
+        "file": "PACK_REDACTIONNEL_COMPLET_4_RESEAUX.md",
+        "bytes": 11717,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/03_digital/PACK_REDACTIONNEL_COMPLET_4_RESEAUX_9ec2c4302fa4.md"
+      }
+    ],
+    "04_VALIDATION_BAT_PV": [
+      {
+        "file": "BAT_EDITORIAL_30J_A_VALIDER.md",
+        "bytes": 1395,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12/LIV-OMNI-30J/04_validation/BAT_EDITORIAL_30J_A_VALIDER_78a18e2f81e9.md"
+      }
+    ]
+  }
+}
