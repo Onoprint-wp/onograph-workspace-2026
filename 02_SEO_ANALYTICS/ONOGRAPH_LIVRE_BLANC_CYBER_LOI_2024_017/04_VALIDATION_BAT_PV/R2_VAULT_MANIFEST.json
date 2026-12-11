@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-11T14:49:50.401586+00:00",
+  "organization_id": "org_onograph_sarl",
+  "project_ref": "ONO-WP-2026-12",
+  "doc_code": "LIV-WP-2024-017",
+  "r2_bundle_prefix": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017",
+  "vault_ttl_seconds": 900,
+  "outputs": {
+    "01_SOURCES": [
+      {
+        "file": "ASSET_LICENSES.json",
+        "bytes": 444,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/01_sources/ASSET_LICENSES_97aaaf5c8394.json"
+      },
+      {
+        "file": "BOOK_BIBLE.json",
+        "bytes": 4045,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/01_sources/BOOK_BIBLE_162bf3928aff.json"
+      },
+      {
+        "file": "MANUSCRIT_LIVRE_BLANC_LOI_2024_017_CEMAC.md",
+        "bytes": 14323,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/01_sources/MANUSCRIT_LIVRE_BLANC_LOI_2024_017_CEMAC_f439b97043b4.md"
+      }
+    ],
+    "02_EXPORT_PRINT": [
+      {
+        "file": "LIVRE_BLANC_EDITION_A4_PRINT.html",
+        "bytes": 5306,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/02_print/LIVRE_BLANC_EDITION_A4_PRINT_dcb23464bff7.html"
+      }
+    ],
+    "03_EXPORT_DIGITAL": [
+      {
+        "file": "COUVERTURE_3D_LIVRE_BLANC_OBSIDIAN.svg",
+        "bytes": 2011,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/03_digital/COUVERTURE_3D_LIVRE_BLANC_OBSIDIAN_c234f700ec55.svg"
+      },
+      {
+        "file": "FICHE_CAPTURE_LEAD_MAGNET_CRM.md",
+        "bytes": 1261,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/03_digital/FICHE_CAPTURE_LEAD_MAGNET_CRM_9671c7575658.md"
+      }
+    ],
+    "04_VALIDATION_BAT_PV": [
+      {
+        "file": "RAPPORT_CERTIFICATION_GUARDIAN.json",
+        "bytes": 117,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12/LIV-WP-2024-017/04_validation/RAPPORT_CERTIFICATION_GUARDIAN_de8db5cf3690.json"
+      }
+    ]
+  }
+}

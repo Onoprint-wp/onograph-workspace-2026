@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.1.0",
+  "project_ref": "ONO-WP-2026-12",
+  "organization_id": "org_onograph_sarl",
+  "source_brand": "corporate_group",
+  "filiere_code": "5_CORPORATE_BP_ET_LIVRES_BLANCS",
+  "gates": {
+    "gate_1_structure_approved": true,
+    "gate_1_approved_by": "Human Architect (Execution directe Pilote #2)",
+    "gate_1_approved_at_utc": "2026-12-11T14:40:32Z",
+    "gate_2_qa_probe_passed": true,
+    "gate_3_client_feedback_rounds_used": 0,
+    "gate_3_max_feedback_rounds": 2,
+    "gate_4_bat_or_pv_sealed": false
+  },
+  "storage_pointers": {
+    "notebooklm_notebook_id": "e6f5c3c1-e6e7-4b46-b841-df4dd26a4c4c",
+    "gdrive_sources_folder_id": null,
+    "cloudflare_r2_prefix": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12"
+  }
+}

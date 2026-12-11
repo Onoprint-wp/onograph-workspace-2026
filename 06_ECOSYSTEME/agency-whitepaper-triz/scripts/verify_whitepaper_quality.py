@@ -51,7 +51,8 @@ def evaluate_manuscript(manuscript_text: str, book_bible: dict, min_words: int =
     for fact in book_bible.get("canonical_facts", []):
         key_label = fact.get("key", "fact")
         for bad_val in fact.get("forbidden_values", []):
-            if str(bad_val).lower() in lower_txt:
+            bad_pat = r"(?<!\d)(?<!\d[\s\u00a0])" + re.escape(str(bad_val).lower())
+            if re.search(bad_pat, lower_txt):
                 score -= 3.0
                 penalties.append(f"Contradiction BOOK_BIBLE sur '{key_label}' : valeur interdite '{bad_val}' trouvee")
         req_val = fact.get("must_contain")
@@ -76,18 +77,19 @@ def run_self_test() -> int:
         "canonical_facts": [
             {"key": "Taux_TVA", "must_contain": "19,25 %", "forbidden_values": ["20,00 %", "18 %"]},
             {"key": "Delai_SLA", "must_contain": "24h", "forbidden_values": ["72h"]},
+            {"key": "Seuil_Milliers", "must_contain": "2 500 000 FCFA", "forbidden_values": ["500 000 FCFA"]},
         ],
     }
 
     # Cas 1 : Manuscrit fautif (SIM-02 : contradiction 18 % + tiret cadratin) -> doit echouer
-    bad_text = " ".join(["Analyse sectorielle detaillee."] * 35) + " La TVA applicable est de 18 % \u2014 avec reponse sous 24h."
+    bad_text = " ".join(["Analyse sectorielle detaillee."] * 35) + " La TVA applicable est de 18 % \u2014 avec reponse sous 24h et budget 500 000 FCFA."
     res_bad = evaluate_manuscript(bad_text, bible, min_words=100)
     assert not res_bad["passed"] and res_bad["guardian_score"] < 8.0, f"SIM-02 aurait du rejeter le texte fautif : {res_bad}"
 
-    # Cas 2 : Manuscrit conforme -> doit obtenir >= 8.0/10 et PASS
+    # Cas 2 : Manuscrit conforme (2 500 000 FCFA ne doit pas declencher de faux positif sur 500 000 FCFA) -> >= 8.0/10 et PASS
     good_text = (
         " ".join(["Ce chapitre detaille les protocoles de terrain verifies et les indicateurs mesurables."] * 25)
-        + " La facturation applique strictement un taux de 19,25 % avec un engagement de reponse sous 24h ouvrees."
+        + " La facturation applique strictement un taux de 19,25 % a partir de 2 500 000 FCFA avec un engagement de reponse sous 24h ouvrees."
     )
     res_good = evaluate_manuscript(good_text, bible, min_words=100)
     assert res_good["passed"] and res_good["guardian_score"] >= 8.0, f"Manuscrit valide rejete : {res_good}"

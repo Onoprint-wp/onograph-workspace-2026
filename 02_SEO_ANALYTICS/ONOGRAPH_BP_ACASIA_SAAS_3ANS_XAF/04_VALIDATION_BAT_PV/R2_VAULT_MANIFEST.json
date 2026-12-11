@@ -1,0 +1,63 @@
+{
+  "generated_at_utc": "2026-12-11T14:52:21.777768+00:00",
+  "organization_id": "org_onograph_sarl",
+  "project_ref": "ONO-BP-ACASIA-2026",
+  "doc_code": "LIV-BP-ACASIA",
+  "r2_bundle_prefix": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA",
+  "vault_ttl_seconds": 900,
+  "outputs": {
+    "01_SOURCES": [
+      {
+        "file": "ASSET_LICENSES.json",
+        "bytes": 448,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/01_sources/ASSET_LICENSES_75f915348282.json"
+      },
+      {
+        "file": "BUSINESS_PLAN_ACASIA_SAAS_7_ETAPES_ET_6_CHAPEAUX.md",
+        "bytes": 11550,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/01_sources/BUSINESS_PLAN_ACASIA_SAAS_7_ETAPES_ET_6_CHAPEAUX_d676de735efc.md"
+      },
+      {
+        "file": "COMPTE_RESULTAT_3ANS_REALISTE_XAF.csv",
+        "bytes": 411,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/01_sources/COMPTE_RESULTAT_3ANS_REALISTE_XAF_3159abfe0046.csv"
+      },
+      {
+        "file": "HYPOTHESES_FINANCIERES_ACASIA_XAF.json",
+        "bytes": 609,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/01_sources/HYPOTHESES_FINANCIERES_ACASIA_XAF_d272452e9f96.json"
+      },
+      {
+        "file": "MODELE_FINANCIER_3ANS_ACASIA_XAF.json",
+        "bytes": 12776,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/01_sources/MODELE_FINANCIER_3ANS_ACASIA_XAF_c5580b5c17b6.json"
+      }
+    ],
+    "02_EXPORT_PRINT": [
+      {
+        "file": "DOSSIER_COMITE_INVESTISSEMENT_A4_PRINT.html",
+        "bytes": 6754,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/02_print/DOSSIER_COMITE_INVESTISSEMENT_A4_PRINT_42fff8c7f5d8.html"
+      }
+    ],
+    "03_EXPORT_DIGITAL": [
+      {
+        "file": "FICHE_OFFRE_COMMERCIALE_SOLUTIONS_INTEGREES_B2B.md",
+        "bytes": 1792,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/03_digital/FICHE_OFFRE_COMMERCIALE_SOLUTIONS_INTEGREES_B2B_14c7f96d82ab.md"
+      },
+      {
+        "file": "VISUEL_ARCHITECTURE_ACASIA_DUAL_DB.svg",
+        "bytes": 3067,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/03_digital/VISUEL_ARCHITECTURE_ACASIA_DUAL_DB_371bd8b7473f.svg"
+      }
+    ],
+    "04_VALIDATION_BAT_PV": [
+      {
+        "file": "PV_VERIFICATION_MODELE_FINANCIER.md",
+        "bytes": 852,
+        "r2_object_key": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026/LIV-BP-ACASIA/04_validation/PV_VERIFICATION_MODELE_FINANCIER_723d3ffeda29.md"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "project_ref": "ONO-BP-ACASIA-2026",
+  "hypothesis_note": "Hypotheses de planification commerciale 3 ans Acasia SaaS (panier annuel moyen pondere licence + deploiement PME B2B en zone CEMAC, entiers stricts XAF).",
+  "currency": "XAF",
+  "tax_regime": "CEMAC_XAF",
+  "unit_price_int": 360000,
+  "year1_monthly_units": [4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22],
+  "annual_growth_bps": 4000,
+  "variable_cost_bps": 2000,
+  "monthly_fixed_cost_int": 2200000,
+  "annual_depreciation_int": 1800000,
+  "corporate_tax_bps": 3300,
+  "initial_cash_int": 10000000,
+  "initial_capex_int": 5400000,
+  "years": 3
+}

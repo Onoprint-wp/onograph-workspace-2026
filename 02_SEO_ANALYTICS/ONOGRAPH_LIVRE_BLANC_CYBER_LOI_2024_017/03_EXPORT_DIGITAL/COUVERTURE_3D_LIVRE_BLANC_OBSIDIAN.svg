@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Couverture Livre Blanc Loi 2024/017 ONOGRAPH Cybersecurity">
+  <rect width="900" height="1200" fill="#030A13"/>
+  <rect x="44" y="44" width="812" height="1112" rx="18" fill="#06111D" stroke="#276078" stroke-width="2"/>
+  <rect x="44" y="44" width="24" height="1112" fill="#28D9EB"/>
+
+  <rect x="110" y="104" width="380" height="44" rx="22" fill="#F4CE46"/>
+  <text x="300" y="133" text-anchor="middle" fill="#030A13" font-family="Roboto Condensed, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">LIVRE BLANC EXÉCUTIF B2B • CEMAC</text>
+
+  <text x="110" y="260" fill="#F4F8FC" font-family="Roboto Condensed, Arial, sans-serif" font-size="54" font-weight="700">LOI N° 2024/017 &amp;</text>
+  <text x="110" y="325" fill="#28D9EB" font-family="Roboto Condensed, Arial, sans-serif" font-size="54" font-weight="700">SOUVERAINETÉ DIGITALE</text>
+  <text x="110" y="395" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="25">Guide pratique de conformité technique, gouvernance PSSI</text>
+  <text x="110" y="432" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="25">et Bouclier Humain HCD pour DG, DSI, Institutions et ONG</text>
+
+  <g transform="translate(460, 690)" fill="none">
+    <circle r="165" stroke="#276078" stroke-width="2"/>
+    <path d="M0 -120 L102 -72 L102 22 C102 88 52 135 0 158 C-52 135 -102 88 -102 22 L-102 -72 Z" fill="#0D2231" stroke="#28D9EB" stroke-width="4"/>
+    <path d="M0 -74 L62 -44 L62 15 C62 56 32 86 0 102 C-32 86 -62 56 -62 15 L-62 -44 Z" stroke="#F4CE46" stroke-width="3"/>
+  </g>
+
+  <text x="110" y="1045" fill="#F4F8FC" font-family="Roboto Condensed, Arial, sans-serif" font-size="26" font-weight="700">ONOGRAPH CYBERSECURITY • ONOGRAPH SARL</text>
+  <text x="110" y="1082" fill="#9BB0BE" font-family="JetBrains Mono, monospace" font-size="18">Simbock, Yaoundé • www.onograph.online/cyber</text>
+</svg>

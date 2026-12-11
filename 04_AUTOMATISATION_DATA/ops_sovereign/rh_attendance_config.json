@@ -1,7 +1,9 @@
 {
   "schema_version": "2.1.0",
   "purpose": "Configuration directe de la feuille Google Sheets de presence RH ONOGRAPH (evite l'appel global drive.googleapis.com list).",
-  "spreadsheet_id": "",
+  "spreadsheet_title": "ONOGRAPH - Presence & Imputation Projets 2026",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1LKNnaTFh5_6g0j7AuBQrAQ4sC-ozKR9rJOHzGxL33BU/edit?gid=0#gid=0",
+  "spreadsheet_id": "1LKNnaTFh5_6g0j7AuBQrAQ4sC-ozKR9rJOHzGxL33BU",
   "sheet_range": "Presence!A1:H100",
   "local_csv_fallback_path": "",
   "recipient_draft_email": "onoprint25@gmail.com",

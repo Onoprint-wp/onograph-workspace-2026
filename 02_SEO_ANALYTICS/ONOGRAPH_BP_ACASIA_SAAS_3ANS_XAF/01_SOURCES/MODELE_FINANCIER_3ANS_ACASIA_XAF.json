@@ -1,0 +1,449 @@
+{
+  "currency": "XAF",
+  "tax_regime": "CEMAC_XAF",
+  "sample_year1_billing_taxes": {
+    "tax_regime": "CEMAC_XAF",
+    "montant_ht_int": 54000000,
+    "tva_int": 10395000,
+    "air_int": 2970000,
+    "montant_ttc_int": 64395000,
+    "net_a_payer_int": 51030000
+  },
+  "scenarios": {
+    "pessimistic_80pct": {
+      "cashflow_12m": [
+        {
+          "month": 1,
+          "units": 3,
+          "inflows_int": 1080000,
+          "outflows_int": 2416000,
+          "net_cashflow_int": -1336000,
+          "ending_cash_int": 3264000
+        },
+        {
+          "month": 2,
+          "units": 4,
+          "inflows_int": 1440000,
+          "outflows_int": 2488000,
+          "net_cashflow_int": -1048000,
+          "ending_cash_int": 2216000
+        },
+        {
+          "month": 3,
+          "units": 5,
+          "inflows_int": 1800000,
+          "outflows_int": 2560000,
+          "net_cashflow_int": -760000,
+          "ending_cash_int": 1456000
+        },
+        {
+          "month": 4,
+          "units": 6,
+          "inflows_int": 2160000,
+          "outflows_int": 2632000,
+          "net_cashflow_int": -472000,
+          "ending_cash_int": 984000
+        },
+        {
+          "month": 5,
+          "units": 8,
+          "inflows_int": 2880000,
+          "outflows_int": 2776000,
+          "net_cashflow_int": 104000,
+          "ending_cash_int": 1088000
+        },
+        {
+          "month": 6,
+          "units": 10,
+          "inflows_int": 3600000,
+          "outflows_int": 2920000,
+          "net_cashflow_int": 680000,
+          "ending_cash_int": 1768000
+        },
+        {
+          "month": 7,
+          "units": 11,
+          "inflows_int": 3960000,
+          "outflows_int": 2992000,
+          "net_cashflow_int": 968000,
+          "ending_cash_int": 2736000
+        },
+        {
+          "month": 8,
+          "units": 12,
+          "inflows_int": 4320000,
+          "outflows_int": 3064000,
+          "net_cashflow_int": 1256000,
+          "ending_cash_int": 3992000
+        },
+        {
+          "month": 9,
+          "units": 13,
+          "inflows_int": 4680000,
+          "outflows_int": 3136000,
+          "net_cashflow_int": 1544000,
+          "ending_cash_int": 5536000
+        },
+        {
+          "month": 10,
+          "units": 14,
+          "inflows_int": 5040000,
+          "outflows_int": 3208000,
+          "net_cashflow_int": 1832000,
+          "ending_cash_int": 7368000
+        },
+        {
+          "month": 11,
+          "units": 16,
+          "inflows_int": 5760000,
+          "outflows_int": 3352000,
+          "net_cashflow_int": 2408000,
+          "ending_cash_int": 9776000
+        },
+        {
+          "month": 12,
+          "units": 18,
+          "inflows_int": 6480000,
+          "outflows_int": 3496000,
+          "net_cashflow_int": 2984000,
+          "ending_cash_int": 12760000
+        }
+      ],
+      "min_cash_position_int": 984000,
+      "working_capital_need_int": 0,
+      "pnl_years": [
+        {
+          "year": 1,
+          "units": 120,
+          "revenue_int": 43200000,
+          "variable_costs_int": 8640000,
+          "gross_margin_int": 34560000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 8160000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 6360000,
+          "taxes_int": 2098800,
+          "net_income_int": 4261200
+        },
+        {
+          "year": 2,
+          "units": 168,
+          "revenue_int": 60480000,
+          "variable_costs_int": 12096000,
+          "gross_margin_int": 48384000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 21984000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 20184000,
+          "taxes_int": 6660720,
+          "net_income_int": 13523280
+        },
+        {
+          "year": 3,
+          "units": 235,
+          "revenue_int": 84600000,
+          "variable_costs_int": 16920000,
+          "gross_margin_int": 67680000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 41280000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 39480000,
+          "taxes_int": 13028400,
+          "net_income_int": 26451600
+        }
+      ],
+      "breakeven_annual_revenue_int": 35250000,
+      "breakeven_annual_units": 98
+    },
+    "realistic_100pct": {
+      "cashflow_12m": [
+        {
+          "month": 1,
+          "units": 4,
+          "inflows_int": 1440000,
+          "outflows_int": 2488000,
+          "net_cashflow_int": -1048000,
+          "ending_cash_int": 3552000
+        },
+        {
+          "month": 2,
+          "units": 5,
+          "inflows_int": 1800000,
+          "outflows_int": 2560000,
+          "net_cashflow_int": -760000,
+          "ending_cash_int": 2792000
+        },
+        {
+          "month": 3,
+          "units": 6,
+          "inflows_int": 2160000,
+          "outflows_int": 2632000,
+          "net_cashflow_int": -472000,
+          "ending_cash_int": 2320000
+        },
+        {
+          "month": 4,
+          "units": 8,
+          "inflows_int": 2880000,
+          "outflows_int": 2776000,
+          "net_cashflow_int": 104000,
+          "ending_cash_int": 2424000
+        },
+        {
+          "month": 5,
+          "units": 10,
+          "inflows_int": 3600000,
+          "outflows_int": 2920000,
+          "net_cashflow_int": 680000,
+          "ending_cash_int": 3104000
+        },
+        {
+          "month": 6,
+          "units": 12,
+          "inflows_int": 4320000,
+          "outflows_int": 3064000,
+          "net_cashflow_int": 1256000,
+          "ending_cash_int": 4360000
+        },
+        {
+          "month": 7,
+          "units": 14,
+          "inflows_int": 5040000,
+          "outflows_int": 3208000,
+          "net_cashflow_int": 1832000,
+          "ending_cash_int": 6192000
+        },
+        {
+          "month": 8,
+          "units": 15,
+          "inflows_int": 5400000,
+          "outflows_int": 3280000,
+          "net_cashflow_int": 2120000,
+          "ending_cash_int": 8312000
+        },
+        {
+          "month": 9,
+          "units": 16,
+          "inflows_int": 5760000,
+          "outflows_int": 3352000,
+          "net_cashflow_int": 2408000,
+          "ending_cash_int": 10720000
+        },
+        {
+          "month": 10,
+          "units": 18,
+          "inflows_int": 6480000,
+          "outflows_int": 3496000,
+          "net_cashflow_int": 2984000,
+          "ending_cash_int": 13704000
+        },
+        {
+          "month": 11,
+          "units": 20,
+          "inflows_int": 7200000,
+          "outflows_int": 3640000,
+          "net_cashflow_int": 3560000,
+          "ending_cash_int": 17264000
+        },
+        {
+          "month": 12,
+          "units": 22,
+          "inflows_int": 7920000,
+          "outflows_int": 3784000,
+          "net_cashflow_int": 4136000,
+          "ending_cash_int": 21400000
+        }
+      ],
+      "min_cash_position_int": 2320000,
+      "working_capital_need_int": 0,
+      "pnl_years": [
+        {
+          "year": 1,
+          "units": 150,
+          "revenue_int": 54000000,
+          "variable_costs_int": 10800000,
+          "gross_margin_int": 43200000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 16800000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 15000000,
+          "taxes_int": 4950000,
+          "net_income_int": 10050000
+        },
+        {
+          "year": 2,
+          "units": 210,
+          "revenue_int": 75600000,
+          "variable_costs_int": 15120000,
+          "gross_margin_int": 60480000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 34080000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 32280000,
+          "taxes_int": 10652400,
+          "net_income_int": 21627600
+        },
+        {
+          "year": 3,
+          "units": 294,
+          "revenue_int": 105840000,
+          "variable_costs_int": 21168000,
+          "gross_margin_int": 84672000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 58272000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 56472000,
+          "taxes_int": 18635760,
+          "net_income_int": 37836240
+        }
+      ],
+      "breakeven_annual_revenue_int": 35250000,
+      "breakeven_annual_units": 98
+    },
+    "optimistic_125pct": {
+      "cashflow_12m": [
+        {
+          "month": 1,
+          "units": 5,
+          "inflows_int": 1800000,
+          "outflows_int": 2560000,
+          "net_cashflow_int": -760000,
+          "ending_cash_int": 3840000
+        },
+        {
+          "month": 2,
+          "units": 6,
+          "inflows_int": 2160000,
+          "outflows_int": 2632000,
+          "net_cashflow_int": -472000,
+          "ending_cash_int": 3368000
+        },
+        {
+          "month": 3,
+          "units": 8,
+          "inflows_int": 2880000,
+          "outflows_int": 2776000,
+          "net_cashflow_int": 104000,
+          "ending_cash_int": 3472000
+        },
+        {
+          "month": 4,
+          "units": 10,
+          "inflows_int": 3600000,
+          "outflows_int": 2920000,
+          "net_cashflow_int": 680000,
+          "ending_cash_int": 4152000
+        },
+        {
+          "month": 5,
+          "units": 13,
+          "inflows_int": 4680000,
+          "outflows_int": 3136000,
+          "net_cashflow_int": 1544000,
+          "ending_cash_int": 5696000
+        },
+        {
+          "month": 6,
+          "units": 15,
+          "inflows_int": 5400000,
+          "outflows_int": 3280000,
+          "net_cashflow_int": 2120000,
+          "ending_cash_int": 7816000
+        },
+        {
+          "month": 7,
+          "units": 18,
+          "inflows_int": 6480000,
+          "outflows_int": 3496000,
+          "net_cashflow_int": 2984000,
+          "ending_cash_int": 10800000
+        },
+        {
+          "month": 8,
+          "units": 19,
+          "inflows_int": 6840000,
+          "outflows_int": 3568000,
+          "net_cashflow_int": 3272000,
+          "ending_cash_int": 14072000
+        },
+        {
+          "month": 9,
+          "units": 20,
+          "inflows_int": 7200000,
+          "outflows_int": 3640000,
+          "net_cashflow_int": 3560000,
+          "ending_cash_int": 17632000
+        },
+        {
+          "month": 10,
+          "units": 23,
+          "inflows_int": 8280000,
+          "outflows_int": 3856000,
+          "net_cashflow_int": 4424000,
+          "ending_cash_int": 22056000
+        },
+        {
+          "month": 11,
+          "units": 25,
+          "inflows_int": 9000000,
+          "outflows_int": 4000000,
+          "net_cashflow_int": 5000000,
+          "ending_cash_int": 27056000
+        },
+        {
+          "month": 12,
+          "units": 28,
+          "inflows_int": 10080000,
+          "outflows_int": 4216000,
+          "net_cashflow_int": 5864000,
+          "ending_cash_int": 32920000
+        }
+      ],
+      "min_cash_position_int": 3368000,
+      "working_capital_need_int": 0,
+      "pnl_years": [
+        {
+          "year": 1,
+          "units": 190,
+          "revenue_int": 68400000,
+          "variable_costs_int": 13680000,
+          "gross_margin_int": 54720000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 28320000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 26520000,
+          "taxes_int": 8751600,
+          "net_income_int": 17768400
+        },
+        {
+          "year": 2,
+          "units": 266,
+          "revenue_int": 95760000,
+          "variable_costs_int": 19152000,
+          "gross_margin_int": 76608000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 50208000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 48408000,
+          "taxes_int": 15974640,
+          "net_income_int": 32433360
+        },
+        {
+          "year": 3,
+          "units": 372,
+          "revenue_int": 133920000,
+          "variable_costs_int": 26784000,
+          "gross_margin_int": 107136000,
+          "fixed_costs_int": 26400000,
+          "ebitda_int": 80736000,
+          "depreciation_int": 1800000,
+          "operating_income_int": 78936000,
+          "taxes_int": 26048880,
+          "net_income_int": 52887120
+        }
+      ],
+      "breakeven_annual_revenue_int": 35250000,
+      "breakeven_annual_units": 98
+    }
+  }
+}

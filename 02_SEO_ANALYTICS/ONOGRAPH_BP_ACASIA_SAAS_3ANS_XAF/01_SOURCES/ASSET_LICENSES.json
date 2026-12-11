@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.1.0",
+  "project_ref": "ONO-BP-ACASIA-2026",
+  "ip_compliance": {
+    "is_official_logo": false,
+    "vector_original_oapi_compliant": true,
+    "ai_bitmap_used_only_for_moodboard_or_mockup": true,
+    "contains_human_subjects_ong_terrain": false,
+    "image_rights_release_signed": true,
+    "contains_audio_or_video_music": false,
+    "music_royalty_free_verified": true
+  },
+  "fonts": [],
+  "assets": []
+}

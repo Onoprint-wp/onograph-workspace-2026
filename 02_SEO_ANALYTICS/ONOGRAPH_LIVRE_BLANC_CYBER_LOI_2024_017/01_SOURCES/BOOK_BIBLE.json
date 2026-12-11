@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.1.0",
+  "title": "Loi n° 2024/017 & Souverainete Digitale en Zone CEMAC : Guide Executif de Conformite, Gouvernance Cyber & Bouclier Humain HCD",
+  "target_audience": "Directeurs Generaux (DG), DSI, RSSI, DPO, Directeurs Juridiques, Institutions Publiques et ONG en zone CEMAC",
+  "max_retries_per_chapter": 3,
+  "canonical_facts": [
+    { "key": "Loi_Cameroun_Donnees", "must_contain": "2024/017", "forbidden_values": ["Loi 2018/099"] },
+    { "key": "Echeance_Transitoire", "must_contain": "23 juin 2026", "forbidden_values": ["decembre 2028"] },
+    { "key": "Loi_Cyber_ANTIC", "must_contain": "2010/012", "forbidden_values": ["2010/999"] },
+    { "key": "Taux_TVA_CEMAC", "must_contain": "19,25 %", "forbidden_values": ["20,00 %", "18,00 %"] },
+    { "key": "SLA_Standard_ONOGRAPH", "must_contain": "24h ouvrées", "forbidden_values": ["72h ouvrées"] },
+    { "key": "Pole_01_Offensif_Seuil", "must_contain": "2 500 000 FCFA HT", "forbidden_values": ["500 000 FCFA HT"] },
+    { "key": "Pole_02_CERT_Seuil", "must_contain": "1 800 000 FCFA HT", "forbidden_values": ["300 000 FCFA HT"] },
+    { "key": "Pole_03_GRC_Seuil", "must_contain": "3 000 000 FCFA HT", "forbidden_values": ["700 000 FCFA HT"] },
+    { "key": "Pole_04_HCD_Seuil", "must_contain": "2 200 000 FCFA HT", "forbidden_values": ["400 000 FCFA HT"] },
+    { "key": "Pole_05_Academie_Seuil", "must_contain": "350 000 FCFA HT", "forbidden_values": ["50 000 FCFA HT"] },
+    { "key": "Pole_06_Resilience_Seuil", "must_contain": "2 800 000 FCFA HT", "forbidden_values": ["600 000 FCFA HT"] },
+    { "key": "Siege_Social", "must_contain": "Simbock", "forbidden_values": ["75001 Paris", "Visiona", "Impricloud"] }
+  ],
+  "chapters": [
+    { "number": 1, "title": "Fin de la periode transitoire : ce que change reellement la Loi n° 2024/017 pour les organisations en CEMAC" },
+    { "number": 2, "title": "Cartographie des 6 referentiels applicables : Loi 2024/017, Loi 2010/012 ANTIC, COBAC R-2023, ISO 27001, NIS2/DORA et OWASP" },
+    { "number": 3, "title": "Le Bouclier Technologique : Row-Level Security, AuditLog SHA-256, Coffre-Fort 15 minutes et tests d'intrusion sous mandat" },
+    { "number": 4, "title": "Le Bouclier Humain HCD : pourquoi la sensibilisation visuelle et les kits physiques FOGRA39 reduisent le risque d'intrusion" },
+    { "number": 5, "title": "Resilience operationnelle, sauvegardes immuables 3-2-1 et exercices de restauration froide (RTO < 4h)" },
+    { "number": 6, "title": "Feuille de route 30-60-90 jours, grille d'auto-diagnostic CODIR et budgetisation transparente en FCFA / EUR" }
+  ],
+  "chapter_summaries_300w": {
+    "ch1": "Expose la portee juridique et operationnelle de la Loi camerounaise n° 2024/017 du 23 decembre 2024 apres l'echeance transitoire du 23 juin 2026, les obligations de registre, de consentement, d'analyse d'impact et le plafond de sanction financière.",
+    "ch2": "Articule la Loi 2024/017 avec la Loi 2010/012 (ANTIC), le reglement COBAC R-2023 pour le secteur financier CEMAC, ISO/IEC 27001 (EBIOS RM), NIS2/DORA pour les partenaires europeens et ISO 12647-2 FOGRA39 pour les supports HCD.",
+    "ch3": "Definit les 4 preuves techniques verifiables en audit : isolation PostgreSQL Row-Level Security, journalisation chainee SHA-256, coffre-fort documentaire a liens expirant en 15 minutes et pentest IT/OT avec contre-audit J+30.",
+    "ch4": "Demontre la complementarite entre securite logique et ingenierie pedagogique Human-Centered Design (boites a images bilingues, fiches reflexes plastifiees ONOPRINT, campagnes de phishing simule et arenes CTF).",
+    "ch5": "Formalise le Plan de Reprise et de Continuite d'Activite (ISO 22301) adapte aux contraintes reseau/energie CEMAC : regle 3-2-1 chiffree, mode Offline-First et test trimestriel reel de restauration.",
+    "ch6": "Fournit un plan d'action sequentiel sur 90 jours, une grille d'auto-evaluation en 12 criteres et les repères budgetaires publics des 6 poles d'expertise ONOGRAPH Cybersecurity en FCFA HT et EUR HT."
+  }
+}

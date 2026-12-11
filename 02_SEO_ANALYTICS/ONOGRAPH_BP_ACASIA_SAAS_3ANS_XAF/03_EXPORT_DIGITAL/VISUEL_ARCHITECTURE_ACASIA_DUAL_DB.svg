@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Architecture Acasia SaaS Dual-DB Offline-First ONOGRAPH">
+  <rect width="1200" height="675" fill="#030A13"/>
+  <rect x="32" y="32" width="1136" height="611" rx="18" fill="#06111D" stroke="#276078" stroke-width="2"/>
+
+  <rect x="72" y="72" width="330" height="40" rx="20" fill="#F4CE46"/>
+  <text x="237" y="98" text-anchor="middle" fill="#030A13" font-family="Roboto Condensed, Arial, sans-serif" font-size="17" font-weight="700">ACASIA SAAS • ARCHITECTURE DUAL-DB</text>
+
+  <text x="72" y="162" fill="#F4F8FC" font-family="Roboto Condensed, Arial, sans-serif" font-size="38" font-weight="700">CONTINUITÉ D'ENCAISSEMENT &amp; GOUVERNANCE CEMAC</text>
+
+  <!-- Bloc 1 Local -->
+  <rect x="72" y="220" width="320" height="330" rx="14" fill="#0D2231" stroke="#28D9EB" stroke-width="2"/>
+  <text x="232" y="270" text-anchor="middle" fill="#28D9EB" font-family="Roboto Condensed, Arial, sans-serif" font-size="24" font-weight="700">1. COMPTOIR &amp; ATELIER LOCAL</text>
+  <text x="232" y="325" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">Caisse POS &amp; Kanban Hors-Ligne</text>
+  <text x="232" y="365" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">Calculs entiers stricts XAF</text>
+  <text x="232" y="405" text-anchor="middle" fill="#37D4A1" font-family="JetBrains Mono, monospace" font-size="18">0 perte sous coupure 3G/Fibre</text>
+
+  <!-- Bloc 2 Sync -->
+  <rect x="440" y="220" width="320" height="330" rx="14" fill="#0D2231" stroke="#F4CE46" stroke-width="2"/>
+  <text x="600" y="270" text-anchor="middle" fill="#F4CE46" font-family="Roboto Condensed, Arial, sans-serif" font-size="24" font-weight="700">2. SAS SYNC &amp; COMPTABILITÉ</text>
+  <text x="600" y="325" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">File SyncQueue Idempotente</text>
+  <text x="600" y="365" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">Rapprochement MoMo / Banque</text>
+  <text x="600" y="405" text-anchor="middle" fill="#F4CE46" font-family="JetBrains Mono, monospace" font-size="18">TVA 19,25% • AIR 5,50%</text>
+
+  <!-- Bloc 3 Cloud -->
+  <rect x="808" y="220" width="320" height="330" rx="14" fill="#0D2231" stroke="#37D4A1" stroke-width="2"/>
+  <text x="968" y="270" text-anchor="middle" fill="#37D4A1" font-family="Roboto Condensed, Arial, sans-serif" font-size="24" font-weight="700">3. CLOUD SOUVERAIN &amp; AUDIT</text>
+  <text x="968" y="325" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">PostgreSQL Row-Level Security</text>
+  <text x="968" y="365" text-anchor="middle" fill="#C7D6E1" font-family="Cabin, Arial, sans-serif" font-size="19">Journal chaîné SHA-256 OHADA</text>
+  <text x="968" y="405" text-anchor="middle" fill="#28D9EB" font-family="JetBrains Mono, monospace" font-size="18">Conforme Loi n° 2024/017</text>
+</svg>
