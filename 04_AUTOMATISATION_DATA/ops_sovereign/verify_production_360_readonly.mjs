@@ -216,10 +216,17 @@ async function runLiveReadOnlyAudit() {
       throw new Error(`content=${cRes.status}`);
     }
     const cJson = JSON.parse(cRes.bodyText);
+    // L'API publie les articles sous la cle "blog" (et non "articles").
+    const blogCount = cJson.blog?.length ?? cJson.counts?.blog ?? 0;
+    const portfolioCount = cJson.portfolio?.length ?? 0;
+    const packagesCount = cJson.packages?.length ?? 0;
+    if (blogCount < 7 || portfolioCount < 11 || packagesCount < 10) {
+      throw new Error(`Contenu public incomplet : blog=${blogCount} (min 7), portfolio=${portfolioCount} (min 11), packages=${packagesCount} (min 10)`);
+    }
     return {
-      articles: cJson.articles?.length ?? 0,
-      portfolio: cJson.portfolio?.length ?? 0,
-      packages: cJson.packages?.length ?? 0
+      blog: blogCount,
+      portfolio: portfolioCount,
+      packages: packagesCount
     };
   });
 
