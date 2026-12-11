@@ -192,6 +192,15 @@ async function runLiveReadOnlyAudit() {
     return { workflowsStatus: wRes.status, leadsStatus: lRes.status };
   });
 
+  await probe('P4.5', 'Protection RBAC Cloud 24/7 GET /api/v1/diagnostics/flash-360 & /api/v1/radar/tenders sans jeton -> 401/403', async () => {
+    const dRes = await safeGet(`${TARGETS.mainSite}/api/v1/diagnostics/flash-360?target_entity=DemandeProjet&target_id=dem_probe`);
+    const rRes = await safeGet(`${TARGETS.mainSite}/api/v1/radar/tenders`);
+    if ((dRes.status !== 401 && dRes.status !== 403) || (rRes.status !== 401 && rRes.status !== 403)) {
+      throw new Error(`Attendu 401/403, recu diagnostics=${dRes.status}, radar=${rRes.status}`);
+    }
+    return { diagnosticsStatus: dRes.status, radarStatus: rRes.status };
+  });
+
   // P5 - Portail Client Clean Login Gate & Invariance Demo en memoire
   await probe('P5.1', 'Portail Client /portal et /portal?demo=1 + invariance /api/health', async () => {
     const pClean = await safeGet(`${TARGETS.mainSite}/portal`);
@@ -228,6 +237,17 @@ async function runLiveReadOnlyAudit() {
       portfolio: portfolioCount,
       packages: packagesCount
     };
+  });
+
+  await probe('P6.2', 'Planches CDN Papier a En-Tete 1:1 (/assets/brand/plate_cover & plate_interior)', async () => {
+    const covRes = await safeGet(`${TARGETS.mainSite}/assets/brand/plate_cover_onograph_2026.jpg`);
+    const intRes = await safeGet(`${TARGETS.mainSite}/assets/brand/plate_interior_onograph_2026.jpg`);
+    const covType = (covRes.headers.get('content-type') || '').toLowerCase();
+    const intType = (intRes.headers.get('content-type') || '').toLowerCase();
+    if (covRes.status !== 200 || intRes.status !== 200 || !covType.includes('image/jpeg') || !intType.includes('image/jpeg')) {
+      throw new Error(`cover=${covRes.status} (${covType}), interior=${intRes.status} (${intType})`);
+    }
+    return { coverStatus: covRes.status, interiorStatus: intRes.status };
   });
 
   const failed = checks.filter((c) => c.status === 'FAIL');
