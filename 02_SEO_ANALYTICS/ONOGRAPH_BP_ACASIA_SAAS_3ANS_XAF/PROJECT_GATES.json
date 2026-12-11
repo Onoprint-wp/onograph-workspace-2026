@@ -15,7 +15,11 @@
   },
   "storage_pointers": {
     "notebooklm_notebook_id": "e6f5c3c1-e6e7-4b46-b841-df4dd26a4c4c",
-    "gdrive_sources_folder_id": null,
+    "gdrive_sources_folder_id": "1W1mFq3Cq0b3bzHVwlGzRkL52Ckqw95vXXgylGujdd3c",
+    "google_doc_id": "1W1mFq3Cq0b3bzHVwlGzRkL52Ckqw95vXXgylGujdd3c",
+    "google_doc_url": "https://docs.google.com/document/d/1W1mFq3Cq0b3bzHVwlGzRkL52Ckqw95vXXgylGujdd3c/edit",
+    "google_sheet_pnl_id": "1ID1uVWe1-kdofm3fl8y1bojpcp27GnEiCOAPUp9LGR4",
+    "google_sheet_pnl_url": "https://docs.google.com/spreadsheets/d/1ID1uVWe1-kdofm3fl8y1bojpcp27GnEiCOAPUp9LGR4/edit",
     "cloudflare_r2_prefix": "tenants/org_onograph_sarl/projects/ONO-BP-ACASIA-2026"
   }
 }

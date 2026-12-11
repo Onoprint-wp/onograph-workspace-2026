@@ -15,7 +15,9 @@
   },
   "storage_pointers": {
     "notebooklm_notebook_id": "e6f5c3c1-e6e7-4b46-b841-df4dd26a4c4c",
-    "gdrive_sources_folder_id": null,
+    "gdrive_sources_folder_id": "1xXhoMU0GUUvv3LXf1fUsygMreokWEFVIQF_3FC9wvZU",
+    "google_doc_id": "1xXhoMU0GUUvv3LXf1fUsygMreokWEFVIQF_3FC9wvZU",
+    "google_doc_url": "https://docs.google.com/document/d/1xXhoMU0GUUvv3LXf1fUsygMreokWEFVIQF_3FC9wvZU/edit",
     "cloudflare_r2_prefix": "tenants/org_onograph_sarl/projects/ONO-WP-2026-12"
   }
 }

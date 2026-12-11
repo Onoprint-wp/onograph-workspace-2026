@@ -15,7 +15,9 @@
   },
   "storage_pointers": {
     "notebooklm_notebook_id": "e6f5c3c1-e6e7-4b46-b841-df4dd26a4c4c",
-    "gdrive_sources_folder_id": null,
+    "gdrive_sources_folder_id": "1z0caMhaPxU7dRkKR8EW1EweXoTT_DNYVFnH8_DdO3LQ",
+    "google_sheet_id": "1z0caMhaPxU7dRkKR8EW1EweXoTT_DNYVFnH8_DdO3LQ",
+    "google_sheet_url": "https://docs.google.com/spreadsheets/d/1z0caMhaPxU7dRkKR8EW1EweXoTT_DNYVFnH8_DdO3LQ/edit",
     "cloudflare_r2_prefix": "tenants/org_onograph_sarl/projects/ONO-OMNI-2026-12"
   }
 }
