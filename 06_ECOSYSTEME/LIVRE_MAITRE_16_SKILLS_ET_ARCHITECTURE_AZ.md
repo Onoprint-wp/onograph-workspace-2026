@@ -1,16 +1,16 @@
-# 🏛️ LIVRE MAÎTRE DE L'ARCHITECTURE INDUSTRIELLE : 16 SKILLS (`13 MODULAIRES + 3 SKILL MASTERS A-À-Z`)
+# 🏛️ LIVRE MAÎTRE DE L'ARCHITECTURE INDUSTRIELLE : 18 SKILLS (`15 MODULAIRES + 3 SKILL MASTERS A-À-Z`)
 *Document de Référence Intégral - Écosystème Multi-Agents Antigravity (ONOGRAPH / ONOPRINT / ACASIA)*
 
 ---
 
-## 🧭 1. Vue d'Ensemble de l'Architecture Gigogne (`3 Skill Masters` au-dessus de `13 Skills Modulaires`)
+## 🧭 1. Vue d'Ensemble de l'Architecture Gigogne (`3 Skill Masters` au-dessus de `15 Skills Modulaires` & `Stage-Gate 4 Sorties`)
 
-Notre usine de production logicielle et créative repose sur **16 Skills** organisés en **2 niveaux complémentaires** :
+Notre usine de production logicielle, stratégique et créative repose sur **18 Skills** gouvernés par `SKILL_ROUTING_MATRIX.json` et le contrôleur `Stage-Gate` (`_shared_stage_gates/`), organisés en **2 niveaux complémentaires** :
 1. **Les 3 "SKILL MASTERS" d'Orchestration Bout-en-Bout (`A à Z`)** : Une seule commande pour piloter l'intégralité d'un projet (`T0 ➔ T1 ➔ T1.5 ➔ T2A‖T2B‖T2C ➔ T3 ➔ T4 ➔ T5`) selon sa typologie :
    - 🌐 **`/master-web-az`** : Conception de A à Z d'un Site Vitrine / Landing Page / Catalogue Corporate (`01_SITES_WEB/`)
    - 💻 **`/master-saas-az`** : Conception de A à Z d'un SaaS Web / ERP / Dashboard / POS (`05_APPLICATIONS/`)
    - 📱 **`/master-mobile-az`** : Conception de A à Z d'une Application Mobile (`Expo / React Native / PWA Offline-First`)
-2. **Les 13 Skills Modulaires Spécialisés (`T0` à `T5`)** : Invocables individuellement sur n'importe quel projet existant ou orchestrés automatiquement par les 3 Skill Masters.
+2. **Les 15 Skills Modulaires Spécialisés (`T0` à `T5` + Filières Stratégiques & Éditoriales)** : Invocables individuellement sur n'importe quel `Projet [X]` existant, en ingénierie logicielle comme en études stratégiques, livres blancs ou production créative à 4 sorties normalisées.
 
 ```mermaid
 flowchart TD
@@ -33,15 +33,15 @@ flowchart TD
 
 ---
 
-## 📊 2. Cartographie Complète des 16 Skills Installés
+## 📊 2. Cartographie Complète des 18 Skills Installés
 
-| # | Nom du Skill | Couche / Temps | Rôle Exécutif & Sous-Agents | Sonde Node.js Associée |
+| # | Nom du Skill | Couche / Temps | Rôle Exécutif & Sous-Agents | Sonde Déterministe Associée |
 | :---: | :--- | :---: | :--- | :--- |
 | **01** | **`/agency-guardrails-zero-error`** | `T0` (Constitution) | **1 Juge + 4 Sentinelles** : Bloque les 40 erreurs interdites (8 Tables de la Loi : `U+2014`, `Lorem Ipsum`, `Float` monétaire, oubli `RLS`, boutons morts, collisions Git) + mémoire `LESSONS_LEARNED.md` | `zero_error_gate.js` |
 | **02** | **`/agency-cadrage-360`** | `T1` (Amont) | **1 Lead + 3 Agents** : Diagnostic Socratique ($\le 3\text{ questions}$), Carnet `NotebookLM`, 6 Cahiers des Charges (Grille `40/25/20/15`, Clause PI OHADA) et `.agents/teamwork/HANDOFF.md` ($\le 150\text{ lignes}$) | `init_cadrage_probe.js` |
 | **03** | **`/agency-tech-radar`** | `T1.5` (Stack & Langages) | **1 Architecte + 2 Agents** : Évalue 7 critères dès le départ (dont Intensité IA) et verrouille le langage et la stack (**Profils A à E**) dans `ADR_00_STACK_DECISION.md` avant tout code | `verify_tech_radar_probe.js` |
-| **04** | **`/agency-design-system`** | `T2A` (Design & Motion) | **1 Directeur Artistique + 6 Agents** : Archétypes A à E (`MotionSites` + `unslop` + `Optical Flagship`), `tokens.json` (`tabular-nums`, Light/Dark OLED/Sun Mode), maquettes `.stitch/designs/` et Print `CMJN FOGRA39` (`Bleed 3mm`) | `verify_design_system_probe.js` |
-| **05** | **`/agency-copy-geo-2026`** | `T2B` (Copy, Comms & GEO) | **1 Orchestrateur + 7 Agents (Fiches 00 à 07)** : `00_ENTITY_TRUTH.json`, 9 bots IA, `llms.txt`, JSON-LD `@graph`, BLUF `40-55m`, AEO `35-40m`, Tableaux HTML5 `<table>`, Copy 3 Cerveaux `FR/EN`, Plan Schwartz 30j & 50 requêtes SoV | `verify_geo_deliverables.js` |
+| **04** | **`/agency-design-system`** | `T2A` (Design, Vidéo & Print) | **1 Directeur Artistique + 7 Agents (`SA1..SA7`)** : Archétypes A à E (`Optical Flagship`), `tokens.json` (`tabular-nums`), `.stitch/designs/`, Nano Banana 7 blocs, Packaging 3D, Flow/Veo 3 anti-deepfake & Print `CMJN FOGRA39` (`Bleed 3mm`) | `verify_design_system_probe.js` + `validate_creative_and_prepress.py` |
+| **05** | **`/agency-copy-geo-2026`** | `T2B` (Copy, Omnicanal & GEO) | **1 Orchestrateur + 8 Agents (Fiches 00 à 08)** : `00_ENTITY_TRUTH.json`, `llms.txt`, JSON-LD `@graph`, BLUF/AEO, Copy `FR/EN`, Routage Omnicanal Multi-Marques *Draft-First*, anti-injection `<untrusted_data>` & Pont WhatsApp CRM | `verify_geo_deliverables.js` + `omnicanal_bridge_and_utm.py` |
 | **06** | **`/agency-data-devops`** | `T2C` (DB & Cloud) | **1 Lead + 5 Agents** : Workflow majoritaire `Stitch ➔ Prisma + SQLite local (Offline) ➔ Supabase PostgreSQL (Auth SSR + RLS) ➔ SyncQueue ➔ GitHub Actions ➔ Vercel / EAS` | `verify_data_devops_probe.js` |
 | **07** | **`/web-builder-pro`** | `T3A` (Build Cas 1) | **1 Lead + 4 Constructeurs (`share`)** : Shell `Zero-FOUC` & `i18n FR/EN (+30%)`, Sections conversion BLUF/Simulateur, Pont `/admin` $\leftrightarrow$ Front, Print `@media print` & Support Phygital QR | `verify_web_build_probe.js` |
 | **08** | **`/saas-builder-pro`** | `T3B` (Build Cas 2) | **1 Lead + 5 Constructeurs (`share`)** : RBAC Multi-Tenant & `AuditLog`, Moteur Arithmétique `XAF` en entiers, UI POS/HUD `tabular-nums`, Sync *Offline* `IndexedDB`/`SQLite` & Tickets thermiques `80mm` | `verify_saas_build_probe.js` |
@@ -53,6 +53,8 @@ flowchart TD
 | **14** | **`/master-web-az`** | **MASTER CAS 1 (`A-Z`)** | **1 Super-Orchestrateur + 6 Leads (N1) + 24 Sous-Agents (N2)** : Conception intégrale d'un Site Vitrine / Landing Page (`01_SITES_WEB/`) de `T0` à `T5` | `master_web_pipeline_probe.js` |
 | **15** | **`/master-saas-az`** | **MASTER CAS 2 (`A-Z`)** | **1 Super-Orchestrateur + 6 Leads (N1) + 27 Sous-Agents (N2)** : Conception intégrale d'un SaaS Web / ERP / POS (`05_APPLICATIONS/`) de `T0` à `T5` | `master_saas_pipeline_probe.js` |
 | **16** | **`/master-mobile-az`** | **MASTER CAS 3 (`A-Z`)** | **1 Super-Orchestrateur + 6 Leads (N1) + 26 Sous-Agents (N2)** : Conception intégrale d'une Application Mobile (`Expo / RN / PWA`) de `T0` à `T5` | `master_mobile_pipeline_probe.js` |
+| **17** | **`/agency-business-plan-and-studies`** | `T1 / T5` (Études & Finance) | **1 Directeur d'Études + 6 Chapeaux De Bono CEMAC** : Études en marque blanche (4 phases), Notes Conceptuelles ONG/Institutions, Business Plan bancable 7 étapes + Moteur financier Python entier strict (`XAF` `TVA 19,25%` / `AIR 5,50%` & `EUR` Export UE) | `build_financial_model_xaf.py` |
+| **18** | **`/agency-whitepaper-triz`** | `T2B / T5` (Édition Longue) | **5 Rôles Séquentiels (`Architect`, `Librarian`, `Storyteller`, `Sculptor`, `Guardian >= 8/10`)** : Livres Blancs B2B, Guides HCD & Ebooks 20-100 pages à mémoire persistante `BOOK_BIBLE.json` (zéro contradiction, plafond 3 essais/chapitre) | `verify_whitepaper_quality.py` |
 
 ---
 

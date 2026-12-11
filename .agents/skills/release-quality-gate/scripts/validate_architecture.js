@@ -111,6 +111,7 @@ const expectedRules = [
   'security.md',
   'testing.md',
   'collaboration.md',
+  'omnicanal-and-stage-gates.md',
 ];
 const validTriggers = new Set(['always_on', 'model_decision', 'glob', 'manual']);
 const rulesDir = path.join(rootDir, '.agents', 'rules');
@@ -351,6 +352,7 @@ const expectedDocs = [
   'MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md',
   'MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md',
   'DECISIONS.md',
+  'LEGACY_MIGRATION_MAP.md',
   'run-periodic-audit.ps1',
   'install-onograph-architecture.ps1',
   'rollback-architecture.ps1',
@@ -425,10 +427,10 @@ if (fs.existsSync(fondationsDir)) {
   }
 }
 
-// 5c. Verification optionnelle de l'universalite de 06_ECOSYSTEME/ lorsque present
+// 5c. Verification optionnelle de l'universalite et de la matrice 18 skills de 06_ECOSYSTEME/ lorsque present
 const ecosystemeDir = path.join(rootDir, '06_ECOSYSTEME');
 if (fs.existsSync(ecosystemeDir)) {
-  const ecoTextExts = new Set(['.md', '.json', '.ps1', '.js']);
+  const ecoTextExts = new Set(['.md', '.json', '.ps1', '.js', '.py', '.csv']);
   const clientLeakRe = new RegExp(
     [
       'Ulri' + 'Tech',
@@ -448,7 +450,7 @@ if (fs.existsSync(ecosystemeDir)) {
 
   function scanEcosysteme(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (ent.name === 'node_modules' || ent.name === '.git') continue;
+      if (ent.name === 'node_modules' || ent.name === '.git' || ent.name === '__pycache__') continue;
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
         scanEcosysteme(full);
@@ -470,6 +472,31 @@ if (fs.existsSync(ecosystemeDir)) {
   scanEcosysteme(ecosystemeDir);
   if (ecoLeaks === 0) {
     recordPass(`06_ECOSYSTEME/ verifie (${ecoFilesChecked} fichiers : 100 % universel Projet [X], 0 fuite sectorielle)`);
+  }
+
+  const routingMatrixPath = path.join(ecosystemeDir, 'SKILL_ROUTING_MATRIX.json');
+  const stageGateScriptPath = path.join(ecosystemeDir, '_shared_stage_gates', 'scripts', 'init_and_verify_4outputs.py');
+  if (!fs.existsSync(routingMatrixPath) || !fs.existsSync(stageGateScriptPath)) {
+    recordFail('06_ECOSYSTEME/SKILL_ROUTING_MATRIX.json ou _shared_stage_gates/scripts/init_and_verify_4outputs.py manquant');
+  } else {
+    try {
+      const rm = JSON.parse(fs.readFileSync(routingMatrixPath, 'utf8'));
+      const skillsList = Array.isArray(rm.skills) ? rm.skills : [];
+      const missingSkillMds = skillsList.filter(
+        (s) =>
+          !s.id ||
+          !fs.existsSync(path.join(ecosystemeDir, s.id, 'SKILL.md')) ||
+          !s.probe ||
+          !fs.existsSync(path.join(rootDir, s.probe))
+      );
+      if (skillsList.length !== 18 || missingSkillMds.length > 0) {
+        recordFail(`SKILL_ROUTING_MATRIX.json invalide (attendu 18 skills + sondes resolus, trouve ${skillsList.length}, manquants=${missingSkillMds.length})`);
+      } else {
+        recordPass('Matrice SKILL_ROUTING_MATRIX.json (18/18 SKILL.md + 18/18 sondes) et moteur Stage-Gate 4 sorties conformes');
+      }
+    } catch (err) {
+      recordFail(`06_ECOSYSTEME/SKILL_ROUTING_MATRIX.json : JSON invalide (${err.message})`);
+    }
   }
 }
 

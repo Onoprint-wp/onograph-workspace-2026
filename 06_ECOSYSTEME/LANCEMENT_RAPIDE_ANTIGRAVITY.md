@@ -1,5 +1,5 @@
-# 🚀 GUIDE DE DÉMARRAGE RAPIDE : LES 16 SKILLS (`3 SKILL MASTERS A-À-Z` + `13 MODULAIRES T0 -> T5`)
-*Fiche réflexe opérationnelle de conception de A à Z (Site Web, SaaS/ERP/POS & Application Mobile) - Manuel complet : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` | Mode d'emploi pas-à-pas : `docs/agent-architecture/MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md`*
+# 🚀 GUIDE DE DÉMARRAGE RAPIDE : LES 18 SKILLS (`3 SKILL MASTERS A-À-Z` + `15 MODULAIRES` + `STAGE-GATE 4 SORTIES`)
+*Fiche réflexe opérationnelle de conception logicielle, stratégique, éditoriale et créative - Manuel complet : `docs/agent-architecture/MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md` | Matrice d'unicité : `06_ECOSYSTEME/SKILL_ROUTING_MATRIX.json`*
 
 ---
 
@@ -50,3 +50,16 @@ Exécute /master-mobile-az de A à Z pour :
 | **🛡️ `SOP-04 / T4` (Recette & Evals)** | `/web-qa-auditor` \| `/saas-qa-auditor` \| `/mobile-qa-auditor` | Rendu réel `1440x900` / `390x844` (`visual-validation`), `zero_error_gate.js` & `verify_ai_engineering_probe.js --require-evals` |
 | **🔒 `SOP-05 / Bloc 06` (Pré-Prod & T5)** | `verify_production_gate_probe.js --strict-prod` + `/agency-livrables-pro` | Vérifie `PRODUCTION_READINESS.md` + *Restore Drill* réel (`VALIDE`), génère `07_LIVRABLES_CLIENT/` (**STOP GATE #3**) |
 | **🔄 `SOP-06` (Exploitation Continue)** | `run-periodic-audit.ps1 -Mode Hebdomadaire \| Mensuel` | Surveillance en lecture seule de l'architecture, de `llms.txt` (`<= 30 j`) et des *Restore Drills* (`<= 90 j`) |
+
+---
+
+## 🎯 MODE 3 : USINE STRATÉGIQUE, ÉDITORIALE & CRÉATIVE STAGE-GATE (`6 FILIÈRES / 4 SORTIES`)
+
+Chaque livrable hors code applicatif s'appuie sur le contrôleur déterministe `06_ECOSYSTEME/_shared_stage_gates/scripts/init_and_verify_4outputs.py` (`01_SOURCES`, `02_EXPORT_PRINT`, `03_EXPORT_DIGITAL <= 500 Ko`, `04_VALIDATION_BAT_PV` + manifeste Cloudflare R2 `vault_15m`) :
+
+| Filière Métier (`Stage-Gate`) | Skill Maître Unique | Sonde / Moteur Déterministe (`Exit 0` exigé) |
+| :--- | :--- | :--- |
+| **📊 Business Plan, Étude de Marché & Note Conceptuelle ONG** | `/agency-business-plan-and-studies` | `build_financial_model_xaf.py` (entiers `XAF` DGI/CEMAC & `EUR` Export UE) + `init_and_verify_4outputs.py` |
+| **📘 Livre Blanc B2B, Guide HCD & Ebook (`20-100 pages`)** | `/agency-whitepaper-triz` | `verify_whitepaper_quality.py` (`BOOK_BIBLE.json`, score `>= 8/10`, `0` `U+2014`) + `init_and_verify_4outputs.py` |
+| **🎨 Identité OAPI, Print `FOGRA39`, Packaging 3D & Vidéo Veo 3** | `/agency-design-system` (`SA7`) | `validate_creative_and_prepress.py` (Nano Banana 7 blocs, `300 DPI`, `Bleed 3mm`, anti-deepfake) + `init_and_verify_4outputs.py` |
+| **📣 Calendrier Omnicanal Multi-Marques & Pont WhatsApp CRM** | `/agency-copy-geo-2026` (`Fiche 08`) | `omnicanal_bridge_and_utm.py` (sas *Draft-First* `APPROUVE_HUMAIN`, `<untrusted_data>`, UTM) |

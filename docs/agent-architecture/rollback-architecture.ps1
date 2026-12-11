@@ -23,6 +23,7 @@ $managedPaths = @(
     ".agents\rules\architecture.md",
     ".agents\rules\code-quality.md",
     ".agents\rules\collaboration.md",
+    ".agents\rules\omnicanal-and-stage-gates.md",
     ".agents\rules\design-system.md",
     ".agents\rules\security.md",
     ".agents\rules\testing.md",

@@ -24,6 +24,11 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: 1. Validation Architecture Agentique ONOGRAPH v1.0
         run: node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
 
@@ -31,6 +36,12 @@ jobs:
         run: |
           if [ -f "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" ]; then
             node "06_ECOSYSTEME/agency-guardrails-zero-error/scripts/zero_error_gate.js" "."
+          fi
+
+      - name: 2b. Suite de Simulations Deterministes v2.1 (si ops_sovereign present)
+        run: |
+          if [ -f "04_AUTOMATISATION_DATA/ops_sovereign/run_simulations_suite.py" ]; then
+            python3 "04_AUTOMATISATION_DATA/ops_sovereign/run_simulations_suite.py"
           fi
 
       - name: 3. Audit Zero-Trust des Projets Actifs (Securite, Clean Code 85/15, Editorial, LLMOps & Build)
@@ -45,6 +56,10 @@ jobs:
                 [ -d "$dir" ] || continue
                 if [ -f "$dir/.onograph-training-sample" ]; then
                   echo "[INFO] Cas d'ecole ignore en CI : $dir"
+                  continue
+                fi
+                if [ "$(basename "$dir")" = "ops_sovereign" ]; then
+                  echo "[INFO] Outillage souverain du workspace (deja teste en 2b) ignore du scan projets clients : $dir"
                   continue
                 fi
                 non_keep=$(find "$dir" -mindepth 1 -maxdepth 1 ! -name ".gitkeep" | wc -l)

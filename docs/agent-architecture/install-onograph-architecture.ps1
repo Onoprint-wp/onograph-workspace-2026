@@ -43,6 +43,7 @@ $filesToDeploy = @(
     ".agents\rules\architecture.md",
     ".agents\rules\code-quality.md",
     ".agents\rules\collaboration.md",
+    ".agents\rules\omnicanal-and-stage-gates.md",
     ".agents\rules\design-system.md",
     ".agents\rules\security.md",
     ".agents\rules\testing.md",
@@ -98,6 +99,7 @@ $filesToDeploy = @(
     "docs\agent-architecture\MANUEL_PROCEDURE_MODEL_TO_REAL_PRODUCT.md",
     "docs\agent-architecture\MODE_EMPLOI_MODEL_TO_REAL_PRODUCT.md",
     "docs\agent-architecture\DECISIONS.md",
+    "docs\agent-architecture\LEGACY_MIGRATION_MAP.md",
     "docs\agent-architecture\visuel-onograph-architecture-v1.png",
     "docs\agent-architecture\visuel-onograph-architecture-v1.html",
     "docs\agent-architecture\visuel-sop-model-to-real-product.png",
@@ -184,6 +186,7 @@ $guardLines = @(
     "*.db",
     "*.db-journal",
     "**/_COFFRE_ACCES_HORS_GIT/",
+    "**/_LEGACY_READONLY/",
     "**/_ARCHIVE_DEBUG/",
     ".backup_*/"
 )

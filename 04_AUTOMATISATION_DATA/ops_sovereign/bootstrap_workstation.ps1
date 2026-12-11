@@ -1,7 +1,7 @@
 # bootstrap_workstation.ps1
 # Verification non destructive d'un poste collaborateur (Multi-PC Onboarding ONOGRAPH v2.1)
 param(
-    [string]$WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+    [string]$WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "../.." )).Path
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,8 +23,8 @@ foreach ($cmd in @("node", "python", "git")) {
 }
 
 # 2. Verification du hook pre_tool_guard.js
-$hooksPath = Join-Path $WorkspaceRoot ".agents\hooks.json"
-$guardPath = Join-Path $WorkspaceRoot ".agents\scripts\pre_tool_guard.js"
+$hooksPath = Join-Path $WorkspaceRoot ".agents/hooks.json"
+$guardPath = Join-Path $WorkspaceRoot ".agents/scripts/pre_tool_guard.js"
 if ((Test-Path $hooksPath) -and (Test-Path $guardPath)) {
     $hooksJson = Get-Content $hooksPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $guardEntry = $hooksJson.'onograph-destructive-command-guard'
@@ -40,15 +40,16 @@ if ((Test-Path $hooksPath) -and (Test-Path $guardPath)) {
 }
 
 # 3. Verification de la matrice des 18 skills
-$matrixPath = Join-Path $WorkspaceRoot "06_ECOSYSTEME\SKILL_ROUTING_MATRIX.json"
+$matrixPath = Join-Path $WorkspaceRoot "06_ECOSYSTEME/SKILL_ROUTING_MATRIX.json"
 if (Test-Path $matrixPath) {
     $matrix = Get-Content $matrixPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $count = $matrix.skills.Count
     $missingSkills = 0
     foreach ($s in $matrix.skills) {
-        $sp = Join-Path $WorkspaceRoot $s.skill_md
+        $relSkill = if ($s.skill_md) { $s.skill_md } else { "06_ECOSYSTEME/$($s.id)/SKILL.md" }
+        $sp = Join-Path $WorkspaceRoot $relSkill
         if (-not (Test-Path $sp)) {
-            Write-Host "[FAIL] SKILL.md introuvable : $($s.skill_md)"
+            Write-Host "[FAIL] SKILL.md introuvable : $relSkill"
             $missingSkills++
         }
     }

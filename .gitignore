@@ -39,6 +39,8 @@ venv/
 # Coffres d'accès, sauvegardes temporaires & archives de débogage
 00_BRIEF_ET_INTRANTS/_COFFRE_ACCES_HORS_GIT/
 **/_COFFRE_ACCES_HORS_GIT/
+_LEGACY_READONLY/
+**/_LEGACY_READONLY/
 _ARCHIVE_DEBUG/
 **/_ARCHIVE_DEBUG/
 .backup_*/
