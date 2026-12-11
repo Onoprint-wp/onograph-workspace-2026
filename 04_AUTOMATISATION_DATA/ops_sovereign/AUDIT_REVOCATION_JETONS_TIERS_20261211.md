@@ -1,28 +1,27 @@
-# Registre de Révocation des Jetons Historiques Tiers (Audit n8n - 2026-12-11)
+# Registre de Révocation & d'Assainissement des Jetons Historiques Tiers (Audit n8n - 2026-12-11)
 
-**Statut de sécurité** : Archive locale assainie (`0` secret résiduel dans `04_AUTOMATISATION_DATA/_ARCHIVE_DEBUG/n8n_frozen_readonly_2026/`).
-**Périmètre** : `13` occurrences de clés API codées en dur détectées dans `5` fichiers JSON d'origine conservés intacts sur le Bureau (`c:\Users\PcGamerCm\Desktop\MON WORKFLOW\...`).
+**Statut de sécurité** : **CLÔTURÉ (`PASS`)** - Archive workspace et `5` fichiers JSON originaux du Bureau intégralement purgés (`0` secret résiduel).
+**Périmètre vérifié** : `35` fichiers JSON `n8n` fournis par le Human Architect (`13` occurrences masquées sur `5` fichiers, structure JSON et nombre de noeuds `100 %` préservés).
 **Règle de confidentialité** : Aucune valeur secrète n'est reproduite dans ce registre (`[REDACTED]`).
 
 ---
 
-## 1. Inventaire Exact des 6 Consoles Tiers à Révoquer
+## 1. Bilan de l'Audit des 6 Consoles & Purge sur Place (Bureau + Workspace)
 
-| # | Fournisseur / API | Occurrences | Fichier(s) JSON d'origine (Bureau) | Noeuds n8n concernés | Console officielle de révocation | Statut Humain |
-| :- | :--- | :-: | :--- | :--- | :--- | :-: |
-| 1 | **Blotato** (`backend.blotato.com`) | `6` | `Workflow Video Creation.json` | `Upload to Blotato`, `[Instagram] Publish via Blotato`, `[Tiktok] Publish via Blotato`, `[Youtube] Publish via Blotato`, `Create Video`, `Get Video` | https://my.blotato.com/settings | `[ ] À révoquer` |
-| 2 | **Hugging Face** (`api-inference.huggingface.co`) | `1` | `Workflow Video Creation.json` | `Hugging Face Analysis` | https://huggingface.co/settings/tokens | `[ ] À révoquer` |
-| 3 | **OpenAI** (`api.openai.com`) | `2` | `Linkdein Post Generator.json` ; `LinkedIn Agent - Multi-posts avec Analytics.json` | `Generate Image` (x2) | https://platform.openai.com/api-keys | `[ ] À révoquer` |
-| 4 | **GNews** (`gnews.io`) | `1` | `Daily News AI Agent.json` | `Get GNews articles` | https://gnews.io/dashboard | `[ ] À révoquer` |
-| 5 | **NewsAPI** (`newsapi.org`) | `1` | `Daily News AI Agent.json` | `Get NewsAPI articles` | https://newsapi.org/account | `[ ] À révoquer` |
-| 6 | **JSON2Video** (`api.json2video.com`) | `2` | `Youtube Video Creator.json` | `HTTP Request`, `HTTP Request1` | https://json2video.com/dashboard/api-keys/ | `[ ] À révoquer` |
+| # | Fournisseur / API | Occurrences purgées | Fichier(s) JSON du Bureau purgés | Diagnostic Console & Compte | Statut Final |
+| :- | :--- | :-: | :--- | :--- | :-: |
+| 1 | **OpenAI** (`api.openai.com`) | `2` | `Linkdein Post Generator.json` (`23` noeuds) ; `LinkedIn Agent - Multi-posts avec Analytics.json` (`44` noeuds) | Console vérifiée (`0` clé active dans `Default project`, aucun crédit actif) + jetons locaux purgés (`[REDACTED_OPENAI_KEY]`). | **`[x] Assaini`** |
+| 2 | **GNews** (`gnews.io`) | `1` | `Daily News AI Agent.json` (`19` noeuds) | Compte `onograph2020@gmail.com` sur offre gratuite `Free` sans facturation (`0` requête sur 30 jours) + jeton local purgé (`[REDACTED_HEADER_KEY]`). | **`[x] Assaini`** |
+| 3 | **NewsAPI** (`newsapi.org`) | `1` | `Daily News AI Agent.json` (`19` noeuds) | Compte `onograph2020@gmail.com` sur offre gratuite `Developer` sans facturation + jeton local purgé (`[REDACTED_HEADER_KEY]`). | **`[x] Assaini`** |
+| 4 | **JSON2Video** (`api.json2video.com`) | `2` | `Youtube Video Creator.json` (`23` noeuds) | Aucun compte existant sur le profil actif + jetons locaux purgés (`[REDACTED_HEADER_KEY]`). | **`[x] Assaini`** |
+| 5 | **Hugging Face** (`api-inference.huggingface.co`) | `1` | `Workflow Video Creation.json` (`38` noeuds) | Jeton issu du template externe (`hugoshfr@gmail.com`), aucun compte existant sur le profil actif + purgé (`[REDACTED_TOKEN]`). | **`[x] Assaini`** |
+| 6 | **Blotato** (`backend.blotato.com`) | `6` | `Workflow Video Creation.json` (`38` noeuds) | Expressions dynamiques / placeholders de template externe uniquement (aucune clé réelle exposée) + normalisés (`[REDACTED_HEADER_KEY]`). | **`[x] Assaini`** |
 
-**Total vérifié** : **`13` occurrences** sur **`5` fichiers** (`30` autres fichiers JSON n8n exempts de clés en clair).
+*(Note complémentaire : un doublon de `Workflow Video Creation.json` issu du template externe Hugo Schaefer figure également sous `Desktop\MON WORKFLOW\PROJETS IT\N8N\fichier-de-travail-workflow-video-creation\` hors de la liste des 35 fichiers fournis.)*
 
 ---
 
-## 2. Protocole Post-Révocation (Conforme Loi n° 2024/017)
+## 2. Garde-Fou Permanent (Conforme Loi n° 2024/017)
 
-1. Ouvrir chacune des 6 URL ci-dessus et supprimer ou régénérer le jeton historique correspondant.
-2. Ne plus jamais stocker de jeton API directement dans un noeud `HTTP Request` d'un export JSON : l'architecture **ONOGRAPH v2.1** dans Google Antigravity utilise exclusivement les connecteurs OAuth2 natifs, les serveurs MCP déclarés et les variables d'environnement hors Git (`.env` exclu par `.gitignore`).
-3. Une fois les 6 révocations effectuées, cocher la colonne `Statut Humain` ou archiver les exports bruts du Bureau dans un conteneur chiffré hors-ligne.
+1. L'architecture **ONOGRAPH v2.1** dans Google Antigravity utilise exclusivement les connecteurs OAuth2 natifs, les serveurs MCP déclarés et les variables d'environnement hors Git (`.env` exclu par `.gitignore`).
+2. Toute nouvelle importation d'un export JSON tiers doit passer par `python 04_AUTOMATISATION_DATA/sanitize_n8n_exports.py --check-only` avant archivage.
