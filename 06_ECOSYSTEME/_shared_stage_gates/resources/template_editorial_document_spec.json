@@ -1,0 +1,80 @@
+{
+  "schema_version": "2026.1",
+  "doc_meta": {
+    "category_eyebrow": "PROPOSITION TECHNIQUE & NOTE DE CADRAGE",
+    "title": "{{TITRE_DU_DOCUMENT}}",
+    "subtitle": "Architecture cible, feuille de route operationnelle et cadrage budgetaire - Projet [X]",
+    "recipient_company": "{{NOM_DE_L_ENTREPRISE}}",
+    "recipient_attention": "Direction Generale / Comite de Pilotage",
+    "reference": "REF-2026-PRJ-X-001",
+    "issue_date": "2026-12-11",
+    "version_status": "v1.0 - Brouillon soumis au Stop Gate",
+    "classification": "C1 - RESTREINT CLIENT",
+    "include_toc": true,
+    "include_signature_block": true
+  },
+  "sections": [
+    {
+      "heading": "1. Synthese executive et objectifs du Projet [X]",
+      "level": 1,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce gabarit editorial maitre structure l'ensemble des livrables longs et notes de cadrage du Projet [X] avec une hierarchie typographique stable, un vrai saut de page apres couverture et une numerotation automatique."
+        },
+        {
+          "type": "callout",
+          "title": "Point de controle Stage-Gate",
+          "tone": "accent",
+          "text": "Toute proposition financiere ou technique demeure au statut Brouillon tant que le Stop Gate humain n'a pas ete valide."
+        }
+      ]
+    },
+    {
+      "heading": "1.1 Perimetre fonctionnel et livrables attendus",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Audit initial passif non intrusif et diagnostic de conformite technique.",
+            "Conception et production des supports selon le socle des 4 remises normalisees.",
+            "Validation contradictoire par Bon a Tirer (BAT) ou Proces-Verbal de recette OHADA."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "2. Estimation budgetaire indicative (Entiers stricts)",
+      "level": 1,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les montants ci-dessous sont exprimes en entiers stricts, sans virgule flottante, conformement aux regles fiscales CEMAC / OHADA (TVA 19,25 %)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            { "header": "Poste / Livrable Projet [X]", "align": "left", "width_pct": 46 },
+            { "header": "Delai", "align": "center", "width_pct": 16 },
+            { "header": "Statut initial", "align": "center", "width_pct": 16 },
+            { "header": "Montant HT (XAF)", "align": "right", "width_pct": 22 }
+          ],
+          "rows": [
+            ["Lot 1 - Cadrage strategique et architecture cible", "J+5", "Planifie 0 %", "450 000"],
+            ["Lot 2 - Deploiement operationnel et controle qualite", "J+20", "Planifie 0 %", "1 200 000"],
+            ["Sous-total HT", "-", "-", "1 650 000"],
+            ["TVA CEMAC (19,25 %)", "-", "-", "317 625"],
+            ["Total TTC", "-", "A valider", "1 967 625"]
+          ]
+        }
+      ]
+    }
+  ],
+  "signatures": {
+    "left_party_label": "Pour l'Emetteur",
+    "left_party_role": "Direction Generale / Pilotage",
+    "right_party_label": "Pour le Client ({{NOM_DE_L_ENTREPRISE}})",
+    "right_party_role": "Bon pour accord, date, cachet et signature"
+  }
+}

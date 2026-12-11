@@ -1,0 +1,187 @@
+{
+  "schema_version": "2026.2",
+  "description": "Profils officiels du Systeme de Design Documentaire Dynamique ONOGRAPH SARL (Fidelite 1:1 aux 2 planches plein bord A4 du papier a en-tete + Mode Marque Blanche)",
+  "default_variant": "onograph_360",
+  "variants": {
+    "onograph_360": {
+      "label": "ONOGRAPH Groupe & Studio 360 (Papier a en-tete 1:1 - 2026)",
+      "is_white_label": false,
+      "division_badge": "ONOGRAPH GROUPE • STUDIO 360°",
+      "classification_default": "C1 - RESTREINT CLIENT",
+      "background_plates": {
+        "cover_path": "assets/plate_cover_onograph_2026.jpg",
+        "interior_path": "assets/plate_interior_onograph_2026.jpg"
+      },
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Nous reinventons votre image !",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaounde",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://www.onograph.online",
+        "legal_compliance_note": "Loi n° 2024/017"
+      },
+      "palette": {
+        "primary_accent": "#E7C02F",
+        "primary_accent_ink": "#1C1C1B",
+        "secondary_accent": "#B32940",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#1C1C1B",
+        "dark_surface_ink": "#F8FAFC",
+        "heading_ink": "#1C1C1B",
+        "subheading_ink": "#B32940",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#FEF9E7",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "cover_title_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
+        "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+      }
+    },
+    "onograph_cyber": {
+      "label": "ONOGRAPH Cybersecurity (Papier a en-tete 1:1 - 2026)",
+      "is_white_label": false,
+      "division_badge": "ONOGRAPH CYBERSECURITY • AUDIT & GOUVERNANCE",
+      "classification_default": "C2 - CONFIDENTIEL DIRECTION",
+      "background_plates": {
+        "cover_path": "assets/plate_cover_onograph_2026.jpg",
+        "interior_path": "assets/plate_interior_onograph_2026.jpg"
+      },
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Protegez vos systemes. Preparez vos equipes.",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaounde",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://cyber.onograph.online",
+        "legal_compliance_note": "Conformite Loi n° 2024/017 • ISO 27001"
+      },
+      "palette": {
+        "primary_accent": "#E7C02F",
+        "primary_accent_ink": "#1C1C1B",
+        "secondary_accent": "#B32940",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#030A13",
+        "dark_surface_ink": "#F4F8FC",
+        "heading_ink": "#030A13",
+        "subheading_ink": "#B32940",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#FEF9E7",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "cover_title_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
+        "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+      }
+    },
+    "onograph_onoprint": {
+      "label": "ONOPRINT - Impression HD & Kits HCD (Papier a en-tete 1:1 - 2026)",
+      "is_white_label": false,
+      "division_badge": "DIVISION ONOPRINT • IMPRESSION HD FOGRA39 & HCD",
+      "classification_default": "C1 - DOSSIER TECHNIQUE & BAT",
+      "background_plates": {
+        "cover_path": "assets/plate_cover_onograph_2026.jpg",
+        "interior_path": "assets/plate_interior_onograph_2026.jpg"
+      },
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Impression Industrielle HD FOGRA39 & Kits HCD",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaounde",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://www.onograph.online",
+        "legal_compliance_note": "Norme FOGRA39 • 300 DPI • Bleed 3 mm"
+      },
+      "palette": {
+        "primary_accent": "#E7C02F",
+        "primary_accent_ink": "#1C1C1B",
+        "secondary_accent": "#B32940",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#1C1C1B",
+        "dark_surface_ink": "#F8FAFC",
+        "heading_ink": "#1C1C1B",
+        "subheading_ink": "#B32940",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#FEF9E7",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "cover_title_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
+        "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+      }
+    },
+    "white_label": {
+      "label": "Marque Blanche Client (Etudes & Sous-Traitance)",
+      "is_white_label": true,
+      "division_badge": "ETUDE STRATEGIQUE & NOTE D'ANALYSE",
+      "classification_default": "CONFIDENTIEL - MARQUE BLANCHE",
+      "organization": {
+        "legal_name": "",
+        "tagline": "",
+        "rccm": "",
+        "niu": "",
+        "address": "",
+        "phone_primary": "",
+        "whatsapp": "",
+        "email": "",
+        "website": "",
+        "legal_compliance_note": "Document confidentiel etabli en marque blanche pour l'usage exclusif du commanditaire"
+      },
+      "palette": {
+        "primary_accent": "#0F172A",
+        "primary_accent_ink": "#F8FAFC",
+        "secondary_accent": "#334155",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#0F172A",
+        "dark_surface_ink": "#F8FAFC",
+        "heading_ink": "#0F172A",
+        "subheading_ink": "#334155",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#F1F5F9",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "cover_title_font": "Arial",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Segoe UI', Arial, sans-serif",
+        "web_body_stack": "'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "Consolas, monospace"
+      }
+    }
+  }
+}

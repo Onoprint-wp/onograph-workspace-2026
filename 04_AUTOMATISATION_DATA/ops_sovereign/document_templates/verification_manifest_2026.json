@@ -1,0 +1,78 @@
+{
+  "schema_version": "2026.2",
+  "required_agency_tokens": [
+    "ONOGRAPH SARL",
+    "RC/YAO/2016/A/2987",
+    "M052618688915Y",
+    "Simbock",
+    "+237 670 72 80 87",
+    "+237 692 68 37 58",
+    "info@onograph.online"
+  ],
+  "forbidden_legacy_tokens": [
+    "P019212502709X",
+    "NGONMEDA",
+    "Visiona",
+    "Impricloud"
+  ],
+  "forbidden_in_white_label": [
+    "ONOGRAPH",
+    "ONOPRINT",
+    "M052618688915Y",
+    "RC/YAO/2016/A/2987",
+    "Simbock",
+    "onograph.online"
+  ],
+  "items": [
+    {
+      "id": "papier_entete_vierge_1to1",
+      "variant": "onograph_360",
+      "blank_letterhead": true,
+      "is_white_label": false,
+      "expect_full_bleed_plates": true,
+      "max_docx_kb": 1100,
+      "docx": "PAPIER_ENTETE_MAITRE_ONOGRAPH_2026_VIERGE.docx",
+      "html": "PAPIER_ENTETE_MAITRE_ONOGRAPH_2026_VIERGE.html"
+    },
+    {
+      "id": "onograph_360_structured",
+      "variant": "onograph_360",
+      "blank_letterhead": false,
+      "is_white_label": false,
+      "expect_full_bleed_plates": true,
+      "max_docx_kb": 1100,
+      "docx": "GABARIT_MAITRE_ONOGRAPH_2026_GROUPE_360.docx",
+      "html": "GABARIT_MAITRE_ONOGRAPH_2026_GROUPE_360.html"
+    },
+    {
+      "id": "onograph_cyber_structured",
+      "variant": "onograph_cyber",
+      "blank_letterhead": false,
+      "is_white_label": false,
+      "expect_full_bleed_plates": true,
+      "max_docx_kb": 1100,
+      "docx": "GABARIT_MAITRE_ONOGRAPH_2026_CYBER.docx",
+      "html": "GABARIT_MAITRE_ONOGRAPH_2026_CYBER.html"
+    },
+    {
+      "id": "onograph_onoprint_structured",
+      "variant": "onograph_onoprint",
+      "blank_letterhead": false,
+      "is_white_label": false,
+      "expect_full_bleed_plates": true,
+      "max_docx_kb": 1100,
+      "docx": "GABARIT_MAITRE_ONOGRAPH_2026_ONOPRINT.docx",
+      "html": "GABARIT_MAITRE_ONOGRAPH_2026_ONOPRINT.html"
+    },
+    {
+      "id": "white_label_structured",
+      "variant": "white_label",
+      "blank_letterhead": false,
+      "is_white_label": true,
+      "expect_full_bleed_plates": false,
+      "max_docx_kb": 180,
+      "docx": "GABARIT_MAITRE_MARQUE_BLANCHE_2026.docx",
+      "html": "GABARIT_MAITRE_MARQUE_BLANCHE_2026.html"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITRE_DU_DOCUMENT}}</title>
+  <style>
+    :root {
+      --primary: #0F172A;
+      --primary-ink: #F8FAFC;
+      --secondary: #334155;
+      --dark-surface: #0F172A;
+      --dark-ink: #F8FAFC;
+      --heading-ink: #0F172A;
+      --subheading-ink: #334155;
+      --body-ink: #1E293B;
+      --muted-ink: #475569;
+      --surface-tint: #F8FAFC;
+      --callout-bg: #F1F5F9;
+      --border-subtle: #CBD5E1;
+      --font-heading: 'Segoe UI', Arial, sans-serif;
+      --font-body: 'Segoe UI', Calibri, Arial, sans-serif;
+      --font-mono: Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    @page { size: A4 portrait; margin: 0; }
+    body {
+      margin: 0;
+      padding: 24px 0;
+      background: #CBD5E1;
+      color: var(--body-ink);
+      font-family: var(--font-body);
+      font-size: 10.5pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      padding: 25mm 20mm 27mm 20mm;
+      background-color: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .a4-sheet--cover {  }
+    .a4-sheet--interior {  }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .a4-sheet { margin: 0; box-shadow: none; }
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .plate-cover-title {
+      font-family: var(--font-heading);
+      font-size: 28pt;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--heading-ink);
+      margin: 0 0 10px 0;
+      padding-right: 45mm;
+      border: none;
+    }
+    .plate-cover-sub {
+      font-size: 11pt;
+      color: var(--muted-ink);
+      margin: 0 0 16px 0;
+      padding-right: 68mm;
+    }
+    .plate-att-label {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #B32940;
+      margin: 10px 0 4px 0;
+      padding-right: 80mm;
+    }
+    .plate-company-name {
+      font-family: var(--font-heading);
+      font-size: 26pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--heading-ink);
+      margin: 0 0 8px 0;
+      padding-right: 80mm;
+    }
+    .plate-cover-meta {
+      font-size: 8.8pt;
+      color: var(--muted-ink);
+      padding-right: 82mm;
+    }
+    .plate-page-num {
+      position: absolute;
+      top: 22mm;
+      right: 25mm;
+      font-size: 8.5pt;
+      color: var(--muted-ink);
+    }
+    .wl-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 8.5pt;
+      color: var(--muted-ink);
+    }
+    .wl-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+      font-size: 8pt;
+      color: var(--muted-ink);
+      text-align: center;
+    }
+    .wl-footer--row {
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .toc-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .toc-title { font-family: var(--font-heading); font-weight: 700; font-size: 9.8pt; color: var(--heading-ink); margin-bottom: 4px; }
+    .toc-l1 { font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--heading-ink); margin-bottom: 2px; }
+    .toc-l2 { font-size: 8.6pt; color: var(--muted-ink); padding-left: 12px; margin-bottom: 2px; }
+    main h1 {
+      font-family: var(--font-heading);
+      font-size: 14.5pt;
+      color: var(--heading-ink);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 3px;
+      margin: 14px 0 7px 0;
+    }
+    main h2 {
+      font-family: var(--font-heading);
+      font-size: 12pt;
+      color: var(--subheading-ink);
+      margin: 11px 0 5px 0;
+    }
+    main h3 {
+      font-family: var(--font-heading);
+      font-size: 10.5pt;
+      color: var(--body-ink);
+      margin: 8px 0 4px 0;
+    }
+    p { margin: 0 0 7px 0; }
+    ul, ol { margin: 0 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      padding: 9px 13px;
+      margin: 8px 0 12px 0;
+    }
+    .callout--alert { border-left-color: var(--secondary); }
+    .callout-title { font-family: var(--font-heading); font-weight: 700; color: var(--heading-ink); margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 9pt; }
+    th {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--primary);
+    }
+    td { padding: 6px 9px; border-bottom: 1px solid var(--border-subtle); }
+    tbody tr:nth-child(even) { background: var(--surface-tint); }
+    tbody tr.row-total {
+      background: var(--callout-bg);
+      font-weight: 700;
+      color: var(--heading-ink);
+      border-top: 1.5px solid var(--heading-ink);
+      border-bottom: 2px solid var(--heading-ink);
+    }
+    td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .sig-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--primary);
+      padding: 10px 12px 32px 12px;
+    }
+    .sig-title { font-family: var(--font-heading); font-weight: 700; font-size: 9.2pt; color: var(--heading-ink); }
+    .sig-role { font-size: 8.2pt; color: var(--muted-ink); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <section class="a4-sheet a4-sheet--cover">
+    
+        <div style="margin-top:20mm;">
+          <h1 class="plate-cover-title" style="padding-right:0;">{{TITRE_DU_DOCUMENT}}</h1>
+          <p class="plate-cover-sub" style="padding-right:0;">Architecture cible, feuille de route operationnelle et cadrage budgetaire - Projet [X]</p>
+          <div class="plate-att-label" style="color:var(--secondary);padding-right:0;">À l'attention de :</div>
+          <div class="plate-company-name" style="padding-right:0;">{{NOM_DE_L_ENTREPRISE}}</div>
+        </div>
+        <div class="wl-footer">Document confidentiel etabli en marque blanche pour l&#x27;usage exclusif du commanditaire</div>
+        
+  </section>
+  <section class="a4-sheet a4-sheet--interior">
+    
+        <header class="wl-header">
+          <span>REF-2026-PRJ-X-001</span>
+          <span>{{TITRE_DU_DOCUMENT}}</span>
+        </header>
+        <main><div class="toc-card"><div class="toc-title">SOMMAIRE EXECUTIF</div><div class="toc-l1">• 1. Synthese executive et objectifs du Projet [X]</div><div class="toc-l2">- 1.1 Perimetre fonctionnel et livrables attendus</div><div class="toc-l1">• 2. Estimation budgetaire indicative (Entiers stricts)</div></div><h1>1. Synthese executive et objectifs du Projet [X]</h1><p>Ce gabarit editorial maitre structure l&#x27;ensemble des livrables longs et notes de cadrage du Projet [X] avec une hierarchie typographique stable, un vrai saut de page apres couverture et une numerotation automatique.</p><div class="callout"><div class="callout-title">Point de controle Stage-Gate</div><div>Toute proposition financiere ou technique demeure au statut Brouillon tant que le Stop Gate humain n&#x27;a pas ete valide.</div></div><h2>1.1 Perimetre fonctionnel et livrables attendus</h2><ul><li>Audit initial passif non intrusif et diagnostic de conformite technique.</li><li>Conception et production des supports selon le socle des 4 remises normalisees.</li><li>Validation contradictoire par Bon a Tirer (BAT) ou Proces-Verbal de recette OHADA.</li></ul><h1>2. Estimation budgetaire indicative (Entiers stricts)</h1><p>Les montants ci-dessous sont exprimes en entiers stricts, sans virgule flottante, conformement aux regles fiscales CEMAC / OHADA (TVA 19,25 %).</p><table><thead><tr><th style="width:46.0%;text-align:left;">Poste / Livrable Projet [X]</th><th style="width:16.0%;text-align:center;">Delai</th><th style="width:16.0%;text-align:center;">Statut initial</th><th style="width:22.0%;text-align:right;">Montant HT (XAF)</th></tr></thead><tbody><tr><td style="text-align:left;">Lot 1 - Cadrage strategique et architecture cible</td><td style="text-align:center;">J+5</td><td style="text-align:center;">Planifie 0 %</td><td class="num" style="text-align:right;">450 000</td></tr><tr><td style="text-align:left;">Lot 2 - Deploiement operationnel et controle qualite</td><td style="text-align:center;">J+20</td><td style="text-align:center;">Planifie 0 %</td><td class="num" style="text-align:right;">1 200 000</td></tr><tr class="row-total"><td style="text-align:left;">Sous-total HT</td><td style="text-align:center;">-</td><td style="text-align:center;">-</td><td class="num" style="text-align:right;">1 650 000</td></tr><tr><td style="text-align:left;">TVA CEMAC (19,25 %)</td><td style="text-align:center;">-</td><td style="text-align:center;">-</td><td class="num" style="text-align:right;">317 625</td></tr><tr class="row-total"><td style="text-align:left;">Total TTC</td><td style="text-align:center;">-</td><td style="text-align:center;">A valider</td><td class="num" style="text-align:right;">1 967 625</td></tr></tbody></table>
+                <div class="sig-grid">
+                  <div class="sig-box">
+                    <div class="sig-title">Pour l&#x27;Emetteur</div>
+                    <div class="sig-role">Direction Generale / Pilotage</div>
+                  </div>
+                  <div class="sig-box">
+                    <div class="sig-title">Pour le Client ({{NOM_DE_L_ENTREPRISE}})</div>
+                    <div class="sig-role">Bon pour accord, date, cachet et signature</div>
+                  </div>
+                </div>
+                </main>
+        <footer class="wl-footer wl-footer--row">
+          <span>Document confidentiel etabli en marque blanche pour l&#x27;usage exclusif du commanditaire</span>
+          <strong>Page 2 / 2</strong>
+        </footer>
+        
+  </section>
+</body>
+</html>

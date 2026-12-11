@@ -1,0 +1,101 @@
+{
+  "schema_version": "2026.1",
+  "description": "Profil universel de charte documentaire dynamique Projet [X] (Mode Agence ou Mode Marque Blanche)",
+  "default_variant": "agency_primary",
+  "variants": {
+    "agency_primary": {
+      "label": "Charte Principale Agence - Projet [X]",
+      "is_white_label": false,
+      "division_badge": "DIRECTION CONSEIL & STRATEGIE 360",
+      "classification_default": "C1 - RESTREINT CLIENT",
+      "organization": {
+        "legal_name": "AGENCE [X] SARL",
+        "tagline": "Signature institutionnelle de l'agence",
+        "divisions_bar": "Pole Strategie & Creation  •  Pole Ingenierie & Cyber  •  Pole Production Print",
+        "rccm": "RCCM : [RCCM_AGENCE]",
+        "niu": "NIU : [NIU_PERSONNE_MORALE]",
+        "address": "[ADRESSE_SIEGE_OFFICIELLE]",
+        "phone_primary": "[TEL_PRINCIPAL]",
+        "whatsapp": "[TEL_WHATSAPP]",
+        "email": "contact@exemple-agence.org",
+        "website": "https://www.exemple-agence.org",
+        "legal_compliance_note": "Conformite reglementaire et protection des donnees"
+      },
+      "logo": {
+        "path": "",
+        "cover_height_mm": 12.0,
+        "header_height_mm": 6.5
+      },
+      "palette": {
+        "primary_accent": "#E7C02F",
+        "primary_accent_ink": "#1C1C1B",
+        "secondary_accent": "#5A1830",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#1C1C1B",
+        "dark_surface_ink": "#F8FAFC",
+        "heading_ink": "#1C1C1B",
+        "subheading_ink": "#5A1830",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#FEF9E7",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
+        "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+      }
+    },
+    "white_label": {
+      "label": "Mode Marque Blanche Client - Projet [X]",
+      "is_white_label": true,
+      "division_badge": "DOSSIER D'ETUDE & CONSEIL",
+      "classification_default": "CONFIDENTIEL - USAGE INTERNE",
+      "organization": {
+        "legal_name": "",
+        "tagline": "",
+        "divisions_bar": "",
+        "rccm": "",
+        "niu": "",
+        "address": "",
+        "phone_primary": "",
+        "whatsapp": "",
+        "email": "",
+        "website": "",
+        "legal_compliance_note": "Document confidentiel etabli pour l'usage exclusif du destinataire"
+      },
+      "logo": {
+        "path": "",
+        "cover_height_mm": 0,
+        "header_height_mm": 0
+      },
+      "palette": {
+        "primary_accent": "#0F172A",
+        "primary_accent_ink": "#F8FAFC",
+        "secondary_accent": "#334155",
+        "secondary_accent_ink": "#FFFFFF",
+        "dark_surface": "#0F172A",
+        "dark_surface_ink": "#F8FAFC",
+        "heading_ink": "#0F172A",
+        "subheading_ink": "#334155",
+        "body_ink": "#1E293B",
+        "muted_ink": "#475569",
+        "surface_tint": "#F8FAFC",
+        "callout_bg": "#F1F5F9",
+        "border_subtle": "#CBD5E1"
+      },
+      "typography": {
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas",
+        "web_heading_stack": "'Segoe UI', Arial, sans-serif",
+        "web_body_stack": "'Segoe UI', Calibri, Arial, sans-serif",
+        "web_mono_stack": "Consolas, monospace"
+      }
+    }
+  }
+}
