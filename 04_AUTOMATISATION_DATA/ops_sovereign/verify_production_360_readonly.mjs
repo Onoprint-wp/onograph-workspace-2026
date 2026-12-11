@@ -131,11 +131,31 @@ async function runLiveReadOnlyAudit() {
     const r = await safeGet(`${TARGETS.mainSite}/api/health`);
     if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
     initialHealth = JSON.parse(r.bodyText);
+    const persistence = initialHealth.persistence || {};
+    if (persistence.last_hydration_error) {
+      warnings.push(`Derniere lecture Supabase en echec : ${persistence.last_hydration_error}`);
+    }
     return {
       status: r.status,
-      persistence_mode: initialHealth.persistence_mode || initialHealth.mode || 'reported',
+      persistence_mode: persistence.persistence_mode || initialHealth.persistence_mode || initialHealth.mode || 'reported',
       audit_chain: initialHealth.audit_chain || 'present'
     };
+  });
+
+  // P3.2 - Fraicheur du cron quotidien (incident des 9-11 dec. 2026 : 200 renvoye sans persistance)
+  await probe('P3.2', 'Fraicheur du cron quotidien (WorkflowLog wf_07 < 26 h)', async () => {
+    if (!initialHealth) throw new Error('Sante /api/health indisponible');
+    const cron = initialHealth.cron_daily;
+    if (!cron) {
+      warnings.push('Indicateur cron_daily absent de /api/health (correctif de resilience pas encore deploye)');
+      return { deployed: false };
+    }
+    if (cron.stale !== false) {
+      throw new Error(
+        `Aucune execution du cron enregistree depuis ${cron.hours_since_last_run ?? 'jamais'} h (seuil ${cron.threshold_hours} h, derniere : ${cron.last_run_at || 'aucune'})`
+      );
+    }
+    return { deployed: true, last_run_at: cron.last_run_at, hours_since_last_run: cron.hours_since_last_run };
   });
 
   // P4 - Controles negatifs Fail-Closed strictement en GET (Zero ecriture)
