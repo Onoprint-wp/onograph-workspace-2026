@@ -1,0 +1,108 @@
+{
+  "schema_version": "2026.3",
+  "description": "Referentiel universel Projet [X] de proportionnalite typographique (echelle modulaire ~1,22), charte des contenus chiffres Bebas Neue Bold (7 regles / 7 interdits) et 4 modes editoriaux bi-couches.",
+  "slide_geometry_16x9": {
+    "width_inches": 13.333,
+    "height_inches": 7.5,
+    "width_emu": 12192000,
+    "height_emu": 6858000,
+    "safe_margin_left_inches": 0.68,
+    "safe_margin_right_inches": 0.68,
+    "safe_margin_top_inches": 0.45,
+    "safe_margin_bottom_above_wave_inches": 1.15
+  },
+  "modular_scale_pt": {
+    "ratio_target": 1.22,
+    "n1_display_closing_pt": 54.0,
+    "n1_max_ceiling_pt": 56.0,
+    "n2_cover_title_pt": 36.0,
+    "n2_toc_heading_pt": 36.0,
+    "n2_kpi_hero_pt": 44.0,
+    "n3_action_title_pt": 24.0,
+    "n4_chapter_band_title_pt": 20.0,
+    "n4_chapter_chip_num_pt": 21.0,
+    "n5_card_heading_pt": 18.0,
+    "n6_body_master_pt": 15.5,
+    "n6_body_min_floor_pt": 14.0,
+    "n6_table_numeric_pt": 17.0,
+    "n7_footer_wave_poles_pt": 12.0,
+    "n7_min_absolute_floor_pt": 11.5
+  },
+  "bebas_neue_numeric_rules": {
+    "font_family": "Bebas Neue",
+    "fallback_stack_css": "'Bebas Neue', 'Roboto Condensed', 'Arial Narrow', sans-serif",
+    "native_tabular_advance_em": 0.40,
+    "golden_rules": [
+      "R01_STRUCTURAL_NUMBERS: Appliquer Bebas Neue sur KPI, scores, paves chapitres (01..09), pastilles pagination, bulles radiales, jalons (J1..J90) et montants budgetaires.",
+      "R02_VALUE_UNIT_SPLIT: Composer la valeur chiffree et les devises majuscules (XAF, EUR, %) en Bebas Neue, mais conserver les unites sensibles a la casse (Ko, Mo, ms, kWh, m2, mois, jours) en police de corps.",
+      "R03_ANTI_BARCODE_TRACKING: Separer les milliers par une espace insecable (U+00A0) et appliquer un espacement +0,038 em (OOXML spc=38) des 5 chiffres.",
+      "R04_OPTICAL_CALIBRATION: KPI vedette 42-48 pt, pave chapitre et folio 21-22 pt, tableau slide 16-18 pt, tableau document A4 12 pt.",
+      "R05_PORTABILITY_3_CHANNELS: Fichier .otf/.ttf OFL auto-heberge + export .pdf fige systematique + repli metrique Roboto Condensed / Arial Narrow.",
+      "R06_DELIVERABLE_ADAPTATION: Actif sur L1 (.pptx), L2 (.docx/.html), L3 (Print Outlines), L4 (Totaux PDF), L6 (KPI Web), L7 (Social/Video) ; conserver Calibri/Consolas dans les cellules de formules Excel L5.",
+      "R07_CEMAC_INTEGER_FORMAT: Montants XAF en entiers stricts sans decimale .00 inutile ; virgule francaise sur les pourcentages et ratios (19,25 %, 5,50 %)."
+    ],
+    "strict_prohibitions": {
+      "P01_NO_INLINE_PROSE_SWITCH": true,
+      "P02_NO_FAUX_BOLD_OR_ITALIC": {
+        "allow_bold_attr": false,
+        "allow_italic_attr": false
+      },
+      "P03_MIN_FONT_SIZE_PT": {
+        "slide_16x9_min_pt": 13.0,
+        "document_a4_min_pt": 11.0
+      },
+      "P04_FORBIDDEN_TECHNICAL_PATTERNS": [
+        "^sha256:",
+        "^[a-fA-F0-9]{32,64}$",
+        "^=SUM\\(",
+        "^https?://",
+        "@"
+      ],
+      "P05_FORBIDDEN_ANGLO_NUMBER_REGEX_FR": "\\b\\d{1,3}(,\\d{3})+(\\.\\d+)?\\s*(XAF|FCFA|EUR)\\b",
+      "P06_ENFORCE_CONTRAST_LAW_7": true,
+      "P07_MAX_ALPHABETIC_TOKEN_LEN": 15
+    }
+  },
+  "editorial_deck_modes": {
+    "speech_deck": {
+      "label": "Keynote, Conference, Formation & Bootcamp",
+      "max_words_per_slide": 40,
+      "require_speaker_notes": true,
+      "require_action_title_verb": false,
+      "target_seconds_per_slide": 75
+    },
+    "pitch_deck": {
+      "label": "Avant-Vente Rapide, Investisseurs & Business Plan (10/20/30)",
+      "max_words_per_slide": 60,
+      "require_speaker_notes": true,
+      "require_action_title_verb": true,
+      "target_seconds_per_slide": 90
+    },
+    "codir_soutenance": {
+      "label": "Soutenance Appel d'Offres / TDR & Diagnostic CODIR (Pyramide Minto SCQA)",
+      "max_words_per_slide": 82,
+      "require_speaker_notes": true,
+      "require_action_title_verb": true,
+      "target_seconds_per_slide": 110
+    },
+    "audit_restitution": {
+      "label": "Restitution Normative Audit Cyber / GRC / Dossier Technique BAT",
+      "max_words_per_slide": 88,
+      "require_speaker_notes": true,
+      "require_action_title_verb": true,
+      "target_seconds_per_slide": 120
+    }
+  },
+  "anti_ai_editorial_blacklist_fr": [
+    "sans couture",
+    "plonger dans",
+    "tirer parti de",
+    "paysage numerique",
+    "paysage numérique",
+    "tapisserie",
+    "holistique",
+    "revolutionner",
+    "révolutionner",
+    "lorem ipsum"
+  ]
+}

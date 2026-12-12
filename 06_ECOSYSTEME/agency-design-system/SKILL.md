@@ -140,3 +140,17 @@ Ce skill constitue le **Temps 2 (`T2`)** de la chaîne chronologique (après `/a
      - *Narration cinématographique (`Flow / Veo 3`)* : figer d'abord les planches statiques de référence (cohérence visuelle début-milieu-fin, respect strict des règles anti-deepfake) avant génération vidéo ;
      - *Motion design typographique & Reels/Shorts corporate* : compilation locale `.mp4` `60 fps` via `Remotion` à partir de `tokens.json`.
 4. **Critères d'Acceptation (*DoD*)** : `python scripts/validate_creative_and_prepress.py --self-test` retourne `Exit Code: 0`.
+
+---
+
+### 📊 Sous-Agent 8 (SA8) - Design System Présentations `16:9` (`.pptx`), Registre Pictogrammes `2 px` (`L1..L7`) & Charte Chiffrée `Bebas Neue`
+
+1. **Objectif Métier** : Industrialiser la production de decks PowerPoint `16:9` natifs (`M01` à `M12`), l'iconographie géométrique `2 px` sur les 7 familles de livrables (`L1..L7`) et la typographie tabulaire des contenus chiffrés en `Bebas Neue` (chasse native `40/100 em`).
+2. **Ressources & Moteurs Universels `Projet [X]`** :
+   - Échelle modulaire (`ratio ~1,22`), 7 règles / 7 interdits chiffrés et 4 modes éditoriaux (`speech_deck`, `pitch_deck`, `codir_soutenance`, `audit_restitution`) : `../_shared_stage_gates/resources/numeric_typography_rules.json`.
+   - Registre vectoriel souverain de 60 pictogrammes `Lucide 2 px` et matrice `L1..L7` : `../_shared_stage_gates/resources/icon_registry_lucide_2px.json`.
+   - Générateur `.pptx` + `Speaker Notes` OOXML : `../_shared_stage_gates/scripts/render_presentation_deck.py`.
+   - Sonde QA déterministe : `../_shared_stage_gates/scripts/verify_presentation_design_system.py`.
+3. **Garde-Fous Obligatoires** :
+   - Zéro *Faux Bold* (`b="0"`) ni *Italique* (`i="0"`) sur `Bebas Neue`, approche `+0,038 em` (`spc="38"`) dès 5 chiffres, maintien de `Consolas` / `JetBrains Mono` sur les empreintes `SHA-256` et formules Excel (`L5`), zéro icône décorative sur les actes juridiques/factures (`L4`), zéro texte blanc sur jaune et zéro texte jaune sur blanc.
+4. **Critères d'Acceptation (*DoD*)** : `python ../_shared_stage_gates/scripts/verify_presentation_design_system.py --run-negative-tests` retourne `Exit Code: 0`.

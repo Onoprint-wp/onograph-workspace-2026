@@ -31,13 +31,15 @@ def read_all_docx_xml(docx_path: Path) -> dict:
 
 
 def main() -> int:
+    default_tpl_dir = Path(__file__).resolve().parents[3] / "04_AUTOMATISATION_DATA" / "ops_sovereign" / "document_templates"
     parser = argparse.ArgumentParser(description="Verification deterministe des gabarits DOCX + HTML A4")
-    parser.add_argument("--templates-dir", required=True, help="Dossier contenant les .docx et .html generes")
-    parser.add_argument("--manifest", required=True, help="Manifeste JSON listant les variantes et tokens attendus")
+    parser.add_argument("--templates-dir", default=str(default_tpl_dir), help="Dossier contenant les .docx et .html generes")
+    parser.add_argument("--manifest", default="", help="Manifeste JSON listant les variantes et tokens attendus")
     args = parser.parse_args()
 
     tpl_dir = Path(args.templates_dir).resolve()
-    manifest = json.loads(Path(args.manifest).resolve().read_text(encoding="utf-8"))
+    manifest_path = Path(args.manifest).resolve() if args.manifest else (tpl_dir / "verification_manifest_2026.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     checks: List[str] = []
     errors: List[str] = []
@@ -150,6 +152,23 @@ def main() -> int:
             fail(f"{vid}: violation de contraste texte clair sur fond jaune detectee dans le CSS")
         else:
             ok(f"{vid}: contraste encre sombre sur accent jaune/or conforme")
+
+        # Controle optionnel de non-regression Bebas Neue sur L2 (.docx / .html)
+        if "Bebas Neue" in doc_xml:
+            bad_faux_bold = re.search(
+                r"<w:rPr>(?:(?!</w:rPr>).)*?Bebas Neue(?:(?!</w:rPr>).)*?<w:b(?:\s+w:val=\"(?:1|true)\")?\s*/>",
+                doc_xml,
+                re.DOTALL,
+            )
+            bad_hash_bebas = re.search(
+                r"<w:r>(?:(?!</w:r>).)*?Bebas Neue(?:(?!</w:r>).)*?sha256:(?:(?!</w:r>).)*?</w:r>",
+                doc_xml,
+                re.IGNORECASE | re.DOTALL,
+            )
+            if bad_faux_bold or bad_hash_bebas or ("num-bebas" in html_txt and "font-synthesis: none" not in html_txt):
+                fail(f"{vid}: violation charte Bebas Neue sur L2 (Faux Bold, SHA-256 ou absence font-synthesis: none)")
+            else:
+                ok(f"{vid}: charte chiffree Bebas Neue L2 (sans Faux Bold ni hash SHA-256) conforme")
 
     print("=== VERIFICATION SYSTEME DE DESIGN DOCUMENTAIRE v2026.2 (ARCHITECTURE 1:1) ===")
     for line in checks:

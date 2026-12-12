@@ -27,8 +27,8 @@ Ce skill pilote la **Filiere 5 (`5_CORPORATE_BP_ET_LIVRES_BLANCS`)** pour produi
    - Rediger selon `resources/template_bp_et_note_conceptuelle.md` : *Executive Summary (max 2 pages)*, *1. Marche (TAM/SAM/SOM)*, *2. Positionnement & VPC*, *3. Offre & Pricing*, *4. Business Model Canvas (9 blocs)*, *5. Plan operationnel & Go-to-market*, *6. Projections financieres*, *7. Organisation & RH*.
    - Verifier que les volumes commerciaux du chapitre Marketing correspondent trait pour trait aux hypotheses du moteur Python.
 5. **Phase 4 - Socle des 4 Remises Normalisees & Rendu Documentaire Dynamique** :
-   - Assembler automatiquement les livrables jumeaux (`.docx` editable + `.html` A4 imprimable PDF) via `python ../_shared_stage_gates/scripts/render_editorial_document.py` (mode Charte Souveraine ou mode `white_label` sans aucune fuite emetteur) ;
-   - `01_SOURCES/` : Markdown/DOCX/Google Docs editable + classeur CSV/XLSX financier ;
+   - Assembler automatiquement les livrables jumeaux (`.docx` editable + `.html` A4 imprimable PDF) via `python ../_shared_stage_gates/scripts/render_editorial_document.py` (mode Charte Souveraine ou mode `white_label` sans aucune fuite emetteur), ainsi que le **Pitch Deck executif `16:9` (`.pptx` + `Speaker Notes` OOXML)** via `python ../_shared_stage_gates/scripts/render_presentation_deck.py` (`deck_mode: "pitch_deck"` ou `"codir_soutenance"`, chiffres financiers en `Bebas Neue` selon `../_shared_stage_gates/resources/numeric_typography_rules.json` et pictogrammes `2 px` de `../_shared_stage_gates/resources/icon_registry_lucide_2px.json`) ;
+   - `01_SOURCES/` : Markdown/DOCX/Google Docs editable, Pitch Deck `.pptx` editable + classeur CSV/XLSX financier (cellules de formules maintenues en Calibri/Consolas selon `L5`) ;
    - `02_EXPORT_PRINT/` : HTML/PDF A4 haute definition imprimable ;
    - `03_EXPORT_DIGITAL/` : PDF optimise ecran (`< 2 Mo`) pret pour le Coffre-Fort `vault_15m` ;
    - `04_VALIDATION_BAT_PV/` : PV de livraison et `R2_VAULT_MANIFEST.json`.

@@ -44,9 +44,11 @@
         "heading_font": "Arial",
         "body_font": "Calibri",
         "mono_font": "Consolas",
+        "numeric_font": "Bebas Neue",
         "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
         "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
-        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace",
+        "web_numeric_stack": "'Bebas Neue', 'Roboto Condensed', 'Arial Narrow', sans-serif"
       }
     },
     "onograph_cyber": {
@@ -90,9 +92,11 @@
         "heading_font": "Arial",
         "body_font": "Calibri",
         "mono_font": "Consolas",
+        "numeric_font": "Bebas Neue",
         "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
         "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
-        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace",
+        "web_numeric_stack": "'Bebas Neue', 'Roboto Condensed', 'Arial Narrow', sans-serif"
       }
     },
     "onograph_onoprint": {
@@ -136,9 +140,11 @@
         "heading_font": "Arial",
         "body_font": "Calibri",
         "mono_font": "Consolas",
+        "numeric_font": "Bebas Neue",
         "web_heading_stack": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
         "web_body_stack": "'Cabin', 'Segoe UI', Calibri, Arial, sans-serif",
-        "web_mono_stack": "'JetBrains Mono', Consolas, monospace"
+        "web_mono_stack": "'JetBrains Mono', Consolas, monospace",
+        "web_numeric_stack": "'Bebas Neue', 'Roboto Condensed', 'Arial Narrow', sans-serif"
       }
     },
     "white_label": {

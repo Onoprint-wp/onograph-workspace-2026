@@ -1,0 +1,11 @@
+Copyright (c) 2010-2019, Ryoichi Tsunekawa (Dharma Type - http://dharmatype.com),
+with Reserved Font Name "Bebas Neue".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the Font Software, to use, study, copy, merge, embed, modify, redistribute,
+and sell modified and unmodified copies of the Font Software, subject to the
+conditions of the SIL Open Font License v1.1 (attribution preserved, no sale
+of the Font Software by itself, derivative works under OFL 1.1).

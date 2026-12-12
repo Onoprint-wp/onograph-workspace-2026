@@ -1,0 +1,81 @@
+{
+  "schema_version": "2026.3",
+  "required_agency_tokens": [
+    "RC/YAO/2016/A/2987",
+    "M052618688915Y",
+    "Simbock",
+    "+237 670 72 80 87",
+    "+237 692 68 37 58",
+    "info@onograph.online"
+  ],
+  "forbidden_legacy_tokens": [
+    "P019212502709X",
+    "NGONMEDA",
+    "Visiona",
+    "Impricloud"
+  ],
+  "forbidden_in_white_label": [
+    "ONOGRAPH",
+    "ONOPRINT",
+    "M052618688915Y",
+    "RC/YAO/2016/A/2987",
+    "Simbock",
+    "onograph.online"
+  ],
+  "items": [
+    {
+      "id": "masque_onograph_360",
+      "variant": "onograph_360",
+      "deck_mode": "codir_soutenance",
+      "is_white_label": false,
+      "max_pptx_kb": 4200,
+      "pptx": "MASQUE_MAITRE_ONOGRAPH_2026_GROUPE_360.pptx",
+      "html": "MASQUE_MAITRE_ONOGRAPH_2026_GROUPE_360.html"
+    },
+    {
+      "id": "masque_cyber_keynote",
+      "variant": "onograph_cyber_keynote",
+      "deck_mode": "audit_restitution",
+      "is_white_label": false,
+      "max_pptx_kb": 4200,
+      "pptx": "MASQUE_MAITRE_ONOGRAPH_2026_CYBER_KEYNOTE.pptx",
+      "html": "MASQUE_MAITRE_ONOGRAPH_2026_CYBER_KEYNOTE.html"
+    },
+    {
+      "id": "masque_cyber_codir",
+      "variant": "onograph_cyber_codir",
+      "deck_mode": "audit_restitution",
+      "is_white_label": false,
+      "max_pptx_kb": 4200,
+      "pptx": "MASQUE_MAITRE_ONOGRAPH_2026_CYBER_CODIR.pptx",
+      "html": "MASQUE_MAITRE_ONOGRAPH_2026_CYBER_CODIR.html"
+    },
+    {
+      "id": "masque_onoprint_hcd",
+      "variant": "onograph_onoprint",
+      "deck_mode": "codir_soutenance",
+      "is_white_label": false,
+      "max_pptx_kb": 4200,
+      "pptx": "MASQUE_MAITRE_ONOGRAPH_2026_ONOPRINT_HCD.pptx",
+      "html": "MASQUE_MAITRE_ONOGRAPH_2026_ONOPRINT_HCD.html"
+    },
+    {
+      "id": "masque_marque_blanche",
+      "variant": "white_label",
+      "deck_mode": "codir_soutenance",
+      "is_white_label": true,
+      "max_pptx_kb": 950,
+      "pptx": "MASQUE_MAITRE_MARQUE_BLANCHE_2026.pptx",
+      "html": "MASQUE_MAITRE_MARQUE_BLANCHE_2026.html"
+    },
+    {
+      "id": "deck_vitrine_candidat_v3",
+      "variant": "onograph_360",
+      "deck_mode": "pitch_deck",
+      "is_white_label": false,
+      "max_pptx_kb": 4200,
+      "pptx": "DECK_VITRINE_ONOGRAPH_2026_V3.pptx",
+      "html": "DECK_VITRINE_ONOGRAPH_2026_V3.html"
+    }
+  ]
+}

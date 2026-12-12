@@ -22,6 +22,7 @@ import copy
 import html
 import json
 import mimetypes
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -40,6 +41,16 @@ def clean_text(value: Any) -> str:
     """Normalise le texte et elimine tout tiret cadratin/demi-cadratin (U+2014 / U+2013)."""
     text = str(value if value is not None else "")
     return text.replace("\u2014", "-").replace("\u2013", "-").strip()
+
+
+def is_technical_hash_or_code(value: str) -> bool:
+    t = clean_text(value)
+    if not t:
+        return False
+    low = t.lower()
+    if low.startswith(("sha256:", "sha-256:", "=sum(", "http://", "https://")) or "@" in t:
+        return True
+    return bool(re.fullmatch(r"[0-9a-fA-F]{24,64}", t))
 
 
 def hex_no_hash(hex_color: str, fallback: str = "1C1C1B") -> str:
@@ -324,6 +335,7 @@ def render_body_content_docx(
     h_font = clean_text(typo.get("heading_font", "Arial"))
     b_font = clean_text(typo.get("body_font", "Calibri"))
     m_font = clean_text(typo.get("mono_font", "Consolas"))
+    num_font = clean_text(typo.get("numeric_font", ""))
     primary_bg = pal["primary_accent"]
     secondary_col = pal["secondary_accent"]
 
@@ -498,9 +510,25 @@ def render_body_content_docx(
                             else (WD_ALIGN_PARAGRAPH.CENTER if align == "center" else WD_ALIGN_PARAGRAPH.LEFT)
                         )
                         r = p.add_run(val_txt)
-                        r.font.name = m_font if align == "right" else b_font
-                        r.font.size = Pt(9.2)
-                        r.font.bold = is_total_row
+                        use_bebas_cell = bool(
+                            align == "right"
+                            and num_font
+                            and re.search(r"\d", val_txt)
+                            and not is_technical_hash_or_code(val_txt)
+                        )
+                        if use_bebas_cell:
+                            r.font.name = num_font
+                            r.font.size = Pt(12.0 if is_total_row else 11.2)
+                            r.font.bold = False
+                            r.font.italic = False
+                            if len(re.sub(r"\D", "", val_txt)) >= 5:
+                                sp_el = OxmlElement("w:spacing")
+                                sp_el.set(qn("w:val"), "10")
+                                r._r.get_or_add_rPr().append(sp_el)
+                        else:
+                            r.font.name = m_font if align == "right" else b_font
+                            r.font.size = Pt(9.2)
+                            r.font.bold = is_total_row
                         r.font.color.rgb = hex_to_rgb(pal["heading_ink"] if is_total_row else pal["body_ink"])
 
                 sp_t = doc.add_paragraph()
@@ -910,8 +938,14 @@ def build_html_a4(
                         tds = []
                         for idx, c in enumerate(cols):
                             align = clean_text(c.get("align", "left")).lower()
-                            num_cls = ' class="num"' if align == "right" else ""
-                            val = r_vals[idx] if idx < len(r_vals) else ""
+                            val = clean_text(r_vals[idx] if idx < len(r_vals) else "")
+                            if align == "right":
+                                if typo.get("numeric_font") and re.search(r"\d", val) and not is_technical_hash_or_code(val):
+                                    num_cls = ' class="num num-bebas"'
+                                else:
+                                    num_cls = ' class="num"'
+                            else:
+                                num_cls = ""
                             tds.append(f'<td{num_cls} style="text-align:{esc(align)};">{esc(val)}</td>')
                         trs.append(f"<tr{row_cls}>{''.join(tds)}</tr>")
                     body_parts.append(f"<table><thead><tr>{ths}</tr></thead><tbody>{''.join(trs)}</tbody></table>")
@@ -1016,6 +1050,7 @@ def build_html_a4(
       --font-heading: {typo.get("web_heading_stack", "'Arial Narrow', Arial, sans-serif")};
       --font-body: {typo.get("web_body_stack", "Calibri, Arial, sans-serif")};
       --font-mono: {typo.get("web_mono_stack", "Consolas, monospace")};
+      --font-numeric: {typo.get("web_numeric_stack", typo.get("web_mono_stack", "Consolas, monospace"))};
     }}
     * {{ box-sizing: border-box; }}
     @page {{ size: A4 portrait; margin: 0; }}
@@ -1189,6 +1224,15 @@ def build_html_a4(
       border-bottom: 2px solid var(--heading-ink);
     }}
     td.num {{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }}
+    td.num-bebas {{
+      font-family: var(--font-numeric);
+      font-size: 11.5pt;
+      font-weight: 700;
+      font-synthesis: none;
+      font-style: normal;
+      letter-spacing: 0.038em;
+      font-variant-numeric: tabular-nums;
+    }}
     .sig-grid {{
       display: grid;
       grid-template-columns: 1fr 1fr;

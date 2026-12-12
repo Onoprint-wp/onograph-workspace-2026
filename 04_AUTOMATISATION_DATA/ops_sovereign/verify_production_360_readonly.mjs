@@ -250,6 +250,19 @@ async function runLiveReadOnlyAudit() {
     return { coverStatus: covRes.status, interiorStatus: intRes.status };
   });
 
+  await probe('P6.3', 'Police Chiffree ADR-020 Bebas Neue Bold (/assets/fonts/bebas-neue-700.otf + CORS * & CRM /fonts/)', async () => {
+    const webFont = await safeGet(`${TARGETS.mainSite}/assets/fonts/bebas-neue-700.otf`);
+    const crmFont = await safeGet(`${TARGETS.crmApp}/fonts/bebas-neue-700.otf`);
+    const webCors = webFont.headers.get('access-control-allow-origin') || '';
+    if (webFont.status !== 200 || !webFont.bodyText.startsWith('OTTO') || webCors !== '*') {
+      throw new Error(`webFont status=${webFont.status}, magic=${webFont.bodyText.slice(0, 4)}, cors=${webCors}`);
+    }
+    if (crmFont.status !== 200 || !crmFont.bodyText.startsWith('OTTO')) {
+      throw new Error(`crmFont status=${crmFont.status}, magic=${crmFont.bodyText.slice(0, 4)}`);
+    }
+    return { webStatus: webFont.status, webCors, crmStatus: crmFont.status };
+  });
+
   const failed = checks.filter((c) => c.status === 'FAIL');
   console.log('\n=== BILAN SONDE PRODUCTION READ-ONLY ===');
   console.log(`Controles reussis : ${checks.length - failed.length}/${checks.length}`);

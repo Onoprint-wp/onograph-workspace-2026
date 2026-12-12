@@ -28,7 +28,7 @@ Ce skill pilote la production de documents d'autorite longs au sein de la **Fili
 
 ## 2. Socle des 4 Sorties Normalisees & Assemblage Editorial Dynamique
 
-- Une fois le verdict `Guardian >= 8.0 / 10` valide, generer le couple `.docx` editable et `.html` A4 imprimable PDF via `python ../_shared_stage_gates/scripts/render_editorial_document.py` (styles `Heading 1..3` avec `outlineLvl`, vrai saut de page apres couverture et numerotation dynamique `Page X sur Y`) ;
+- Une fois le verdict `Guardian >= 8.0 / 10` valide, generer le couple `.docx` editable et `.html` A4 imprimable PDF via `python ../_shared_stage_gates/scripts/render_editorial_document.py` (styles `Heading 1..3` avec `outlineLvl`, vrai saut de page apres couverture et numerotation dynamique `Page X sur Y`), et sur demande le **Deck executif de restitution `16:9` (`.pptx` + `Speaker Notes`)** via `python ../_shared_stage_gates/scripts/render_presentation_deck.py` (qualifie par `verify_presentation_design_system.py`, `Exit Code: 0`) ;
 - `01_SOURCES/` : chapitres Markdown, `BOOK_BIBLE.json`, `ASSET_LICENSES.json` et fichier `DOCX` / `Google Docs` editable ;
 - `02_EXPORT_PRINT/` : HTML/PDF A4 maquette haute definition (`300 DPI`) ;
 - `03_EXPORT_DIGITAL/` : PDF compresse web / `EPUB` + visuel de couverture 3D (`< 500 Ko`) pour landing page ou carrousel ;

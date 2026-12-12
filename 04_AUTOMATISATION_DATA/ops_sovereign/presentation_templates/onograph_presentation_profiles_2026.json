@@ -1,0 +1,261 @@
+{
+  "schema_version": "2026.3",
+  "description": "Profils officiels du Design System Presentations PowerPoint 16:9 ONOGRAPH SARL (v2026.3 : Parenthese Solaire #FCC802, Sculpture 3D G, 4 Poles Modele A 2026, Bebas Neue Bold, Cyber Keynote & CODIR, ONOPRINT HCD et Marque Blanche).",
+  "default_variant": "onograph_360",
+  "variants": {
+    "onograph_360": {
+      "label": "ONOGRAPH Groupe & Studio 360 (Parenthese Solaire 16:9 - Cloture Mascotte)",
+      "is_white_label": false,
+      "style_family": "solar",
+      "default_polarity": "light",
+      "default_closing_mode": "mascot",
+      "division_badge": "ONOGRAPH GROUPE • STUDIO 360°",
+      "sample_deck_title": "Osez la Confiance d'un Ecosysteme 360°",
+      "sample_deck_subtitle": "Strategie, creation, plateformes digitales et cybersecurite orchestrees sous gouvernance unifiee.",
+      "service_poles_4": [
+        "Stratégie & Influence 360°",
+        "Digital, IA & Solutions SaaS",
+        "Design, Print & Kits HCD",
+        "Cybersécurité & Gouvernance"
+      ],
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Nous réinventons votre image !",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaoundé",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://www.onograph.online",
+        "legal_compliance_note": "Loi n° 2024/017"
+      },
+      "palette": {
+        "solar_gold": "#FCC802",
+        "primary_accent": "#FCC802",
+        "secondary_accent": "#B32940",
+        "chip_bg": "#0A0A0A",
+        "callout_bg": "#FEF9E7",
+        "heading_ink": "#0A0A0A"
+      },
+      "typography": {
+        "display_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas"
+      },
+      "assets": {
+        "wm_gold": "assets/wm_3d_g_gold_bg.png",
+        "wm_white": "assets/wm_3d_g_white_bg.png",
+        "wm_cyber": "assets/wm_3d_g_cyber_bg.png",
+        "wm_dark_photo": "assets/wm_3d_g_dark_photo_bg.png",
+        "mascot_giraffe": "assets/mascot_giraffe_rgba.png",
+        "tagline_script": "assets/tagline_script_rgba.png",
+        "logo_top_cover": "assets/logo-stacked-onograph.png",
+        "logo_closing": "assets/logo-stacked-onograph.png",
+        "center_monogram": "assets/logo-icon-onograph.png",
+        "division_logo": ""
+      }
+    },
+    "onograph_cyber_keynote": {
+      "label": "ONOGRAPH Cybersecurity - Option A Keynote (100 % Obsidian #030A13)",
+      "is_white_label": false,
+      "style_family": "cyber",
+      "default_polarity": "dark",
+      "default_closing_mode": "codir",
+      "division_badge": "ONOGRAPH CYBERSECURITY • KEYNOTE OBSIDIAN",
+      "sample_deck_title": "Posture Cyber & Conformite Loi 2024/017",
+      "sample_deck_subtitle": "Audit de gouvernance, durcissement des actifs critiques et preparation des equipes.",
+      "service_poles_4": [
+        "Stratégie & Influence 360°",
+        "Digital, IA & Solutions SaaS",
+        "Design, Print & Kits HCD",
+        "Cybersécurité & Gouvernance"
+      ],
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Protégez vos systèmes. Préparez vos équipes.",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaoundé",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://cyber.onograph.online",
+        "legal_compliance_note": "Conformité Loi n° 2024/017 • ISO 27001"
+      },
+      "palette": {
+        "solar_gold": "#F4CE46",
+        "primary_accent": "#28D9EB",
+        "secondary_accent": "#B32940",
+        "chip_bg": "#F4CE46",
+        "callout_bg": "#0D2231",
+        "heading_ink": "#F4F8FC"
+      },
+      "typography": {
+        "display_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas"
+      },
+      "assets": {
+        "wm_gold": "assets/wm_3d_g_gold_bg.png",
+        "wm_white": "assets/wm_3d_g_white_bg.png",
+        "wm_cyber": "assets/wm_3d_g_cyber_bg.png",
+        "wm_dark_photo": "assets/wm_3d_g_dark_photo_bg.png",
+        "mascot_giraffe": "assets/mascot_giraffe_rgba.png",
+        "tagline_script": "assets/tagline_script_rgba.png",
+        "logo_top_cover": "assets/logo-stacked-white.png",
+        "logo_closing": "assets/logo-paysage-white.png",
+        "center_monogram": "assets/logo-icon-onograph.png",
+        "division_logo": ""
+      }
+    },
+    "onograph_cyber_codir": {
+      "label": "ONOGRAPH Cybersecurity - Option B CODIR Mixte (Couverture Obsidian + Contenu Clair Imprimable)",
+      "is_white_label": false,
+      "style_family": "cyber",
+      "default_polarity": "light",
+      "default_closing_mode": "codir",
+      "division_badge": "ONOGRAPH CYBERSECURITY • RESTITUTION CODIR",
+      "sample_deck_title": "Restitution d'Audit & Plan de Remediation J+90",
+      "sample_deck_subtitle": "Synthese direction, matrice des risques prioritaires et portes de validation C1/C2.",
+      "service_poles_4": [
+        "Stratégie & Influence 360°",
+        "Digital, IA & Solutions SaaS",
+        "Design, Print & Kits HCD",
+        "Cybersécurité & Gouvernance"
+      ],
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Protégez vos systèmes. Préparez vos équipes.",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaoundé",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://cyber.onograph.online",
+        "legal_compliance_note": "Conformité Loi n° 2024/017 • ISO 27001"
+      },
+      "palette": {
+        "solar_gold": "#FCC802",
+        "primary_accent": "#28D9EB",
+        "secondary_accent": "#B32940",
+        "chip_bg": "#030A13",
+        "callout_bg": "#F8FAFC",
+        "heading_ink": "#030A13"
+      },
+      "typography": {
+        "display_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas"
+      },
+      "assets": {
+        "wm_gold": "assets/wm_3d_g_gold_bg.png",
+        "wm_white": "assets/wm_3d_g_white_bg.png",
+        "wm_cyber": "assets/wm_3d_g_cyber_bg.png",
+        "wm_dark_photo": "assets/wm_3d_g_dark_photo_bg.png",
+        "mascot_giraffe": "assets/mascot_giraffe_rgba.png",
+        "tagline_script": "assets/tagline_script_rgba.png",
+        "logo_top_cover": "assets/logo-stacked-white.png",
+        "logo_closing": "assets/logo-paysage-white.png",
+        "center_monogram": "assets/logo-icon-onograph.png",
+        "division_logo": ""
+      }
+    },
+    "onograph_onoprint": {
+      "label": "ONOPRINT - Impression Industrielle HD FOGRA39 & Kits HCD",
+      "is_white_label": false,
+      "style_family": "solar",
+      "default_polarity": "light",
+      "default_closing_mode": "codir",
+      "division_badge": "DIVISION ONOPRINT • FOGRA39 / 300 DPI / HCD",
+      "sample_deck_title": "Dispositif Impression HD & Deploiement Kits HCD",
+      "sample_deck_subtitle": "Controle colorimetrique FOGRA39, boites a images terrain et validation Bon a Tirer.",
+      "service_poles_4": [
+        "Stratégie & Influence 360°",
+        "Digital, IA & Solutions SaaS",
+        "Design, Print & Kits HCD",
+        "Cybersécurité & Gouvernance"
+      ],
+      "organization": {
+        "legal_name": "ONOGRAPH SARL",
+        "tagline": "Impression Industrielle HD FOGRA39 & Kits HCD",
+        "rccm": "RCCM : RC/YAO/2016/A/2987",
+        "niu": "NIU : M052618688915Y",
+        "address": "RF8G+86X Simbock (avant carrefour des soeurs), Yaoundé",
+        "phone_primary": "+237 670 72 80 87",
+        "whatsapp": "+237 692 68 37 58",
+        "email": "info@onograph.online",
+        "website": "https://www.onograph.online",
+        "legal_compliance_note": "Norme FOGRA39 • 300 DPI • Bleed 3 mm"
+      },
+      "palette": {
+        "solar_gold": "#FCC802",
+        "primary_accent": "#FCC802",
+        "secondary_accent": "#B32940",
+        "chip_bg": "#0A0A0A",
+        "callout_bg": "#FEF9E7",
+        "heading_ink": "#0A0A0A"
+      },
+      "typography": {
+        "display_font": "Arial Narrow",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas"
+      },
+      "assets": {
+        "wm_gold": "assets/wm_3d_g_gold_bg.png",
+        "wm_white": "assets/wm_3d_g_white_bg.png",
+        "wm_cyber": "assets/wm_3d_g_cyber_bg.png",
+        "wm_dark_photo": "assets/wm_3d_g_dark_photo_bg.png",
+        "mascot_giraffe": "assets/mascot_giraffe_rgba.png",
+        "tagline_script": "assets/tagline_script_rgba.png",
+        "logo_top_cover": "assets/logo-stacked-onograph.png",
+        "logo_closing": "assets/logo-stacked-onograph.png",
+        "center_monogram": "assets/logo-icon-onograph.png",
+        "division_logo": "assets/logo-onoprint-paysage.png"
+      }
+    },
+    "white_label": {
+      "label": "Marque Blanche Client (Etudes & Sous-Traitance Institutionnelle)",
+      "is_white_label": true,
+      "style_family": "neutral",
+      "default_polarity": "light",
+      "default_closing_mode": "codir",
+      "division_badge": "ETUDE STRATEGIQUE & NOTE D'ANALYSE",
+      "sample_deck_title": "Synthese Strategique & Modelisation Financiere",
+      "sample_deck_subtitle": "Analyse de marche, scenarios de sensibilite et feuille de route d'execution.",
+      "service_poles_4": [],
+      "organization": {
+        "legal_name": "",
+        "tagline": "",
+        "rccm": "",
+        "niu": "",
+        "address": "",
+        "phone_primary": "",
+        "whatsapp": "",
+        "email": "",
+        "website": "",
+        "legal_compliance_note": "Document confidentiel etabli en marque blanche pour l'usage exclusif du commanditaire"
+      },
+      "palette": {
+        "solar_gold": "#0F172A",
+        "primary_accent": "#0F172A",
+        "secondary_accent": "#334155",
+        "chip_bg": "#0F172A",
+        "callout_bg": "#F1F5F9",
+        "heading_ink": "#0F172A"
+      },
+      "typography": {
+        "display_font": "Arial",
+        "heading_font": "Arial",
+        "body_font": "Calibri",
+        "mono_font": "Consolas"
+      },
+      "assets": {}
+    }
+  }
+}
