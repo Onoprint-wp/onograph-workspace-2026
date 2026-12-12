@@ -26,11 +26,28 @@ def reconcile_transactions(invoices: list[dict], transactions: list[dict]) -> di
     matched = []
     partial_or_mismatch = []
     unmatched_tx = []
+    duplicate_txs = []
 
     inv_by_norm = {normalize_ref(inv["invoice_ref"]): inv for inv in invoices}
     used_invoices = set()
+    seen_tx_ids = set()
+    partials_acc: dict[str, dict] = {}
 
     for tx in transactions:
+        tx_id_raw = str(tx.get("tx_id", "")).strip()
+        tx_id_norm = normalize_ref(tx_id_raw)
+        if tx_id_norm and tx_id_norm in seen_tx_ids:
+            duplicate_txs.append(
+                {
+                    **tx,
+                    "status": "DUPLICATE_TX_ID_QUARANTINED",
+                    "auto_trigger_wf05": False,
+                }
+            )
+            continue
+        if tx_id_norm:
+            seen_tx_ids.add(tx_id_norm)
+
         tx_amt = int(tx["amount_int"])
         tx_cur = tx["currency"].upper()
         memo_norm = normalize_ref(tx.get("memo_or_ref", ""))
@@ -54,7 +71,7 @@ def reconcile_transactions(invoices: list[dict], transactions: list[dict]) -> di
                 hit_inv = candidates[0]
 
         if hit_inv is None:
-            unmatched_tx.append({**tx, "status": "UNMATCHED_NEEDS_MANUAL_LOOKUP"})
+            unmatched_tx.append({**tx, "status": "UNMATCHED_NEEDS_MANUAL_LOOKUP", "auto_trigger_wf05": False})
             continue
 
         inv_key = normalize_ref(hit_inv["invoice_ref"])
@@ -67,6 +84,20 @@ def reconcile_transactions(invoices: list[dict], transactions: list[dict]) -> di
                     "status": "CURRENCY_MISMATCH",
                     "expected_currency": hit_inv["currency"],
                     "received_currency": tx_cur,
+                    "auto_trigger_wf05": False,
+                }
+            )
+        elif inv_key in used_invoices:
+            partial_or_mismatch.append(
+                {
+                    "invoice_ref": hit_inv["invoice_ref"],
+                    "tx_id": tx["tx_id"],
+                    "channel": tx["channel"],
+                    "currency": tx_cur,
+                    "expected_int": expected_amt,
+                    "received_int": tx_amt,
+                    "delta_int": tx_amt,
+                    "status": "DUPLICATE_INVOICE_SETTLEMENT_QUARANTINED",
                     "auto_trigger_wf05": False,
                 }
             )
@@ -99,11 +130,41 @@ def reconcile_transactions(invoices: list[dict], transactions: list[dict]) -> di
                     "auto_trigger_wf05": False,
                 }
             )
+            inv_ref = hit_inv["invoice_ref"]
+            bucket = partials_acc.setdefault(
+                inv_ref,
+                {
+                    "invoice_ref": inv_ref,
+                    "currency": tx_cur,
+                    "expected_int": expected_amt,
+                    "cumulative_received_int": 0,
+                    "installments_count": 0,
+                    "tx_ids": [],
+                    "auto_trigger_wf05": False,
+                },
+            )
+            bucket["cumulative_received_int"] += tx_amt
+            bucket["installments_count"] += 1
+            bucket["tx_ids"].append(tx["tx_id"])
+
+    for inv_ref, b in partials_acc.items():
+        cum = b["cumulative_received_int"]
+        exp = b["expected_int"]
+        b["remaining_int"] = max(0, exp - cum)
+        if cum == exp:
+            b["cumulative_status"] = "CUMULATIVE_MATCH_READY_FOR_ACCOUNTANT"
+            used_invoices.add(normalize_ref(inv_ref))
+        elif cum > exp:
+            b["cumulative_status"] = "CUMULATIVE_SURPLUS_TO_VERIFY"
+        else:
+            b["cumulative_status"] = "CUMULATIVE_PARTIAL_INCOMPLETE"
 
     return {
         "human_gate_policy": "AUCUN_DECLENCHEMENT_AUTOMATIQUE_WF05",
         "exact_matches": matched,
         "discrepancies_or_partials": partial_or_mismatch,
+        "duplicate_transactions": duplicate_txs,
+        "cumulative_partials_by_invoice": partials_acc,
         "unmatched_transactions": unmatched_tx,
     }
 
@@ -145,7 +206,43 @@ def run_self_test() -> int:
     assert all(m["auto_trigger_wf05"] is False for m in report["exact_matches"])
     assert len(report["discrepancies_or_partials"]) == 1
     assert report["discrepancies_or_partials"][0]["status"] == "ACOMPTE_PARTIEL"
-    print("[PASS] reconcile_payments_momo_bank.py : self-test 3/3 (MTN MoMo Net AIR, SEPA EUR, Acompte Orange Money + Verrou Comptable) OK.")
+
+    # Cas durcis ADR-021 : doublon tx_id, double solde facture et acompte en 2 tranches MoMo
+    txs_hard = txs + [
+        {
+            "tx_id": "MOMO-CM-88991",
+            "channel": "MTN_MOMO",
+            "currency": "XAF",
+            "amount_int": 945_000,
+            "memo_or_ref": "Doublon export MOMO FAC 2026 0104",
+            "payer_name": "Client Agro CEMAC",
+        },
+        {
+            "tx_id": "AFR-CM-99911",
+            "channel": "AFRILAND_BANK",
+            "currency": "XAF",
+            "amount_int": 945_000,
+            "memo_or_ref": "Second virement par erreur FAC-2026-0104",
+            "payer_name": "Client Agro CEMAC",
+        },
+        {
+            "tx_id": "OM-CM-77211",
+            "channel": "ORANGE_MONEY",
+            "currency": "XAF",
+            "amount_int": 250_000,
+            "memo_or_ref": "Solde 2e tranche FAC-2026-0106",
+            "payer_name": "Client Retail Douala",
+        },
+    ]
+    rep_hard = reconcile_transactions(invoices, txs_hard)
+    assert len(rep_hard["exact_matches"]) == 2, "Une facture deja soldee ne doit jamais produire un 3e exact_match"
+    assert len(rep_hard["duplicate_transactions"]) == 1
+    assert rep_hard["duplicate_transactions"][0]["status"] == "DUPLICATE_TX_ID_QUARANTINED"
+    assert any(d["status"] == "DUPLICATE_INVOICE_SETTLEMENT_QUARANTINED" for d in rep_hard["discrepancies_or_partials"])
+    cum_106 = rep_hard["cumulative_partials_by_invoice"]["FAC-2026-0106"]
+    assert cum_106["cumulative_received_int"] == 500_000 and cum_106["installments_count"] == 2
+    assert cum_106["cumulative_status"] == "CUMULATIVE_MATCH_READY_FOR_ACCOUNTANT"
+    print("[PASS] reconcile_payments_momo_bank.py : self-test 6/6 (MTN MoMo Net AIR, SEPA EUR, Anti-Doublon tx_id/facture, Cumul 2 tranches + Verrou Comptable) OK.")
     return 0
 
 

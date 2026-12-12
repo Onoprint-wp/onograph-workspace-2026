@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Deterministic OOXML & Image Probes Dependencies
+        run: python3 -m pip install --quiet python-pptx python-docx Pillow
+
       - name: 1. Validation Architecture Agentique ONOGRAPH v1.0
         run: node ".agents/skills/release-quality-gate/scripts/validate_architecture.js" "."
 

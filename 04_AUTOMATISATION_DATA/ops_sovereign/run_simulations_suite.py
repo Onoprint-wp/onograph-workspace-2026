@@ -211,7 +211,8 @@ def sim_09_offline_resilience_and_workstation() -> str:
 
 
 def main() -> int:
-    print("=== EXECUTION SUITE DE SIMULATIONS ONOGRAPH v2.1 (HORS-LIGNE & DETERMINISTE) ===")
+    basic_only = "--basic-only" in sys.argv
+    print("=== EXECUTION SUITE DE SIMULATIONS ONOGRAPH v2.1 / v3.0 (HORS-LIGNE & DETERMINISTE) ===")
     suite = [
         ("SIM-01", sim_01_stage_gate_4outputs_and_momo),
         ("SIM-02", sim_02_triz_whitepaper_and_ong_image_rights),
@@ -230,7 +231,20 @@ def main() -> int:
             failures += 1
             print(f"[FAIL] {code} : {exc}", file=sys.stderr)
 
-    print(f"\nBILAN SIMULATIONS : {len(suite) - failures}/{len(suite)} scenarios valides.")
+    print(f"\nBILAN SIMULATIONS SOCLE : {len(suite) - failures}/{len(suite)} scenarios valides.")
+
+    if not basic_only:
+        complex_script = WORKSPACE_ROOT / "04_AUTOMATISATION_DATA/ops_sovereign/run_complex_simulations_v3.py"
+        if complex_script.exists():
+            print("")
+            r_cplx = run_cmd([sys.executable, str(complex_script)])
+            if r_cplx.stdout:
+                print(r_cplx.stdout.rstrip())
+            if r_cplx.stderr:
+                print(r_cplx.stderr.rstrip(), file=sys.stderr)
+            if r_cplx.returncode != 0:
+                failures += 1
+
     if failures > 0:
         print("VERDICT SIMULATIONS : FAIL")
         return 1
